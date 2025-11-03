@@ -1,0 +1,538 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="~/blog/postmaster.Master.cs" Inherits="Kanhwizz.blog.postmaster" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"  lang="en">
+<head runat="server">       
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0 , user-scalable=no" />
+     <link rel="shortcut icon" type="image/x-icon" href="https://testing.inventive.in/OspreyNestHomes/images/favicon.png" />
+    <asp:Literal ID="Literal1" runat="server"></asp:Literal>
+    <asp:Literal ID="Literal2" runat="server"></asp:Literal>
+    <meta property="og:image" content="https://www.ospreynesthomes.com/images/logo.png" />
+    <meta property="og:url" content="https://www.ospreynesthomes.com/" />
+    <link rel="shortcut icon" href="/images/ico.png" />
+    <link href="https://ospreynesthomes.com/css/style.css?v=9/23/2025%206:33:40%20PM" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/new.css" rel="stylesheet" />
+    <link href="css/header.css" rel="stylesheet" />  
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600" />
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="../css/icofont.min.css" rel="stylesheet" /> 
+ <%--   <link href="../css/style.css" rel="stylesheet" />--%>
+    <link href="css/style.css" rel="stylesheet" />
+    <script src="/blog/js/jquery.min.js"></script>
+     <script src="/blog/js/bootstrap.min.js"></script>
+    <link href="../css/materialicons.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=EB Garamond' rel='stylesheet' />
+    <link href="https://fonts.cdnfonts.com/css/avenir" rel="stylesheet" />
+    <link href="https://www.ospreynesthomes.com/css/responsive.css" rel="stylesheet" />
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LQ1KG3HXV2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LQ1KG3HXV2');
+</script>
+    <style>
+        input#cityInput::placeholder {font-size:12px;font-weight:500;}
+        #cityInput {
+    display: block;
+}
+    </style>
+   
+    <script>
+        $(function () {
+            $(document).on('keyup', '#<%=txt_search_1.ClientID%>', function (event) {
+                  if (event.keyCode === 13) {
+                      event.preventDefault();
+                      $('#<%=btnsearch2.ClientID%>').click();
+                  }
+              });
+              $(document).on('keyup', '#<%=txtsearchdesk.ClientID%>', function (event) {
+                  if (event.keyCode === 13) {
+                      event.preventDefault();
+                      $('#<%=btnsearchdesk.ClientID%>').click();
+                  }
+              });
+            
+        });
+
+        //$(document).ready(function () {
+        //    bindmenu();
+        //    function bindmenu() {
+        //        $.ajax({
+        //            type: "POST",
+        //            url: "../../default.aspx/BindMenu",
+
+        //            beforeSend: function () {
+        //                $('#loader1').show();
+
+        //            },
+        //            complete: function () {
+        //                $('#loader1').hide()
+        //            },
+        //            async: false,
+
+        //            success: function (reponse) {
+        //                console.log(reponse);
+
+
+
+        //            },
+        //            error: function (reponse) {
+        //                $(this).prop("disabled", false);
+        //            },
+        //            failure: function (reponse) {
+        //                $(this).prop("disabled", false);
+        //            },
+        //        });
+        //    }
+        //})
+    </script>
+    <style>
+        section.tffty_tri {
+    background: #d6e5f7;padding-top: 40px;
+}
+
+.fdfd_tri {box-shadow: 0px 4px 5px 0 rgb(126 126 126 / 21%);}
+    </style>
+
+
+
+</head>
+<body id="wrapper">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+           <header class="header header_tri" id="header">
+      <nav class="navbar container">
+          <a href="#menu-toggle" class="fgurihn_tri" id="menu-toggle"><span class="material-icons-outlined">menu</span></a>
+          <div class="iyfyuh_tri" id="sidebar-wrapper">
+              <div class="bijbk_tri">
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="https://www.ospreynesthomes.com/" class="uyfv_tri iuj_tri">Home</a>
+                  </div>
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="https://ospreynesthomes.com/Home/Aboutus" class="uyfv_tri iuj_tri">About</a>
+                  </div>
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="https://ospreynesthomes.com/Home/OurStory" class="uyfv_tri iuj_tri">Our Story</a>
+                  </div>
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="https://ospreynesthomes.com/Home/Corporate_Information" class="uyfv_tri iuj_tri">Corporate Information</a>
+                  </div>
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="https://ospreynesthomes.com/Home/Services" class="uyfv_tri iuj_tri">Services</a>
+                  </div>
+
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="#!" class="uyfv_tri iuj_tri mobile-item">Projects</a>
+                      <div class="vghvh_tri hgkjb_tri">
+                          <div class="uygfuy_tri">
+                              <div class="sfvuyfvu_tri"><a href="https://ospreynesthomes.com/Home/Apartment" class="utdc_tri">Apartment</a></div>
+                              <div class="sfvuyfvu_tri"><a href="https://ospreynesthomes.com/Home/Plots" class="utdc_tri">Plots</a></div>
+                              <div class="sfvuyfvu_tri"><a href="https://ospreynesthomes.com/Home/Flats" class="utdc_tri">Flats</a></div>
+                              <div class="sfvuyfvu_tri"><a href="https://ospreynesthomes.com/Home/Bungalow" class="utdc_tri">Bungalow</a></div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="yufvy_tri ughj_tri">
+                      <a href="https://ospreynesthomes.com/Home/Testimonials" class="uyfv_tri iuj_tri">Testimonials</a>
+                  </div>
+              </div>
+          </div>
+          <section class="navbar__left">
+              <a href="https://www.ospreynesthomes.com/" class="brand"><img src="https://ospreynesthomes.com/images/logo.png" class="" alt="Osprey Nest Homes" title="Osprey Nest Homes" /></a>
+          </section>
+          <div class="ureghy_tri">
+              <div class="search-container">
+                  <button class="search-btn eijgfeyd_tri">
+                      <span class="material-icons-outlined">search</span>
+                  </button>
+                  <!-- layout.cshtml -->
+                  <input type="text" id="cityInput" placeholder="Select City" ng-model="$root.searchText" ng-focus="$root.showDropdown = true"
+                         ng-blur="$root.scheduleHide($event)" autocomplete="off">
+                <%--<div id="dropdown" class="riuygyg_tri" ng-show="$root.showDropdown">
+                      <ul id="cityList" class="etghyuh_tri">
+                          <li ng-repeat="x in (filtered = ($root.cityData | filter:$root.searchText)) track by $index"
+                              ng-mousedown="$root.selectCity(x)">
+                              <a href="#!">{{ x.district_name }}</a>
+                          </li>
+                      </ul>
+                      <div id="noRecord" class="iufgeyugu_tri" ng-show="filtered.length === 0">Record not found</div>
+                  </div>--%>
+
+              </div>
+          </div>
+
+
+          <section class="navbar__center">
+              <span class="overlay"></span>
+              <div class="menu" id="menu">
+                  <div class="menu__header">
+                      <span class="menu__arrow"><i class="bx bx-chevron-left"></i></span>
+                      <span class="menu__title"></span>
+                  </div>
+
+                  <ul class="menu__inner">
+                      <li class="menu__item"><a href="https://ospreynesthomes.com/Home/blog" class="menu__link gtfh_tri" target="_blank">Blog</a></li>
+                      <li class="menu__item"><a href="https://ospreynesthomes.com/Home/Current_Opening" class="menu__link gtfh_tri">Careers</a></li>
+                      <li class="menu__item"><a href="https://ospreynesthomes.com/Home/Contactus" class="menu__link gtfh_tri">Contact us</a></li>
+                      <li class="menu__item menu__dropdown hthyhuyh_tri">
+                          <a href="#" class="menu__link rhtfg_tri"><span class="swe_tri">Everyone</span><span class="material-icons-outlined">arrow_back_ios_new</span></a>
+                          <div class="submenu megamenu__text dfsgyguy_tri fhfhb_tri">
+                              <div class="submenu__inner">
+                                  <ul class="submenu__list">
+                                      <li><a href="#">Institutional Investors</a></li>
+                                      <li><a href="#">Wealth Professionals</a></li>
+                                  </ul>
+                              </div>
+                          </div>
+                      </li>
+                      <li class="menu__item menu__dropdown">
+                          <a href="#" class="menu__link fhtghbg_tri" style="display:none;"><span class="swe_tri">Login</span><span class="material-icons-outlined">arrow_back_ios_new</span></a>
+                          <a href="#!" class="menu__link fhtghbg_tri ewdfg_tri">
+                              <div class="yufwds_tri">
+                                  <div class="uyfvuy_tri">
+                                      <img src="https://ospreynesthomes.com/images/profile_icon.png" />
+                                  </div>
+                                  <span class="material-icons-outlined">arrow_back_ios_new</span>
+                              </div>
+                          </a>
+                          <div class="submenu megamenu__text dfsgyguy_tri">
+                              <div class="submenu__inner">
+                                  <ul class="submenu__list">
+                                      <li><a href="https://ospreynesthomes.com/Home/login">Home Buyers</a></li>
+                                      <li><a href="#">Channel Partners</a></li>
+                                      <li><a href="#">Investors</a></li>
+                                      <li><a href="#">Employees</a></li>
+                                      <li><a href="#">Home Loan Companies</a></li>
+                                      <li><a href="#">Project Finance Companies</a></li>
+                                  </ul>
+                              </div>
+                          </div>
+                      </li>
+                      <!-- Auth slot (login / avatar) -->
+                      <li class="menu__item">
+                          <div id="auth-root" class="auth-slot">
+                              <!-- Logged OUT -->
+                              <a id="loginBtn" class="menu__link gtfh_tri" href="https://ospreynesthomes.com/Home/login" title="Login">Login</a>
+                          </div>
+                      </li>
+                      <!-- Logged IN -->
+                      <li class="menu__item menu__dropdown">
+                          <a href="#!" id="userPill" class="user-pill rtgyrg_tri menu__link fhtghbg_tri ewdfg_tri htysdctd_tri" style="display:none;">
+                              <img id="userAvatar" alt="Profile" />
+                              <span id="userName" class="user-name"></span>
+                              <span class="material-icons-outlined">arrow_back_ios_new</span>
+                          </a>
+                          <div id="userDropdown" class="user-dd riuhy_tri submenu megamenu__text dfsgyguy_tri visible-title">
+                              <div class="submenu__inner">
+                                  <ul class="submenu__list">
+                                      <li><a id="myAccountLink" href="https://ospreynesthomes.com/Home/profile">My Account</a></li>
+                                      <li><a href="#!" id="logoutBtn">Logout</a></li>
+                                  </ul>
+                              </div>
+                          </div>
+                      </li>
+
+
+                  </ul>
+              </div>
+          </section>
+      </nav>
+  </header>
+   <section class="tffty_tri">
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Blog</div>
+            </div>
+        </div>
+    </div>
+</section>
+        <header class="blog-header" style="display:none;">
+          <div class="container">
+                <div class="row">
+                    <div class="col-md-6 col-xs-6">
+                        
+                         <a href="https://ospreynesthomes.com/" id="websiteurl">
+                             <img src="../images/logo.png" id="websiteurl1" alt="Osprey Nest" style="width:40%;" />
+
+                         </a>
+                    </div>
+                    <div class="col-md-6 col-xs-6" style="display:flex;justify-content:flex-end;">
+                        <div class="">
+                        <a href="https://ospreynesthomes.com/" id="websiteurl2" class="blog-header-btn" style="font-weight:500;font-size:13px;background:linear-gradient(rgb(4 49 116), rgb(0 2 4))">Back to Website</a>
+                       </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                     
+                    </div>
+                </div>
+            </div>
+        </header>
+      
+        <header class="blog-header" style="display:none;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                           <nav class="navbar">
+                            <div class="navbar-header">
+                                <div class="col-xs-3">
+                                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                                        <span class="icon-bar"></span>
+                                        <span class="icon-bar"></span>
+                                        <span class="icon-bar"></span>
+                                    </button>
+                                </div>
+                                <div class="col-xs-9" runat="server" id="header_search">
+                                    <div class="blog-side-search blog-side-search-header">
+                                        <asp:TextBox ID="txt_search_1" placeholder="Search ..." runat="server"></asp:TextBox>
+                                        
+                                        <asp:Image ID="imagesearch1" runat="server" />
+                                        <asp:Button ID="btnsearch2" OnClick="btnsearch2_Click" runat="server" Text="Button" Style="display: none;" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="collapse navbar-collapse" id="myNavbar">
+                                <asp:Literal ID="Literal_menu" runat="server"></asp:Literal>
+                            </div>
+                        </nav>
+                      
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="bannersection banner-slider blog-sec">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="blog-side">
+                            <div class="blog-side-search blog-side-search-web" runat="server" id="main_search">
+                                <asp:TextBox ID="txtsearchdesk" placeholder="Search ..." runat="server"></asp:TextBox>
+                                
+                                <asp:Image ID="imagesearch" runat="server" />
+                                <asp:Button ID="btnsearchdesk" OnClick="btnsearchdesk_Click" runat="server" Text="Button" Style="display: none;" />
+                            </div>
+                            <h6>Recent Posts</h6>
+                            <asp:DataList ID="datalistRecentPost" runat="server">
+                                <ItemTemplate>
+                                    <p class="blog-side-recent"><a href="<%#Eval("websiteUrl")%>/blog/<%#Eval("slug")%>"><%#Eval("title")%></a></p>
+                                </ItemTemplate>
+                            </asp:DataList>
+                            <h6>Archives</h6>
+                           
+                                <%--<li>--%>
+                            <%--        <asp:DataList ID="DataListArchives" runat="server">
+                                <ItemTemplate>
+                                     <a href="<%#Eval("websiteUrl")%>/blog/<%#Eval("link")%>">
+                                        <div class="widget-wrapper-news-inv">
+                                            <div class="detail-news-inv details-event-s">
+                                                <h4><%#Eval("dates")%></h4>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </ItemTemplate>
+                            </asp:DataList> --%>                                  
+                              <%--  </li>--%>
+                            
+                            <asp:DataList ID="DataListArchives" runat="server">
+                                <ItemTemplate>
+                                    <p class="blog-side-recent"><a href="<%#Eval("websiteUrl")%>/blog/<%#Eval("link")%>"><%#Eval("dates")%></a></p>
+                                </ItemTemplate>
+                            </asp:DataList>
+                        </div>
+                     
+                    </div>
+                </div>
+            </div>
+        </section>
+          <footer class="footer-area">
+        <div class="container">
+            <div class="row iyohuni_tri">
+                <div class="single-footer-widget col-lg-3 col-md-3 widget_nav_menu">
+                    <!--<h3>About</h3>-->
+                    <div class="menu-footer-resources-container">
+                        <ul id="menu-footer-resources" class="menu_tri">
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-40">
+                                <a href="https://ospreynesthomes.com/Home/Testimonials">Our story</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41">
+                                <a href="https://ospreynesthomes.com/Home/blog">Blog</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42">
+                                <a href="https://ospreynesthomes.com/Home/Contactus">Contact Us</a>
+                            </li>
+                          <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+     <a href="https://app.getterms.io/policy/T8O2D/privacy#" target="_blank">Privacy Policy</a>
+ </li>
+ <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+     <a href="~https://app.getterms.io/policy/T8O2D/terms-of-service" target="_blank">Terms of Service</a>
+ </li>
+ <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+     <a href="https://app.getterms.io/policy/T8O2D/acceptable-use" target="_blank">Acceptable Use Policy</a>
+ </li>
+ <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+     <a href="https://app.getterms.io/policy/T8O2D/cookies" target="_blank">Cookie Policy</a>
+ </li>
+                          
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="uyf_tri">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="iyfuyv_tri">
+                            <img src="https://ospreynesthomes.com/images/logo_white.png" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="iugthuy_tri">
+                            <div class="uytdrt_tri">Keep in touch</div>
+                            <div class="iyfyt_tri">
+                                <a target="_blank" href="https://www.facebook.com/people/Osprey-Nest-LLP/61566486747521/"><i class="fa fa-facebook"></i></a>
+                                <a target="_blank" href="https://www.instagram.com/ospreynesthomes/?igsh=MW82ZWx1MDA5cWxyMA%3D%3D"><i class="fa fa-instagram"></i></a>
+                                <a target="_blank" href="https://www.linkedin.com/in/udai-goyal-58aa75327"><i class="fa fa-linkedin"></i></a>
+                             
+                                <a target="_blank" href="https://www.youtube.com/@cc"><i class="fa fa-youtube"></i></a>
+                                <a target="_blank" href="https://x.com/ospreynestllp"><i class="fa fa-twitter"></i></a>
+                                <a target="_blank" href="https://pin.it/31q0JKPrd"><i class="fa fa-pinterest"></i></a>
+                           
+                                <a target="_blank" href="https://www.threads.net/@ccc"><img src="https://ospreynesthomes.com/images/threads_logo.png" /></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="uytdrt_tri rgrgf_tri">Osprey Nest LLP, Real Estate Advisors</div>
+                        <div class="ytdrggt_tri">
+                            <div class="fdf_tri">Mumbai</div>
+                            <div class="utdrt_tri">
+                                <div class="yuftg_tri">Admin Office</div>
+                                <div class="tdrt_tri">
+                                    <span class="ouitguyh_tri">
+                                        A-412a, Boomerang, Chandivali Farm Road, Andheri (E), Mumbai, Maharashtra, India, 400072
+                                    </span>
+                                    <div class="yuftg_tri">Thane Office</div>
+                                    <span class="ouitguyh_tri">
+                                        404/405, Navrang Shopping Arcade,Gokhale
+                                        Road, Near Alok Hotel Thane West - 400602
+                                    </span>
+                                    <div class="yuftg_tri">Vashi Office</div>
+                                    <span class="ouitguyh_tri">
+                                        701, Satra Plaza, Palm Beach Road, Navi Mumbai, Maharashtra.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="tydy_tri">
+            <div class="container">
+                <div class="footer-bottom-area">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 col-md-6">
+                            <p>Developed by : <a href="https://efoxtechnologies.com/" target="_blank"> Efox Technologies </a> <span class="fytegfyu_tri">Formerly <a href="https://inventive.in/" target="_blank"> Inventive Infosoft </a></span></p>
+                          
+                        </div>
+
+                        <div class="col-lg-6 col-md-6">
+                            <ul id="menu-footer-menu" class="menu">
+                                <li id="menu-item-26" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-26">
+                                    Copyright 2024 | All Rights Reserved
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+        <%--<footer class="blog-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12" style="text-align:center;display:flex;justify-content:space-between;">
+                        <p>© 2024 kanwhizz Blog. All Rights Reserved</p>
+                       <p class="copyright">
+                                Developed by <a href="https://inventive.in/" rel="" target="_blank">Inventive Infosoft</a> | Creative Consultant: Efox Technologies
+                            </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </footer>--%>
+     
+    </form>
+    <%--<script src="../js/main.js"></script>--%>
+    <script type='text/javascript'>var url = "https://www.ospreynesthomes.com/";</script>
+        
+    <script src="https://www.ospreynesthomes.com/blog/js/scroll-custom.js"></script>
+    <script src="https://www.ospreynesthomes.com/blog/js/scroll.js"></script>
+    <script src="https://www.ospreynesthomes.com/blog/js/spring.js"></script>
+   
+     <script>
+        $(document).ready(function () {
+            $("ul.tabs li").click(function () {
+                var tab_id = $(this).attr("data-id");
+                $("ul.tabs li").removeClass("current");
+                $(".tab-content").removeClass("current");
+
+                $(this).addClass("current");
+                $("#" + tab_id).addClass("current");
+            });
+            $("#menu-toggle").click(function (e) {
+                e.preventDefault();
+                $("#wrapper").toggleClass("toggled");
+                //$("#wrapper").toggleClass("overflow-hidden");
+            });
+        });
+        $(document).on("click", ".ughj_tri", function () {
+            $('.hgkjb_tri').removeClass('hgkjb_tri_active');
+            $(this).find('.hgkjb_tri').addClass('hgkjb_tri_active');
+            $('.iuj_tri').removeClass('iuj_tri_active');
+            $(this).find('.iuj_tri').addClass('iuj_tri_active');
+        });
+    </script>
+    <script>
+        //$(document).ready(function () {
+        //    if ($(window).width() < 768) {
+        //        $('.blog-header .nav > li').click(function () {
+        //            $(this).siblings().find('.blog-header-sub-menu').slideUp();
+        //            $(this).find('.blog-header-sub-menu').slideToggle();
+        //        });
+        //    }
+        //});
+        $(document).ready(function () {
+            $(window).scroll(function () {
+                if ($(window).scrollTop() >= 300) {
+                    $(".header_tri").addClass("fixed-header");
+                    $(".header_tri div").addClass("visible-title");
+                } else {
+                    $(".header_tri").removeClass("fixed-header");
+                    $(".header_tri div").removeClass("visible-title");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

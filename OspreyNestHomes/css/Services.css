@@ -1,0 +1,69 @@
+  .iuyfuy_tri {
+    display: flex;
+    align-items: center;
+}
+    .tydgrfgy_tri{
+        width: 33%;
+        padding: 0 25px 25px 35px;
+    }
+.rydtd_tri {
+    width: 33%;
+    text-align: right;
+}
+.utf_tri {
+    width: 33%;
+}
+.dwedw1_tri{
+        background: #c9fad152;
+        color: #049B5A;
+        background: #e2f2e4;
+}
+.dwedw2_tri{
+        background: #fef3cb52;
+        color: #F59A00;
+        background: #f1ede0;
+}
+
+.dwedw_tri {
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 22px;
+    width: 52px;
+    height: 52px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px 0 rgb(126 126 126 / 21%);
+}
+.uyffed_tri {
+    font-size: 16px;
+    margin-top: 8px;
+    color: #000;
+    font-weight: 500;
+}
+.rydtd_tri .dwedw_tri{
+        margin-left: auto;
+}
+.iuyfuy_tri .fgrfefre_tri {
+    min-height: 145px;
+}
+img.utfytjikj_tri {
+    width: 100%;
+    border-radius: 50%;
+}
+.utghyfuy_tri {
+    text-align: center;
+}
+.utghyfuy_tri .dwedw_tri {
+    margin-left: auto;
+    margin-right: auto;
+}
+section.eiftguyguy_tri {
+    padding: 40px 0;
+    background-color: #ffffff;
+    background-image: url(../images/TopDevelopers_bg.png);
+}
+
+
+

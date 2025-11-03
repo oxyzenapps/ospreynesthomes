@@ -1,0 +1,84 @@
+﻿@media (min-width: 769px) {
+    .hidden-desktop {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hidden-mobile {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width:991px) {
+    .left-side-info {
+        transform: translate(0px, 20px);
+        padding: 0 20px;
+        top: 0px;
+    }
+    section.highlits ul li {
+        width: 100%;
+    }
+        .font-bold-new {
+        font-size: 18px;
+    }
+
+    .main-heading-new {
+        font-size: 18px;
+        line-height: 35px;
+    }
+
+    .bg-holder {
+        position: absolute;
+    }
+
+    .location .row {
+        margin: 0px;
+    }
+
+    .inne-box {
+        width: 50%;
+    }
+
+    .banner-sec .owl-nav {
+        display: none;
+    }
+
+    .project-amenities-cols .column {
+        width: 33%;
+        flex: 0 0 30%;
+    }
+
+    ul.tabs {
+        padding-left: 31px;
+    }
+
+    .pl-0 {
+        padding-left: 14px !important;
+    }
+
+    .project-amenities-cols .column:nth-child(5n + 5) {
+        border-right: 1px solid #dedede;
+    }
+
+    .project-amenities-cols .column:nth-child(5n + 5) {
+        border-right: 1px solid #dedede;
+    }
+
+    .project-amenities-cols .column:nth-child(3n) {
+        border-right: 0;
+    }
+    .font-weight-com {
+        font-weight: 700;
+        font-size: 18px;
+    }
+    .w-icon-com {
+        width: 30px !important;
+    }
+    .icon-head {
+        font-size: 15px;
+    }
+    p.mian-para-details {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,761 @@
+﻿
+@{
+    ViewBag.Title = "Plots";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/bootstrap.min.css" rel="stylesheet" />
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css'>
+<style>
+    .main .container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+.main .card {
+  color: #252a32;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+.main .card-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  /*padding-top: 70%;*/
+  background: #ffffff;
+}
+.main .card-image img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+    @@media only screen and (max-width: 600px) {
+        .main .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-gap: 1rem;
+        }
+    }
+  /*effect css*/
+  /*.effect {
+	position: relative;
+	overflow: hidden;
+	max-height: 240px;
+	max-width: 350px;
+	background: #3085a3;
+	text-align: center;
+	cursor: pointer
+}
+  .effect {
+	margin: auto;
+	box-shadow: 0 0 15px 5px rgba(0, 0, 0, .07);
+	background-color: #fff;
+	border: 5px solid #f5f5f5
+}
+  .effect.effect-nine {
+	background: linear-gradient(-180deg, #fff 10%, #000 100%)
+}
+
+  .effect.effect-nine img {
+	transition: all .3s ease-in-out;
+	transform: translate3d(0, 0, 0) scale(1, 1);
+	-webkit-transition: all .3s ease-in-out;
+	-webkit-transform: translate3d(0, 0, 0) scale(1, 1)
+}
+
+.effect.effect-nine:hover img {
+	opacity: .6;
+	transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+	-webkit-transform: translate3d(-20px, 0, 0) scale(1.1, 1.1)
+}
+.tab-text h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.effect.effect-nine .tab-text h2 {
+	font-family: Oswald;
+	transform: scale3d(.9, .9, 1);
+	transition: all .5s ease-in-out;
+	-webkit-transform: scale3d(.9, .9, 1);
+	-webkit-transition: all .5s ease-in-out;
+	z-index: 2;
+	position: relative;
+	padding-top: 18%
+}
+.tab .effect img {
+    position: relative;
+    display: block;
+    min-height: 100%;
+    opacity: .8;
+}
+
+.effect.effect-nine:hover h2 {
+	transform: scale3d(1, 1, 1);
+	transition: all .5s ease-in-out;
+	-webkit-transform: scale3d(1, 1, 1);
+	-webkit-transition: all .5s ease-in-out
+}
+
+.effect.effect-nine p {
+	font-size: .8rem;
+	padding: 10px 5px;
+	transform: scale3d(.8, .8, 1);
+	-webkit-transform: scale3d(.8, .8, 1);
+	opacity: 0;
+	-webkit-transition: all .35s;
+	transition: all .35s;
+	font-family: Poppins;
+	z-index: 2;
+	position: relative
+}
+
+.effect.effect-nine:hover p {
+	transform: scale3d(1, 1, 1);
+	-webkit-transform: scale3d(1, 1, 1);
+	opacity: 1
+}
+
+.effect.effect-nine .tab-text:after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: calc(100% - 0px);
+	height: inherit;
+	border-top: 10px solid transparent;
+	border-left: 10px solid transparent;
+	border-bottom: 10px solid transparent;
+	border-right: 10px solid transparent;
+	transition: all .4s ease-in-out;
+	-webkit-transition: all .4s ease-in-out
+}
+
+.effect.effect-nine:hover .tab-text:after {
+	opacity: 1;
+	top: 0;
+	left: 0;
+	border-top: 135px solid rgba(0, 0, 0, .5);
+	border-left: 135px solid rgba(0, 0, 0, .5);
+	border-bottom: 135px solid rgba(0, 0, 0, .5);
+	border-right: 135px solid rgba(0, 0, 0, .5)
+}
+
+.effect.effect-nine .icons-block {
+	z-index: 1000;
+	position: absolute;
+	top: 10px;
+	width: 100%;
+	left: 0;
+	text-align: left;
+	padding-left: 15px;
+	padding-top: 10px
+}
+.effect .tab-text {
+	padding: 2em;
+	color: #fff;
+	text-transform: uppercase;
+	font-size: 1.25rem;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%
+}
+
+.effect.effect-nine .icons-block .social-icon-1,
+.effect.effect-nine .icons-block .social-icon-2,
+.effect.effect-nine .icons-block .social-icon-3 {
+	transition: all .5s ease-in-out;
+	opacity: 0
+}
+
+.effect.effect-nine:hover .social-icon-1 {
+	opacity: 1;
+	transition-delay: .3s;
+	transition-duration: .5s
+}
+
+.effect.effect-nine:hover .social-icon-2 {
+	opacity: 1;
+	transition-delay: .4s;
+	transition-duration: .5s
+}
+
+.effect.effect-nine:hover .social-icon-3 {
+	opacity: 1;
+	transition-delay: .5s;
+	transition-duration: .5s
+}
+
+.effect.effect-nine .icons-block i {
+	color: rgba(255, 255, 255, .9);
+	padding-left: 7px;
+	font-size: 1.2rem
+}*/
+   /* Combined CSS */
+        .effect {
+            position: relative;
+            overflow: hidden;
+           max-height: 300px;
+    height: 300px;
+    /*max-width: 364px;*/
+            background: #3085a3;
+            text-align: center;
+            cursor: pointer;
+            margin: auto;
+            box-shadow: 0 0 15px 5px rgba(0, 0, 0, .07);
+            background-color: #fff;
+            border: 5px solid #f5f5f5;
+        }
+
+        .effect.effect-nine {
+            background: linear-gradient(-180deg, #fff 10%, #000 100%);
+        }
+
+        .effect.effect-nine img {
+            transition: all .3s ease-in-out;
+            transform: translate3d(0, 0, 0) scale(1, 1);
+            -webkit-transition: all .3s ease-in-out;
+            -webkit-transform: translate3d(0, 0, 0) scale(1, 1);
+        }
+
+        /*.effect.effect-nine:hover img {
+            opacity: .6;
+            transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+
+            -webkit-transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+        }*/
+        .effect.effect-nine {
+    position: relative;
+}
+
+.effect.effect-nine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0); /* Initially transparent */
+    z-index: 1; /* Ensures overlay appears above the image */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+    pointer-events: none; /* Prevent overlay from blocking clicks */
+}
+
+.effect.effect-nine:hover::before {
+    background-color: rgba(0, 0, 0, 0.5); /* Overlay appears on hover */
+}
+
+.effect.effect-nine:hover img {
+    /*opacity: .6;*/
+    transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+    -webkit-transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+    z-index: 0; /* Keeps the image under the overlay */
+}
+
+        .tab-text h2 {
+            color: #fff;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .effect.effect-nine .tab-text h2 {
+            /*font-family: Oswald;*/
+            transform: scale3d(.9, .9, 1);
+            transition: all .5s ease-in-out;
+            -webkit-transform: scale3d(.9, .9, 1);
+            -webkit-transition: all .5s ease-in-out;
+            z-index: 2;
+            position: relative;
+            /*padding-top: 18%;*/
+        }
+
+        .effect.effect-nine:hover h2 {
+            transform: scale3d(1, 1, 1);
+            transition: all .5s ease-in-out;
+            -webkit-transform: scale3d(1, 1, 1);
+            -webkit-transition: all .5s ease-in-out;
+        }
+
+        .effect.effect-nine p {
+            font-size: .8rem;
+            padding: 10px 5px;
+            margin-bottom: 0px;
+            color: white;
+            transform: scale3d(.8, .8, 1);
+            -webkit-transform: scale3d(.8, .8, 1);
+            opacity: 0;
+            -webkit-transition: all .35s;
+            transition: all .35s;
+            /*font-family: Poppins;*/
+            z-index: 2;
+            position: relative;
+        }
+        .card-image a {
+    text-decoration: none!important;
+}
+        .effect.effect-nine:hover p {
+            transform: scale3d(1, 1, 1);
+            -webkit-transform: scale3d(1, 1, 1);
+            opacity: 1;
+        }
+
+        .effect.effect-nine .icons-block {
+            z-index: 1000;
+            position: absolute;
+           top: -30px;
+            width: 100%;
+            left: 0;
+            text-align: left;
+            padding-left: 15px;
+            padding-top: 10px;
+        }
+
+        .effect.effect-nine .icons-block .social-icon-1,
+        .effect.effect-nine .icons-block .social-icon-2,
+        .effect.effect-nine .icons-block .social-icon-3 {
+            transition: all .5s ease-in-out;
+            opacity: 0;
+        }
+
+        .effect.effect-nine:hover .social-icon-1 {
+            opacity: 1;
+            transition-delay: .3s;
+            transition-duration: .5s;
+        }
+
+        .effect.effect-nine:hover .social-icon-2 {
+            opacity: 1;
+            transition-delay: .4s;
+            transition-duration: .5s;
+        }
+
+        .effect.effect-nine:hover .social-icon-3 {
+            opacity: 1;
+            transition-delay: .5s;
+            transition-duration: .5s;
+        }
+
+        .effect.effect-nine .icons-block i {
+            color: rgba(255, 255, 255, .9);
+            padding-left: 7px;
+            font-size: 1.2rem;
+        }
+        .tab-text{height: 100%;}
+        .eff-anchor{display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;}
+        .effect h2{    background: #00000075;
+    padding: 7px;}
+
+
+        .eff-anchor{
+            position: relative;
+            top:38px;
+        }
+
+                  .newdivinner ul li{
+              line-height: 32px;
+                  list-style: circle;
+                  font-size:14px;
+              
+          }
+        .newdivinner ul li p{
+            font-weight:400;
+            margin:0px;
+        }
+          .newdivinner ul li p span{
+            font-weight:500;
+                color: #bf272e;
+        }
+          .newdivclassesss{
+                  overflow-y: scroll;
+    height: 500px;
+          }
+          .font-wightclas{
+              font-weight:500;
+              margin:0px;
+              padding-top:7px;
+          }
+       
+          .newdivimagepopup img{
+              width:100%;
+          }
+          .imagedivsff{
+              margin:auto;
+               width:37%;
+               padding-bottom:20px;
+          }
+          .imagedivsff img{
+              width:100%;
+          }
+          .newclassedgfdf{
+                  border-bottom: 0px;
+                box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+          }
+        @@keyframes enter {
+    0% {
+        transform: translateY(-100%); 
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+          .newanimationclasss{
+               animation: enter 0.5s ease-in-out;
+          }
+
+
+         .newdivclassesss::-webkit-scrollbar {
+  width: 8px;
+}
+
+
+.newdivclassesss::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 10px;
+}
+ 
+
+.newdivclassesss::-webkit-scrollbar-thumb {
+  background: #b9262d; 
+  border-radius: 10px;
+}
+
+
+.newdivclassesss::-webkit-scrollbar-thumb:hover {
+  background: #b9262d;
+}
+.Amenities_div ul li{
+    list-style:circle;
+}
+.Amenities_div ul{
+   padding: 10px 17px;
+       margin: 0px;
+
+}
+.newbtnpopupcls{
+    width:100%;
+    padding:0px;
+}
+.fontcolorhhd{
+    font-weight:600;
+      color: #bf272e;
+}
+.fontcolorhhd1s:hover{
+      font-weight:600;
+      color: #02183a;
+      text-decoration:none;
+}
+.fontcolorhhd1s{
+     font-weight:600;
+      color: #bf272e;
+      text-decoration:none;
+}
+.otherclassssse{
+ color: #bf272e;
+}
+.newfontclassespopup{
+        font-size: 19px;
+}
+.redcolorhhs{
+     color: #bf272e;
+}
+.newdivinner ul{
+        padding: 0px 0px 0px 20px!important;
+        margin-bottom:0px;
+}
+.font-sizeclasswedul{
+    font-size:14px;
+    margin-bottom:0px;
+    font-weight:600;
+}
+
+    .modal-open .modal {
+       backdrop-filter: blur(3px);
+    }
+    .Read_moreclassbutton{
+            width: 92px;
+    text-align: center;
+    margin: auto;
+    border-radius: 5px;    
+    background-color: #00000099;
+    font-size: 13px;
+    border: 1px solid white;
+    }
+    .Read_moreclassbutton:hover{
+    border: 1px solid #d57277;
+    }
+
+        .newwidthcontrolcolrs {
+        height: 510px;
+    }
+
+    .fixedbodysshshs {
+        overflow-y: scroll;
+    }
+
+        .fixedbodysshshs::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .fixedbodysshshs::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px grey;
+            border-radius: 10px;
+        }
+
+
+        .fixedbodysshshs::-webkit-scrollbar-thumb {
+            background: #b30000;
+            border-radius: 10px;
+        }
+        .modal-head{
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+</style>
+<section class="tffty_tri">
+    <img src="~/images/innerpage_banner.png" class="gffdf_tri" />
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <div class="fvgjh_tri">Home</div>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="fvgjh_tri">Projects</div>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Plots</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="main newbackgroundcolor_Image">
+    <div class="container">
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/villa_montana_image.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/villa_montana_image.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Villa Montana</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block" >
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/tarangan_image1.jpg" data-fancybox="Blue Peaks" data-caption="Blue Peaks">
+                    <div class="effect effect-nine">
+                        <img src="~/images/tarangan_image1.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Tarangan</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Nest_image1.jpg" data-fancybox="Countryside Boulevard" data-caption="Countryside Boulevard">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Nest_image1.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Nest</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/countryside_image1.jpg" data-fancybox="Greenz County" data-caption="Greenz County">
+                    <div class="effect effect-nine">
+                        <img src="~/images/countryside_image1.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Countryside</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/green_wood_image.jpg" data-fancybox="gallery" data-caption="Caption Images 1">
+                    <div class="effect effect-nine">
+                        <img src="~/images/green_wood_image.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Green Wood</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/vikrant_ruby_image1.jpg" data-fancybox="gallery" data-caption="Caption Images 1">
+                    <div class="effect effect-nine">
+                        <img src="~/images/vikrant_ruby_image1.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Vikrant Ruby</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Green_city_image.jpg" data-fancybox="gallery" data-caption="Caption Images 1">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Green_city_image.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Greenz County</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li>Maha RERA No - P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li></br><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li></br><li>Hurry Up… Grab this opportunity</li></ul></br><li>Book a flat of your choice Floor with best Price, giving just only Rs. 51000/-  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li>Hurry NOW</li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI FLORA, ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+      
+    </div>
+</main>
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content newwidthcontrolcolrs">
+            <div class="modal-header modal-head">
+                <h5 class="modal-title newformheading newfontclassespopup" id="exampleModalLabel"></h5>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body modal-back fixedbodysshshs">
+                <div class="newformtitle"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js'></script>
+
+<script>
+$(document).ready(function(){
+    $(document).on("click", ".changeformtitle", function () {
+        var formtitle = $(this).attr("formtitle");
+        $(".newformtitle").html(formtitle);
+        var formheading = $(this).attr("formheading");
+        $(".newformheading").html(formheading);
+    })
+});
+</script>
+
+<script>
+    // Fancybox Configuration
+    $('[data-fancybox="gallery"]').fancybox({
+        buttons: [
+          "slideShow",
+          "thumbs",
+          "zoom",
+          "fullScreen",
+          "share",
+          "close"
+        ],
+        loop: false,
+        protect: true
+    });
+</script>

@@ -1,0 +1,586 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>D:\ETPL-18\Trishna\Workspace\OspreyNestHomes\publish</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ApplicationInsights.config">
+      <publishTime>09/17/2024 14:59:00</publishTime>
+    </File>
+    <File Include="bin/ApplicationInsights.config">
+      <publishTime>09/17/2024 14:59:00</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Agent.Intercept.dll">
+      <publishTime>12/07/2015 19:04:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.DependencyCollector.dll">
+      <publishTime>03/10/2016 14:26:18</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
+      <publishTime>03/10/2016 14:26:26</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
+      <publishTime>03/09/2016 12:00:14</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Web.dll">
+      <publishTime>03/10/2016 14:26:26</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.WindowsServer.dll">
+      <publishTime>03/10/2016 14:26:26</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.dll">
+      <publishTime>03/09/2016 11:57:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>06/15/2015 02:06:24</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>04/23/2012 15:23:58</publishTime>
+    </File>
+    <File Include="bin/OspreyNestHomes.dll">
+      <publishTime>12/02/2024 17:53:42</publishTime>
+    </File>
+    <File Include="bin/OspreyNestHomes.dll.config">
+      <publishTime>10/14/2024 15:53:38</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>06/18/2015 20:19:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>01/28/2015 04:02:18</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>01/28/2015 04:02:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.Deployment.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.Razor.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="blog/css/bootstrap.min.css">
+      <publishTime>11/26/2024 11:58:43</publishTime>
+    </File>
+    <File Include="blog/css/header.css">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/css/icofont.min.css">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/css/new.css">
+      <publishTime>11/26/2024 13:52:50</publishTime>
+    </File>
+    <File Include="blog/css/new_21june2021.css">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/css/owl.carousel.min.css">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/css/style-13-feb-2024.css">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/css/style.css">
+      <publishTime>11/26/2024 12:29:45</publishTime>
+    </File>
+    <File Include="blog/default.aspx">
+      <publishTime>11/26/2024 12:50:45</publishTime>
+    </File>
+    <File Include="blog/js/bootstrap.min.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/jquery.min.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/lottie.min.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/main.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/owl.carousel.min.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/script1.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/scroll-custom.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/scroll.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/js/spring.js">
+      <publishTime>09/21/2024 16:29:24</publishTime>
+    </File>
+    <File Include="blog/PostDetails.aspx">
+      <publishTime>11/26/2024 13:04:31</publishTime>
+    </File>
+    <File Include="blog/postmaster.Master">
+      <publishTime>12/02/2024 17:53:02</publishTime>
+    </File>
+    <File Include="css/Aboutus.css">
+      <publishTime>12/02/2024 12:18:21</publishTime>
+    </File>
+    <File Include="css/aos.css">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="css/Apartment.css">
+      <publishTime>12/02/2024 10:58:21</publishTime>
+    </File>
+    <File Include="css/bootstrap.min.css">
+      <publishTime>10/04/2024 19:51:01</publishTime>
+    </File>
+    <File Include="css/contact.css">
+      <publishTime>11/30/2024 11:50:35</publishTime>
+    </File>
+    <File Include="css/Current_Opening.css">
+      <publishTime>09/27/2024 17:29:26</publishTime>
+    </File>
+    <File Include="css/HomeBuyers_login.css">
+      <publishTime>12/02/2024 17:51:51</publishTime>
+    </File>
+    <File Include="css/materialicons.css">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="css/owl.carousel.min.css">
+      <publishTime>11/30/2024 12:20:40</publishTime>
+    </File>
+    <File Include="css/owl.theme.default.min.css">
+      <publishTime>11/30/2024 12:21:16</publishTime>
+    </File>
+    <File Include="css/responsive.css">
+      <publishTime>12/02/2024 10:46:58</publishTime>
+    </File>
+    <File Include="css/Services.css">
+      <publishTime>11/14/2024 19:29:37</publishTime>
+    </File>
+    <File Include="css/style - Copy.css">
+      <publishTime>11/16/2024 13:19:19</publishTime>
+    </File>
+    <File Include="css/style.css">
+      <publishTime>11/30/2024 13:23:50</publishTime>
+    </File>
+    <File Include="css/style_11_Oct_2024.css">
+      <publishTime>10/11/2024 15:47:49</publishTime>
+    </File>
+    <File Include="css/style_25Sep2024.css">
+      <publishTime>09/25/2024 11:17:19</publishTime>
+    </File>
+    <File Include="FileUploadHandler.ashx">
+      <publishTime>11/26/2024 18:39:05</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>09/17/2024 14:58:45</publishTime>
+    </File>
+    <File Include="images/about_bg.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/adani_realty.svg">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/arrow_right.svg">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Artihant_city_image1.jpg">
+      <publishTime>10/06/2024 13:59:42</publishTime>
+    </File>
+    <File Include="images/Assistance_bg.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/banner/Schoolbuilding - Copy.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/banner/Schoolbuilding.png">
+      <publishTime>09/17/2024 16:48:50</publishTime>
+    </File>
+    <File Include="images/banner/Students - Copy.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/banner/Students.png">
+      <publishTime>09/17/2024 16:50:33</publishTime>
+    </File>
+    <File Include="images/Channel_partner_final.png">
+      <publishTime>10/04/2024 17:12:56</publishTime>
+    </File>
+    <File Include="images/Channel_partner_final1.png">
+      <publishTime>10/10/2024 11:51:41</publishTime>
+    </File>
+    <File Include="images/Commercial.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/countryside_image1.jpg">
+      <publishTime>10/06/2024 14:19:45</publishTime>
+    </File>
+    <File Include="images/crisilverified.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/download.svg">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/f1.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/f2.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/f3.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/favicon.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/female-dummy-img.png">
+      <publishTime>10/31/2024 22:37:14</publishTime>
+    </File>
+    <File Include="images/final_imag122.jpg">
+      <publishTime>10/10/2024 11:54:11</publishTime>
+    </File>
+    <File Include="images/Flats_icons.png">
+      <publishTime>10/10/2024 13:37:22</publishTime>
+    </File>
+    <File Include="images/Florance_Landmark.png">
+      <publishTime>10/04/2024 16:54:30</publishTime>
+    </File>
+    <File Include="images/footer_logo.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Globally/g1.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Globally/g2.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Globally/g3.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Globally/g4.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/gold-coin.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/google.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Green_city_image.jpg">
+      <publishTime>10/06/2024 14:31:40</publishTime>
+    </File>
+    <File Include="images/green_wood_image.jpg">
+      <publishTime>10/06/2024 14:21:55</publishTime>
+    </File>
+    <File Include="images/Guardian-Lakeshire.jpg">
+      <publishTime>11/12/2024 17:19:41</publishTime>
+    </File>
+    <File Include="images/HomeLoanAssistance_icon.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Hospitality.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/icon1.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/icons.png">
+      <publishTime>09/23/2024 14:00:49</publishTime>
+    </File>
+    <File Include="images/Industrial.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/innerpage_banner.png">
+      <publishTime>09/21/2024 14:02:32</publishTime>
+    </File>
+    <File Include="images/iso.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Kartik_Enclave.png">
+      <publishTime>10/04/2024 16:36:39</publishTime>
+    </File>
+    <File Include="images/Krishna_valley_image1.jpg">
+      <publishTime>10/06/2024 14:03:10</publishTime>
+    </File>
+    <File Include="images/LegalAdvice_icon.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/logo-facebook.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/logo.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Narmada1222.png">
+      <publishTime>10/04/2024 16:43:22</publishTime>
+    </File>
+    <File Include="images/Nest_image1.jpg">
+      <publishTime>10/06/2024 14:17:15</publishTime>
+    </File>
+    <File Include="images/pin.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/project1.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Properties_bg.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/rating1.svg">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/rating2.svg">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Residential.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Retail.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/rightproperty_bg.jpg">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Sai_Krupa_Valley.png">
+      <publishTime>10/04/2024 16:40:35</publishTime>
+    </File>
+    <File Include="images/SamruddhiHeights_final.png">
+      <publishTime>10/04/2024 16:59:55</publishTime>
+    </File>
+    <File Include="images/Samruddhi_Flora.png">
+      <publishTime>10/04/2024 16:46:30</publishTime>
+    </File>
+    <File Include="images/search-interface-symbol.png">
+      <publishTime>10/11/2024 17:12:40</publishTime>
+    </File>
+    <File Include="images/SearchShortlisting_icon.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Services_bg.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Services_new_bg.png">
+      <publishTime>11/14/2024 19:05:51</publishTime>
+    </File>
+    <File Include="images/SiteVisit_icon.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Sunity_image.png">
+      <publishTime>10/04/2024 16:52:17</publishTime>
+    </File>
+    <File Include="images/tarangan_image1.jpg">
+      <publishTime>10/06/2024 14:14:10</publishTime>
+    </File>
+    <File Include="images/testimonial-img.png">
+      <publishTime>10/31/2024 22:37:14</publishTime>
+    </File>
+    <File Include="images/The_Mist.png">
+      <publishTime>10/04/2024 16:56:40</publishTime>
+    </File>
+    <File Include="images/threads_logo.png">
+      <publishTime>11/27/2024 17:39:29</publishTime>
+    </File>
+    <File Include="images/TopDevelopers_bg.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Townships.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/UnitBooking_icon.png">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="images/Untitled %28800 x 450 px%29.gif">
+      <publishTime>09/28/2024 11:59:56</publishTime>
+    </File>
+    <File Include="images/Verma_Solitaire.png">
+      <publishTime>10/04/2024 16:30:12</publishTime>
+    </File>
+    <File Include="images/vikrant_ruby_image1.jpg">
+      <publishTime>10/06/2024 14:24:20</publishTime>
+    </File>
+    <File Include="images/villa_montana_image.jpg">
+      <publishTime>10/06/2024 14:10:31</publishTime>
+    </File>
+    <File Include="images/Whatwedo.png">
+      <publishTime>09/21/2024 15:32:33</publishTime>
+    </File>
+    <File Include="images/Zen_county_image12.jpg">
+      <publishTime>10/06/2024 13:56:17</publishTime>
+    </File>
+    <File Include="js/aos.js">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="js/applyjob.js">
+      <publishTime>11/26/2024 18:38:48</publishTime>
+    </File>
+    <File Include="js/bootstrap.bundle.min.js">
+      <publishTime>11/16/2024 14:03:50</publishTime>
+    </File>
+    <File Include="js/index.js">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="js/jquery.min.js">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="js/jquery1.12.4.min.js">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="js/owl.carousel.min.js">
+      <publishTime>11/16/2024 14:04:41</publishTime>
+    </File>
+    <File Include="js/script - Copy.js">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="js/script.js">
+      <publishTime>09/17/2024 14:59:34</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>09/17/2024 14:59:00</publishTime>
+    </File>
+    <File Include="scripts/ai.0.22.9-build00167.js">
+      <publishTime>09/17/2024 14:59:00</publishTime>
+    </File>
+    <File Include="scripts/ai.0.22.9-build00167.min.js">
+      <publishTime>09/17/2024 14:59:00</publishTime>
+    </File>
+    <File Include="Views/Home/Aboutus.cshtml">
+      <publishTime>12/02/2024 11:55:52</publishTime>
+    </File>
+    <File Include="Views/Home/AllProject.cshtml">
+      <publishTime>12/02/2024 11:44:34</publishTime>
+    </File>
+    <File Include="Views/Home/Apartment.cshtml">
+      <publishTime>12/02/2024 11:32:00</publishTime>
+    </File>
+    <File Include="Views/Home/Apartment_11_Oct_2024.cshtml">
+      <publishTime>10/14/2024 14:01:00</publishTime>
+    </File>
+    <File Include="Views/Home/Bungalow.cshtml">
+      <publishTime>12/02/2024 11:51:14</publishTime>
+    </File>
+    <File Include="Views/Home/Contactus - Copy.cshtml">
+      <publishTime>11/26/2024 14:11:39</publishTime>
+    </File>
+    <File Include="Views/Home/Contactus.cshtml">
+      <publishTime>11/29/2024 17:06:17</publishTime>
+    </File>
+    <File Include="Views/Home/Corporate_Information.cshtml">
+      <publishTime>11/29/2024 17:06:20</publishTime>
+    </File>
+    <File Include="Views/Home/Current_Opening.cshtml">
+      <publishTime>11/29/2024 17:06:23</publishTime>
+    </File>
+    <File Include="Views/Home/Flats.cshtml">
+      <publishTime>12/02/2024 11:39:02</publishTime>
+    </File>
+    <File Include="Views/Home/Flats_11_Oct_2024.cshtml">
+      <publishTime>10/11/2024 14:19:08</publishTime>
+    </File>
+    <File Include="Views/Home/HomeBuyers_login.cshtml">
+      <publishTime>11/16/2024 12:54:42</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>12/02/2024 10:56:05</publishTime>
+    </File>
+    <File Include="Views/Home/Index_11_Oct_2024.cshtml">
+      <publishTime>10/11/2024 16:37:27</publishTime>
+    </File>
+    <File Include="Views/Home/login - Copy %282%29.cshtml">
+      <publishTime>12/02/2024 16:51:27</publishTime>
+    </File>
+    <File Include="Views/Home/login - Copy.cshtml">
+      <publishTime>12/02/2024 13:41:40</publishTime>
+    </File>
+    <File Include="Views/Home/login.cshtml">
+      <publishTime>12/02/2024 17:41:33</publishTime>
+    </File>
+    <File Include="Views/Home/Plots.cshtml">
+      <publishTime>12/02/2024 11:35:02</publishTime>
+    </File>
+    <File Include="Views/Home/Plots_11_Oct_2024.cshtml">
+      <publishTime>10/11/2024 13:39:26</publishTime>
+    </File>
+    <File Include="Views/Home/Privacy_Policy.cshtml">
+      <publishTime>11/29/2024 17:06:35</publishTime>
+    </File>
+    <File Include="Views/Home/Services.cshtml">
+      <publishTime>11/29/2024 17:06:37</publishTime>
+    </File>
+    <File Include="Views/Home/Submit_Resume.cshtml">
+      <publishTime>11/29/2024 18:46:04</publishTime>
+    </File>
+    <File Include="Views/Home/Termsandconditions.cshtml">
+      <publishTime>11/29/2024 17:09:33</publishTime>
+    </File>
+    <File Include="Views/Home/Testimonials - Copy.cshtml">
+      <publishTime>10/14/2024 14:07:41</publishTime>
+    </File>
+    <File Include="Views/Home/Testimonials.cshtml">
+      <publishTime>11/29/2024 17:09:36</publishTime>
+    </File>
+    <File Include="Views/Home/View_Current_Opening.cshtml">
+      <publishTime>11/29/2024 17:17:12</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout - Copy.cshtml">
+      <publishTime>09/17/2024 15:59:55</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>12/02/2024 17:53:27</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout_11_%29ct_2024.cshtml">
+      <publishTime>10/11/2024 16:07:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout_25Sep2024.cshtml">
+      <publishTime>09/24/2024 12:03:55</publishTime>
+    </File>
+    <File Include="Views/web.config">
+      <publishTime>09/17/2024 14:58:45</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>09/17/2024 15:00:34</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>10/14/2024 18:33:09</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,66 @@
+﻿@{
+    ViewBag.Title = "Current_Opening";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/Current_Opening.css" rel="stylesheet" />
+
+<section class="tffty_tri">
+    <img src="~/images/innerpage_banner.png" class="gffdf_tri" />
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Current Opening</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="job_details_section section_tri_1 all_page_bg" ng-controller="CurrentOpeningCtrl" ng-cloak>
+    <div class="container">
+        <div class="job_details_sec">
+            <div class="container">
+                <div class="row jobsBoxes">
+                    <!-- Loading -->
+                    <div class="col-md-12" ng-if="loading">
+                        <div class="jobBox-card">Loading openings…</div>
+                    </div>
+
+                    <!-- Error -->
+                    <div class="col-md-12" ng-if="!loading && error">
+                        <div class="jobBox-card">{{error}}</div>
+                    </div>
+
+                    <!-- Empty -->
+                    <div class="col-md-12" ng-if="!loading && !error && (!JobsDetail || !JobsDetail._BindJobListingValueUnit.length)">
+                        <div class="jobBox-card">No current openings.</div>
+                    </div>
+
+                    <!-- Jobs -->
+                    <div class="col-md-4" ng-repeat="x in JobsDetail._BindJobListingValueUnit track by (x.ListingID || $index)">
+                        <div class="jobBox-card">
+                            <h4 class="designation_heading_tri">{{x.ListingTitle}}</h4>
+                            <p class="etgehui_tri">{{x._BindJobFeedIDTable3.FeedListTopic}}</p>
+                            <p class="wriuj_tri">{{x.ListingCommercial}}</p>
+
+                            <!-- DYNAMIC LOCATION -->
+                            <p class="wew_tri">Location : {{formatLocation(x)}}</p>
+
+                            <a class="anchorLink apply_now_btn view_more_job"
+                               ng-href="/Home/View_Current_Opening?id={{x.ListingID}}"
+                               ng-click="SingleJob(x)">
+                                <span>View more<cite></cite></span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- /Jobs -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script src="~/js/Current_Opening.js"></script>
+}

@@ -1,0 +1,216 @@
+﻿@{
+    ViewBag.Title = "profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/css/profile.css" rel="stylesheet" />
+
+<section class="tffty_tri responsivebannersection ewfged_tri">
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Profile</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="wdyfgu_tri">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="uyfuyh_tri">
+                    <div class="lrghjk_tri">
+                        <div class="containerwf">
+                            <!-- NOTE: no hard-coded src here; we set it from JS to prevent rewrites -->
+                            <iframe id="myIframeschoolmobileapp"
+                                    src="about:blank"
+                                    width="100%"
+                                    scrolling="no"
+                                    style="height:88vh;border:0;"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        var GV_HOST = "https://www.grapevine.work";
+        var GV_ORIGIN = GV_HOST; // for postMessage origin check
+
+        // ---------- tiny utils ----------
+        function getParam(name) {
+            var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
+            return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+        }
+        function setCookie(name, value, days) {
+            try {
+                var d = new Date();
+                d.setTime(d.getTime() + (days || 365) * 24 * 60 * 60 * 1000);
+                var expires = "expires=" + d.toUTCString();
+                document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/;SameSite=Lax";
+            } catch (e) { }
+        }
+        function getCookie(name) {
+            try {
+                var arr = ("; " + document.cookie).split("; " + name + "=");
+                if (arr.length === 2) return decodeURIComponent(arr.pop().split(";").shift());
+            } catch (e) { }
+            return "";
+        }
+        function httpGetJson(url) {
+            // Prefer Angular $http if available (same-origin cookies, interceptors), else fetch
+            try {
+                var $http = angular.element(document.body).injector().get('$http');
+                return $http.get(url).then(function (r) { return r && r.data; });
+            } catch (e) {
+                return fetch(url, { credentials: "same-origin" }).then(function (r) { return r.json(); });
+            }
+        }
+
+        // ---------- AccessToken (already defined in index.js; keep a local no-op fallback) ----------
+        var AccessToken = (window.AccessToken || {
+            get: function () { return getCookie('AccessToken') || (localStorage.getItem('AccessToken') || ''); }
+        });
+
+        // ---------- resolvers ----------
+        function resolveFeedChannelId() {
+            return new Promise(function (resolve) {
+                // 1) URL param override (optional convenience)
+                var fromQS = getParam("FeedChannelID");
+                if (fromQS) return resolve(fromQS);
+
+                // 2) Cookie (set in Index via GetOxyzenUserEntityFeedChannelID)
+                var fromCookie = getCookie("LeadFeedChannelID");
+                if (fromCookie) return resolve(fromCookie);
+
+                // 3) API fallback
+                httpGetJson("/Home/GetOxyzenUserEntityFeedChannelID")
+                    .then(function (val) {
+                        if (val) { setCookie("LeadFeedChannelID", String(val), 365); resolve(String(val)); }
+                        else resolve("");
+                    })
+                    .catch(function () { resolve(""); });
+            });
+        }
+
+        function resolveContactId() {
+            return new Promise(function (resolve) {
+                // 1) URL param (strongest)
+                var fromQS = getParam("Contact_ID");
+                if (fromQS) return resolve(fromQS);
+
+                // 2) Cookie
+                var fromCookie = getCookie("OxyzenContactID");
+                if (fromCookie) return resolve(fromCookie);
+
+                // 3) Try dedicated endpoint if you have it
+                httpGetJson("/Home/GetOxyzenUserContactID")
+                    .then(function (data) {
+                        var cid = (data && (data.Contact_ID || data.contact_id || data.id)) || "";
+                        if (cid) { setCookie("OxyzenContactID", String(cid), 365); resolve(String(cid)); }
+                        else throw new Error("empty");
+                    })
+                    .catch(function () {
+                        // 4) Generic details endpoint as a fallback (expects ActionResult.result[0] JSON having Contact_ID)
+                        httpGetJson("/Home/GetOxyzenUserDetails")
+                            .then(function (resp) {
+                                var cid = "";
+                                try {
+                                    var r0 = resp && resp.ActionResult && resp.ActionResult.result && resp.ActionResult.result[0];
+                                    var json = r0 ? ($.parseJSON ? $.parseJSON(r0) : JSON.parse(r0)) : null;
+                                    cid = json && (json.Contact_ID || json.contact_id || json.Id || json.ID) || "";
+                                } catch (e) { /* ignore */ }
+                                if (cid) { setCookie("OxyzenContactID", String(cid), 365); resolve(String(cid)); }
+                                else resolve("");
+                            })
+                            .catch(function () { resolve(""); });
+                    });
+            });
+        }
+
+        function buildProfileUrl(contactId, feedChannelId, token) {
+            var u = GV_HOST + "/workplace/User_Profile"
+                + "?Contact_ID=" + encodeURIComponent(contactId || "")
+                + "&FeedChannelID=" + encodeURIComponent(feedChannelId || "");
+            if (token) u += "&AccessToken=" + encodeURIComponent(token);
+            return u;
+        }
+
+        // ---------- main ----------
+        function boot() {
+            var iframe = document.getElementById("myIframeschoolmobileapp");
+            if (!iframe) return;
+
+            // Resolve both IDs in parallel
+            Promise.all([resolveContactId(), resolveFeedChannelId()])
+                .then(function (arr) {
+                    var contactId = arr[0] || "";     // must-have
+                    var feedId = arr[1] || "25";      // sensible default already used across site
+
+                    if (!contactId) {
+                        // Dev-friendly visible hint (won't break UX; still opens generic target)
+                        console.warn("[profile] Could not resolve Contact_ID; using fallback.");
+                        var note = document.createElement("div");
+                        note.style.cssText = "padding:10px;border:1px dashed #d33;background:#fff7f7;color:#b00020;margin:10px 0;border-radius:6px;font:13px/1.4 system-ui,Segoe UI,Roboto,Arial";
+                        note.textContent = "Contact_ID missing; showing fallback profile. Ensure you pass ?Contact_ID=... or set cookie 'OxyzenContactID' or expose /Home/GetOxyzenUserContactID.";
+                        // comment next line if you don't want a visible banner in production
+                        // iframe.parentNode.insertBefore(note, iframe);
+                        contactId = "APL-5"; // last-resort fallback (avoid blank page)
+                    }
+
+                    var token = (AccessToken && AccessToken.get && AccessToken.get()) || "";
+                    var FRAME_URL = buildProfileUrl(contactId, feedId, token);
+
+                    // 1) Set the absolute URL
+                    iframe.setAttribute("src", FRAME_URL);
+                    try { console.log("[profile] iframe src ->", FRAME_URL); } catch (e) { }
+
+                    // 2) Verify it didn't get rewritten locally
+                    setTimeout(function () {
+                        var resolved = iframe.getAttribute("src") || iframe.src || "";
+                        if (resolved.indexOf(GV_HOST + "/") !== 0) {
+                            console.warn("[profile] iframe src resolved unexpectedly:", resolved);
+                            var fallback = document.createElement("div");
+                            fallback.style.cssText = "padding:12px;border:1px solid #e33;background:#fff4f4;color:#b00020;margin:10px 0;border-radius:6px;font:14px/1.4 system-ui,Segoe UI,Roboto,Arial";
+                            fallback.innerHTML =
+                                "We couldn’t embed the external profile due to a local route collision. " +
+                                "<a href=\"" + FRAME_URL + "\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:600;\">Open Profile in a new tab</a>";
+                            iframe.parentNode.insertBefore(fallback, iframe);
+                            try { window.open(FRAME_URL, "_blank", "noopener"); } catch (e) { }
+                        }
+                    }, 50);
+
+                    // 3) Theme message once it loads
+                    iframe.addEventListener("load", function () {
+                        try { iframe.contentWindow.postMessage("add_schoolmobileapp_themebody2_class", GV_ORIGIN); } catch (e) { }
+                    });
+
+                    // 4) Auto-resize on messages from GV
+                    window.addEventListener("message", function (evt) {
+                        if (evt.origin !== GV_ORIGIN) return;
+                        var h = 0;
+                        if (typeof evt.data === "number") h = evt.data;
+                        else if (evt.data && typeof evt.data === "object" && evt.data.type === "iframeHeight") h = evt.data.value;
+                        if (h && !isNaN(h)) {
+                            iframe.style.height = Math.max(400, Number(h)) + "px";
+                        }
+                    });
+                });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", boot);
+        } else {
+            boot();
+        }
+    })();
+</script>
+
+

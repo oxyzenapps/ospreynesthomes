@@ -1,0 +1,627 @@
+﻿ 
+     .giuh_tri {
+    margin-bottom: 30px;
+}
+
+img.yuffy_tri {width: 265px;}
+        .uyfvh_tri {
+    display: block;
+    width: 50%;
+    text-align: left;
+    margin-bottom: 13px;
+    border: 1px solid #aeaeaea6;
+    margin-right: 16px;
+    text-align: center;
+    padding: 10px;
+}
+.uyfvh_tri:last-child{
+    margin-right:0;
+}
+.igyyig_tri form {
+    width: 100%;
+}
+
+        .uyfggg_tri {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        body {
+            font-family: Rubik, sans-serif;
+            /* background: radial-gradient(19% 51% at 51% 34%, rgba(128, 237, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), radial-gradient(32% 85% at 100% 38%, rgba(255, 128, 184, 0.15) 0%, rgba(255, 255, 255, 0) 100%), radial-gradient(16% 43% at 0% 56%, rgba(255, 196, 179, 0.2) 0%, rgba(255, 255, 255, 0) 100%), rgb(247, 249, 253); */
+            height: 100vh;
+            overflow: hidden;
+            background-image: url(../images/TopDevelopers_bg.png);    position: relative;
+        }
+
+        .igyyig_tri input, .igyyig_tri select {
+            display: block;
+            width: 100%;
+            height: 40px;
+            padding: 0 10px;
+            font-size: 13px;
+            line-height: 22px;
+            color: #555;
+            background-color: #f5f8fa;
+            background-image: none;
+            border: 1px solid #cbd6e2;
+            border-radius: 3px;
+        }
+
+        .igyyig_tri {
+            position: relative;
+            width: 75%;
+            box-shadow: 0 4px 6px -2px #1018280d, 0 12px 16px -4px #1018281a;
+            background: #fff;
+           /* padding: 20px 25px 27px;*/
+            margin: auto;
+        }
+
+        .iugguy_tri {
+            text-align: center;
+        }
+
+ .uyfg_tri {
+    font-size: 15px;
+    margin-bottom: 4px;
+    font-weight: 500;
+    text-align: left;
+}
+        .iuggui_tri {
+        font-size: 13px;
+        color: #737373;
+        margin-top: 4px;
+        font-weight: 400;
+        }
+
+        .uyghjg_tri {
+            margin-bottom: 15px;
+        }
+
+        .iuftguy_tri {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .iugh_tri {
+            width: 38%;
+            position: relative;
+            margin-left: auto;
+        }
+
+        .igyyig_tri form {
+            display: inline-block;
+        }
+        /*animate course bg*/
+        .a-one {
+            width: 100px;
+            height: 100px;
+            background-color: #0030602e;
+            opacity: 0.5;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: 150px;
+            animation: MoveUpDown 5s linear infinite;
+        }
+
+        .a-two {
+            width: 150px;
+            height: 150px;
+            background-color: #ff61001c;
+            opacity: 0.7;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            left: 200px;
+            animation: MoveUpDownTwo 9s linear infinite;
+        }
+
+        .a-three {
+            width: 120px;
+            height: 120px;
+            background-color: #0030602e;
+            opacity: 0.2;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 120px;
+            left: 300px;
+            animation: MoveUpDownThree 5s linear infinite;
+        }
+
+        .a-four {
+            width: 80px;
+            height: 80px;
+            background-color: #ff61001c;
+            opacity: 0.4;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            animation: MoveUpDownFour 15s linear infinite;
+        }
+
+        .a-five {
+            width: 50px;
+            height: 50px;
+            background-color: #f7eef7;
+            opacity: 0.9;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 200px;
+            right: 0;
+            animation: MoveUpDownFive 8s linear infinite;
+        }
+
+        .a-six {
+            width: 175px;
+            height: 175px;
+            background-color: #ff61001c;
+            opacity: 0.6;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 250px;
+            right: 200px;
+            animation: MoveUpDownSix 7s linear infinite;
+        }
+
+        .a-seven {
+            width: 250px;
+            height: 250px;
+            background-color: #ff61001c;
+            opacity: 0.3;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: 450px;
+            right: 0;
+            animation: MoveUpDownSeven 6s linear infinite;
+        }
+
+        .a-eight {
+            width: 75px;
+            height: 75px;
+            background-color: #ff61001c;
+            opacity: 0.4;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: 350px;
+            animation: MoveUpDownEight 11s linear infinite;
+        }
+
+        .a-nine {
+            width: 45px;
+            height: 45px;
+            background-color: #f7eef7;
+            opacity: 0.7;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            left: 450px;
+            animation: MoveUpDownNine 12s linear infinite;
+        }
+
+        .a-ten {
+            width: 150px;
+            height: 150px;
+            background-color: #ff61001c;
+            opacity: 0.6;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            animation: MoveUpDownTen 14s linear infinite;
+        }
+
+        @keyframes a-one {
+            from {
+                top: 0;
+                left: 0;
+            }
+
+            to {
+                top: 100px;
+                left: 100px;
+            }
+        }
+
+        @keyframes MoveUpDown {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 500px;
+            }
+        }
+
+        @keyframes MoveUpDownTwo {
+            0%, 100% {
+                left: 0;
+            }
+
+            50% {
+                bottom: 900px;
+            }
+        }
+
+        @keyframes MoveUpDownThree {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 1100px;
+            }
+        }
+
+        @keyframes MoveUpDownFour {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 750px;
+            }
+        }
+
+        @keyframes MoveUpDownFive {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 250px;
+            }
+        }
+
+        @keyframes MoveUpDownSix {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 800px;
+            }
+        }
+
+        @keyframes MoveUpDownSeven {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 375px;
+            }
+        }
+
+        @keyframes MoveUpDownEight {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 570px;
+            }
+        }
+
+        @keyframes MoveUpDownNine {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 875px;
+            }
+        }
+
+        @keyframes MoveUpDownTen {
+            0%, 100% {
+                bottom: 0;
+            }
+
+            50% {
+                bottom: 900px;
+            }
+        }
+        /*animate course bg*/
+        .ryhtuhtg_tri button,  .ryhtuhtg_tri a {
+        color: #fff;
+        margin-bottom: 0;
+        background-color: #122f4d;
+        border-color: #122f4d;
+        width: 100%;
+        border-radius: 5px;
+        padding: 8px;    display: inline-block;
+        }
+        .ryhtuhtg_tri button:hover , .ryhtuhtg_tri a:hover{
+            color:#fff;
+            outline: none;
+            text-decoration: none;
+        }
+        @media only screen and (max-width: 991px) {
+        .igyyig_tri {
+        width: 97%;
+        padding: 20px 10px 27px;
+    }
+            .popup_section_tri {
+    width: 96%!important;
+}
+        }
+
+        .popup_name_tri {
+            position: fixed;
+            inset: 0px;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.68);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup_section_tri {
+            margin: auto;
+            width: 38%;
+            color: black;
+            background: white;
+            padding: 25px 52px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        p.heading_tri_p {
+            margin-bottom: 3px;
+            font-size: 22px;
+            margin-top: 8px;
+        }
+
+        p.text_p {
+            font-size: 14px;
+        }
+
+        .guhfh_tri {
+            border-radius: 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            letter-spacing: 0.25px;
+            transition: all 0.08s linear 0s;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 0px;
+            background-color: rgb(255, 97, 0);
+            box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0.428571rem 0px;
+            padding: 6px 22px;
+            border: 0;
+            margin: auto;
+        }
+        .grfgh_tri span.agree-condition {
+    color: #000;
+    line-height: 20px;
+    font-size: 13px;
+    text-align: left!important;
+    display: block;
+    font-weight: 500;
+}
+.grfgh_tri input {
+    height: 14px;
+    width: 14px;
+    margin-right: 10px;
+    position: relative;
+    top: 2px;
+}
+.grfgh_tri .checkbox label {
+    display: flex;
+    text-align: left;
+}
+.yufguy_tri {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #122f4d;
+    width: 100%;
+    text-align: left;
+}
+
+.yuguy_tri {
+    display: flex;
+    background-color: #f5f8fa;
+    background-image: none;
+    border: 1px solid #cbd6e2;
+    border-radius: 3px;
+}
+.giuy_tri {
+    width: 18%;
+    margin-right: 12px;
+    position: relative;
+}
+.giuy_tri select {
+    padding: 0 0 0 10px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.giuy_tri select:after {content:"";}
+.uyrty_tri {
+    display: flex;
+    margin-bottom: 26px;
+}
+.ytdyw_tri {
+    width: 30px;
+    margin: auto;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+img.dwd_tri {
+    width: 100%;
+}
+/*===================*/
+.dtrdrt_tri {
+    width: 50%;
+}
+
+img.ghryfhg_tri {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+.uyfefvh_tri {
+    margin-bottom: 20px;
+    /* display: none; */
+}
+.yuguy_tri select, .yuguy_tri input {
+    background: no-repeat;
+    border: 0;
+}
+.rgf_tri {
+    position: absolute;
+    bottom: 12px;
+    right: 0;
+    font-size: 16px;
+}
+
+span.giuy_tri:after {
+    content:"";
+    position: absolute;
+    right: -10px;
+    height: 18px;
+    border-right: 1px solid #d3d3d3;
+    bottom: 10px;
+}
+.yuguy_tri.uyfvh_tri {
+    align-items: center;
+    padding: 8px 5px;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+.yuguy_tri.uyfvh_tri .yufguy_tri {
+    margin: 0;
+}
+.iuftguy_tri:before {
+    content:"";
+    position: absolute;
+    right: 0;
+    width: 38%;
+    /* background: #bf272e; */
+    height: 100vh;
+    background: linear-gradient(rgb(4 49 116), rgb(0 2 4));
+}
+
+.yuguy_tri.uyfvh_tri.active_tab {
+    border: 1px solid #bf272e;
+    background: #f9f1f1;
+}
+
+.yuguy_tri.uyfvh_tri.active_tab .ytdyw_tri {
+    color: #bf272e;
+}
+
+.yuguy_tri.uyfvh_tri.active_tab .yufguy_tri {
+    color: #bf272e;
+}
+
+.ifuguyh_tri {
+    display: flex;
+    align-items: center;
+}
+.ifuguyh_tri input {
+    text-align: left;
+}
+.ifuguyh_tri .yuguy_tri {
+    margin-right: 10px;
+}
+
+.ifuguyh_tri .yuguy_tri:last-child {
+    margin-right: 0;
+}
+.efdfe_tri {
+    display: flex;
+    justify-content: end;
+    font-size: 12px;
+    margin-top: 9px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+a.gerd_tri {
+    color: #bf272e;
+    margin-left: 5px;
+}
+@media screen and (max-width: 991px) {
+    .iugh_tri {
+    width: 100%;
+}
+    .iuftguy_tri:before {
+    width: 100%;
+    background: linear-gradient(rgb(4 49 116 / 49%), rgb(2 2 2 / 57%));
+}
+    .yuguy_tri.uyfvh_tri {
+    margin-right: 5px;    padding: 8px 5px 8px 0;
+}
+    .yuguy_tri.uyfvh_tri:last-child{
+        margin-right:0;
+    }
+}
+/*===================*/
+.uygrfgfg_tri {
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #f3f3f3;
+    padding-bottom: 10px;
+}
+.deger_tri {
+    text-align: left;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+.efed_tri {
+    font-size: 12px;
+}
+.tguygy_tri {
+    font-size: 14px;
+    font-weight: 500;
+}
+.refv_tri {
+    margin-bottom: 12px;
+    /* border-bottom: 1px solid #f3f3f3; */
+    /* padding-bottom: 10px; */
+}
+.tgryhu_tri {
+    font-weight: 400;
+    font-size: 13px;
+}
+/*===================*/
+.uygrg_tri {
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+}
+.yugefduy_tri {
+    display: flex;
+}
+.yugefduy_tri .egr_tri {
+    width: 50%;
+    margin-right: 12px;
+}
+.yugefduy_tri .egr_tri:last-child {
+    margin-right: 0;
+}
+.yuguy_tri.griug_tri {
+    width: 100%;
+}
+
+
+
+
+

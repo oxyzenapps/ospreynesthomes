@@ -1,0 +1,279 @@
+﻿<link href="~/css/loginpopup.css" rel="stylesheet" />
+@*<button type="button" class="btn btn-primary yifetyf_tri">
+    Open Login Popup
+</button>*@
+<script>
+    $(document).on("click", ".yifetyf_tri", function () {
+       // $(".rhdt_popup_tri").show();
+        $(".rhdt_popup_tri").addClass("activepopup_tri");
+    })
+    $(document).on("click", ".closeloginpopup_btn", function () {
+      //  $(".rhdt_popup_tri").hide();
+        $(".rhdt_popup_tri").removeClass("activepopup_tri");
+    })
+    $(document).ready(function () {
+        $(".get_otp_btn").click(function () {
+            $(".uyfg_tri").html("Verify your phone number");
+            $(".otp_section_section").show();
+            $(".get_otp_btn_section").hide();
+            $(".phonenumber_section").hide();
+            $(".email_section").hide();
+            $(".tabbing_section").hide();
+        });
+    })
+    $(document).ready(function () {
+        $(".LoginwithEmails_btn").click(function () {
+            $(".phonenumber_section").hide();
+            $(".email_section").show();
+            $(".LoginwithEmails_btn").addClass("active_tab");
+            $(".LoginwithPhoneNo_btn").removeClass("active_tab");
+        });
+    })
+    $(document).ready(function () {
+        $(".LoginwithPhoneNo_btn").click(function () {
+            $(".phonenumber_section").show();
+            $(".email_section").hide();
+            $(".LoginwithEmails_btn").removeClass("active_tab");
+            $(".LoginwithPhoneNo_btn").addClass("active_tab");
+        });
+    })
+    $(document).ready(function () {
+        $(".gotit_btn").click(function () {
+            $(".login_details_section").show();
+            $(".Welcome_page").hide();
+        });
+    })
+</script>
+<div class="rhdt_popup_tri" id="Login_popup">
+    <div class="etge_tri">
+        <div class="etfef_tri">
+            <div class="modalheader_tri">
+                <h5 class="modal-title">Login</h5>
+                <button type="button" class="closeloginpopup_btn" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modalbody_tri">
+                <div class="ofheuih_tr">
+                    @Html.Partial("_loginbox")
+                    <!--<div class="igyyig_tri">
+                        <div class="dwsdws_tri login_section">
+                            <div class="uyghjg_tri">
+                                <div class="uyfg_tri">How would you like to log in? Phone No./Email?</div>
+                            </div>
+                            <form>
+                                <div class="uyrty_tri tabbing_section">
+                                    <div class="LoginwithPhoneNo_btn yuguy_tri uyfvh_tri active_tab">
+                                        <div class="ytdyw_tri">
+                                            <i class="fa fa-phone rgrf_tri"></i>
+                                        </div>
+                                        <div class="yufguy_tri">Login with Phone No.</div>
+                                    </div>
+                                    <div class="LoginwithEmails_btn yuguy_tri uyfvh_tri">
+                                        <div class="ytdyw_tri">
+                                            <i class="fa fa-envelope-o rgrffd_tri"></i>
+                                        </div>
+                                        <div class="yufguy_tri">Login with Emails  </div>
+                                    </div>
+                                </div>
+                                <div class="trdrtf_tri">
+                                    <div class="tredrt_tri">
+                                        <div class="ughyjb_tri login_tri">
+                                            <div class="uyfefvh_tri phonenumber_section">
+                                                <div class="yufguy_tri">What's Your phone no.? </div>
+                                                <div class="yuguy_tri">
+                                                    <span class="giuy_tri">
+                                                        <select class="ser_tri">
+                                                            <option>+91</option>
+                                                        </select>
+                                                        <i class="fa fa-angle-down rgf_tri"></i>
+                                                    </span>
+                                                    <input type="tel" name="first_name" ng-model="LoginData.mobile_no" class="mand name onlyalphabets" placeholder="Enter your phone no.*" required="" autocomplete="off" maxlength="10" value="" ng-change="limitPhone()">
+                                                </div>
+                                            </div>
+                                            <div class="uyfefvh_tri email_section" style="display:none;">
+                                                <div class="yufguy_tri">What's Your email id? </div>
+                                                <div class="yuguy_tri">
+                                                    <input type="email" name="first_name" id="first_name" class="mand name onlyalphabets" placeholder="Enter your email id*" required="" autocomplete="off" maxlength="50" value="">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="uyfefvh_tri otp_section_section" style="display:none;">
+                                                <div class="yufguy_tri">
+                                                    Enter OTP sent to your mobile no.{{LoginData.mobile_no}}
+                                                </div>
+                                                <div class="ifuguyh_tri otp-grid">
+                                                    <div class="yuguy_tri" ng-repeat="i in [0,1,2,3,4,5] track by $index">
+                                                        <input type="text"
+                                                               class="mand name onlyalphabets otp-box"
+                                                               maxlength="1"
+                                                               inputmode="numeric"
+                                                               pattern="[0-9]*"
+                                                               ng-model="otpDigits[$index]"
+                                                               ng-change="onOtpChange($index, $event)"
+                                                               ng-keydown="onOtpKeydown($index, $event)"
+                                                               ng-paste="onOtpPaste($event, $index)">
+                                                    </div>
+                                                </div>
+
+                                                <div class="efdfe_tri">
+                                                    <div class="tghg_tri"></div>
+                                                    <div class="ewf_tri">Didn't receive OTP?</div>
+                                                    <a href="#!" class="gerd_tri" ng-click="GetOtp()">RESEND</a>
+                                                </div>
+
+                                                <div class="ryhtuhtg_tri">
+                                                    <button type="button"
+                                                            id="btnsubmit"
+                                                            class="buttonStyleOrange text-uppercase btnsubmit gfgfgf_tri OTP_btn"
+                                                            ng-disabled="(LoginData.otp||'').length !== 6"
+                                                            ng-click="VerifyOtp()">
+                                                        CONTINUE
+                                                    </button>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="ryhtuhtg_tri get_otp_btn_section">
+                                                <button type="button" id="btnsubmit" class="buttonStyleOrange text-uppercase btnsubmit gfgfgf_tri get_otp_btn" ng-click="GetOtp()">continue</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="dwsdws_tri Welcome_page" style="display:none;">
+                            <div class="yjhn_tri">
+                                <div class="uyghjg_tri">
+                                    <div class="uygrfgfg_tri">Welcome to <div class="tgryhu_tri">Please follow these House Rules.</div></div>
+                                </div>
+                                <div class="deger_tri">
+                                    <div class="refv_tri">
+                                        <div class="tguygy_tri">Be yourself </div>
+                                        <div class="efed_tri">Make sure your photo,age and bio are true to who you are.</div>
+                                    </div>
+                                    <div class="refv_tri">
+                                        <div class="tguygy_tri">Play it cool </div>
+                                        <div class="efed_tri">Respect other and treat them as you  would like to be treated.</div>
+                                    </div>
+                                    <div class="refv_tri">
+                                        <div class="tguygy_tri">Stay safe </div>
+                                        <div class="efed_tri">
+                                            Don't be too quick to give out personal information,
+                                            <a href="#!" class="rgegr_tri">Post Safely</a>
+                                        </div>
+                                    </div>
+                                    <div class="refv_tri">
+                                        <div class="tguygy_tri">Be proactive </div>
+                                        <div class="efed_tri">Always report bad behavior</div>
+                                    </div>
+                                </div>
+                                <div class="ryhtuhtg_tri">
+                                    <a href="#!" class="gotit_btn" ng-click="onGotIt()">GOT IT</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dwsdws_tri login_details_section" ng-show="showRegistration">
+                            <div class="uyghjg_tri">
+                                <div class="uygrg_tri">Registration</div>
+                            </div>
+                            <form>
+                                <div class="trdrtf_tri">
+                                    <div class="tredrt_tri">
+                                        <div class="ughyjb_tri name_tri">
+                                            <div class="uyfefvh_tri">
+                                                <div class="ufyttfy_tri">
+                                                    <div class="yufguy_tri">What's Your name?</div>
+                                                    <div class="yuguy_tri">
+                                                        <input type="text"
+                                                               class="mand name onlyalphabets"
+                                                               placeholder="Enter your name"
+                                                               ng-model="Profile.full_name"
+                                                               autocomplete="off" maxlength="50">
+                                                    </div>
+                                                </div>
+
+                                                <div class="ufyttfy_tri">
+                                                    <div class="yufguy_tri">What's Your DOB?</div>
+                                                    <div class="yugefduy_tri">
+                                                        <div class="yuguy_tri egr_tri">
+                                                            <input type="date"
+                                                                   class="mand name onlyalphabets"
+                                                                   placeholder="Enter your DOB"
+                                                                   ng-model="Profile.dobDate"
+                                                                   autocomplete="off">
+                                                        </div>
+                                                        <div class="yuguy_tri egr_tri">
+                                                            <input type="time"
+                                                                   class="mand name onlyalphabets"
+                                                                   placeholder="Enter time of birth"
+                                                                   ng-model="Profile.dobTime"
+                                                                   autocomplete="off">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="ufyttfy_tri">
+                                                    <div class="yufguy_tri">Gender</div>
+                                                    <div class="yuguy_tri">
+                                                        <select class="mand name"
+                                                                ng-model="Profile.gender"
+                                                                ng-options="g.value as g.label for g in Genders">
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="ufyttfy_tri">
+                                                    <div class="yufguy_tri">University name</div>
+                                                    <div class="yuguy_tri">
+                                                        <input type="text"
+                                                               class="mand name onlyalphabets"
+                                                               placeholder="Enter your University"
+                                                               ng-model="Profile.university"
+                                                               autocomplete="off" maxlength="150">
+                                                    </div>
+                                                </div>
+
+                                                <div class="ufyttfy_tri">
+                                                    <div class="yufguy_tri">Add Photos</div>
+                                                    <div class="yuguy_tri">
+                                                        <div class="photo-list">
+                                                            <!-- existing photos -->
+                                                            <!--<div class="photo-item" ng-repeat="img in Photos track by img.id"
+                                                                 title="Photo">
+                                                                <img ng-src="{{img.url}}" alt="photo">
+                                                            </div>-->
+
+                                                            <!-- + add button -->-->
+                                                            <!--@*<button type="button" class="photo-item add" ng-click="openFilePicker()" title="Add photos">
+                                                                <span>+</span>
+                                                            </button>*@
+                                                        </div>
+                                                        <input type="file" id="photoPicker" multiple accept="image/*" style="display:none">
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+                                            <div class="ryhtuhtg_tri">
+                                                <button type="button"
+                                                        id="btnsubmit"
+                                                        class="buttonStyleOrange text-uppercase btnsubmit gfgfgf_tri name_btn"
+                                                        ng-click="redirectToIndex()">
+                                                    CONTINUE
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

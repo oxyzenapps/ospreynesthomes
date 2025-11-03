@@ -1,0 +1,21 @@
+﻿@foreach (var item in Model._postslist)
+{
+
+    <div class="col-md-6">
+            <div class="blog_sec relative bolg-sec-hover" onclick="location.href='@(item.websiteUrl)blog/@(item.Slug)'" style="cursor: pointer;">
+                <div class="absolute border-webSecondary">
+                    <div class="bg-webSecondary py-1 px-3">
+                        <p class="event-month">@item.DateCreated</p>
+                    </div>
+                </div>
+                <div class="">
+                    <img class="img-responsive" src="@item.image" alt="">
+                </div>
+                <h3>@item.Title</h3>
+                <p class="blog-data">@item.Author&nbsp;&nbsp;&nbsp;</p>
+                <p class="blog-msg">@item.Description </p>
+                <a class="blog-read-more" href="@(item.websiteUrl)blog/@(item.Slug)">Read More</a>
+            </div>
+    </div>
+
+}

@@ -1,0 +1,142 @@
+﻿
+@{
+    ViewBag.Title = "blogpostdetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css_blog/style.css" rel="stylesheet" />
+<link href="~/css_blog/postmaster.css" rel="stylesheet" />
+<link href="~/css_blog/new.css" rel="stylesheet" />
+<section class="tffty_tri">
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Blog</div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="bannersection banner-slider blog-sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+
+                <style>
+                    iframe {
+                        width: 100% !important;
+                    }
+
+                    img.imagesize {
+                        width: auto;
+                        height: 400px;
+                        object-fit: cover;
+                    }
+                </style>
+
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <div class="trtdrtdt_tri">
+                            <div class="share_link_sec">
+                                <div class="post-item">
+                                    <div class="share-all">
+                                        <i class="fa fa-share-alt" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="share-media">
+                                        <ul id="ContentPlaceHolder1_sharemedia">
+                                            <li>
+                                                <a href="http://www.facebook.com/sharer.php?u=https://futureuniversity.in/blog/b-tech-computer-science-course-full-form-eligibility-subjects-fees-admission-career-scope-and-salary" onclick="window.open(" http="" www.facebook.com="" sharer.php?u="https://futureuniversity.in/blog/b-tech-computer-science-course-full-form-eligibility-subjects-fees-admission-career-scope-and-salary'" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                                            </li>
+                                            <li><a href="https://twitter.com/intent/tweet?text=https://futureuniversity.in/blog/b-tech-computer-science-course-full-form-eligibility-subjects-fees-admission-career-scope-and-salary" onclick="window.open(" https="" twitter.com="" intent="" tweet?text="https://futureuniversity.in/blog/b-tech-computer-science-course-full-form-eligibility-subjects-fees-admission-career-scope-and-salary'" target="_blank"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                            <li><a href="https://www.addtoany.com/add_to/whatsapp?linkurl=https://futureuniversity.in/blog/b-tech-computer-science-course-full-form-eligibility-subjects-fees-admission-career-scope-and-salary" onclick="window.open(" https="" www.addtoany.com="" add_to="" whatsapp?linkurl="https://futureuniversity.in/blog/b-tech-computer-science-course-full-form-eligibility-subjects-fees-admission-career-scope-and-salary'" target="_blank"><i class="fa fa-whatsapp" aria-hidden="true"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <h1 id="ContentPlaceHolder1_posttitle" class="rfgyu_tri">@Model._BlogPostDetail[0]._BlogPostList[0].Title</h1>
+                            <p id="ContentPlaceHolder1_postdata" class="blog-data gewgweg_tri">@Model._BlogPostDetail[0]._BlogPostList[0].DateCreated&nbsp;&nbsp;&nbsp;@Model._BlogPostDetail[0]._BlogPostList[0].Author&nbsp;&nbsp;&nbsp;</p>
+                            @Html.Raw(Model._BlogPostDetail[0]._BlogPostList[0].PostContent)
+                        </div>
+                        <footer class="single-entry-footer">
+                            <div id="ContentPlaceHolder1_postUnder" class="categorized-under">Posted Under</div>
+                            <div id="ContentPlaceHolder1_postUnderlist" class="awaken-category-list">
+                                @foreach (var item in Model._BlogPostDetail[0]._BlogPostCategory)
+                                {
+                            <a href="@item.slug" rel="@item.CategoryName" programmes="">@item.CategoryName</a>
+                                }
+                             </div>
+                            <div class="clearfix">
+                            </div>
+                            <div id="ContentPlaceHolder1_Tagged" class="tagged-under">Tagged</div>
+                            <div id="ContentPlaceHolder1_TaggedList" class="awaken-tag-list">
+@foreach (var item in Model._BlogPostDetail[0]._BlogPostTag)
+{
+                            <a href="@item.slug" rel="tag">@item.tag</a>
+                                
+}
+                            
+                            </div>
+                            <div class="clearfix"></div>
+                        </footer>
+                        <nav id="ContentPlaceHolder1_postnavigation" class="navigation post-navigation" role="navigation">
+                            <h1 class="screen-reader-text">Post navigation</h1>
+                            <div class="nav-links">
+                                @if (Model._BlogPostDetail[0]._BlogPreviousPost.Count>0)
+                                {
+                                <div id="ContentPlaceHolder1_previousnavigation" class="nav-previous">
+                                <a href="@Model._BlogPostDetail[0]._BlogPreviousPost[0].slug" rel="prev">@Model._BlogPostDetail[0]._BlogPreviousPost[0].Title </a>
+                                </div>
+                                }
+@if (Model._BlogPostDetail[0]._BlogNextPost != null)
+{
+                                <div id="ContentPlaceHolder1_nextnavigation" class="nav-next">
+                                <a href="@Model._BlogPostDetail[0]._BlogNextPost[0].slug" rel="next">@Model._BlogPostDetail[0]._BlogNextPost[0].Title </a>
+                                </div>
+}
+                            </div>
+                            <!-- .nav-links -->
+                        </nav>
+                    </div>
+
+
+
+                </div>
+
+            </div>
+            <div class="col-md-4">
+                <div class="blog-side">
+
+                    <h6>Recent Posts</h6>
+                    <table id="datalistRecentPost" cellspacing="0" style="border-collapse:collapse;">
+                        <tbody>
+                            @foreach (var item in Model._sliderlist)
+                            {
+                                <tr>
+                                    <td>
+                                        <p class="blog-side-recent"><a href="@(item.websiteUrl)@(item.Slug)">@item.title</a></p>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <h6>Archives</h6>
+                    <table id="DataListArchives" cellspacing="0" style="border-collapse:collapse;">
+                        <tbody>
+                            @foreach (var item in Model._monthwiselist)
+                            {
+                                <tr>
+                                    <td>
+                                        <p class="blog-side-recent"><a href="@item.link">@item.dates</a></p>
+                                    </td>
+                                </tr>
+                            }
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

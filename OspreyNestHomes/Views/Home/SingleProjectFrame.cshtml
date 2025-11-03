@@ -1,0 +1,80 @@
+﻿@*@{
+        ViewBag.Title = "SingleProject";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+    <iframe id="myIframe"
+            src=""
+            width="100%"
+            scrolling="no"
+            style="height:6200px;border:0;"></iframe>
+
+    <script>
+        (function () {
+            function getParam(name) {
+                var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
+                return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+            }
+            var projectId = getParam('ProjectID');
+            var iframe = document.getElementById('myIframe');
+            if (iframe && projectId) {
+                iframe.src = 'https://www.grapevine.work/Home/Projects?ProjectID=' + encodeURIComponent(projectId) + '#!';
+            }
+        })();
+    </script>*@
+
+
+@{
+    ViewBag.Title = "SingleProject (Iframe)";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="lrghjk_tri">
+    <div class="containerwf">
+        <iframe id="gvProjectFrame" src="about:blank" width="100%" scrolling="no"
+                style="height:6200px;border:0;"></iframe>
+    </div>
+</div>
+<script>
+    (function () {
+        function qp(name) { var u = new URL(location.href); return u.searchParams.get(name) || ''; }
+
+        var pid = qp('ProjectID');
+        var redirected = qp('Redirected_from') || 'Osprey';
+        var tokenQs = qp('AccessToken');
+        var token = tokenQs || ((window.AccessToken && window.AccessToken.get && window.AccessToken.get()) || '');
+        var f = document.getElementById('gvProjectFrame');
+
+        // Production base + origin
+        var GV_BASE = 'https://www.grapevine.work';
+        var GV_ORIGIN = GV_BASE;
+
+        if (pid && f) {
+            var url = GV_BASE + '/Home/Projects?ProjectID=' + encodeURIComponent(pid);
+            if (redirected) url += '&Redirected_from=' + encodeURIComponent(redirected);
+            if (token) url += '&AccessToken=' + encodeURIComponent(token);
+            url += '#!';
+            f.src = url;
+
+            // Optional: theme hook
+            f.addEventListener('load', function () {
+                try { f.contentWindow.postMessage('add_schoolmobileapp_themebody_class', GV_ORIGIN); } catch (e) { }
+            });
+
+            // Optional: auto-resize if GV posts its height
+            window.addEventListener('message', function (evt) {
+                if (evt.origin !== GV_ORIGIN) return;
+                var h = 0;
+                if (typeof evt.data === 'number') h = evt.data;
+                else if (evt.data && typeof evt.data === 'object' && evt.data.type === 'iframeHeight') h = evt.data.value;
+                if (h && !isNaN(h)) f.style.height = Math.max(400, Number(h)) + 'px';
+            });
+        }
+    })();
+</script>
+
+
+
+
+
+
+

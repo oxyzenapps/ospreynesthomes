@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/css/profile.css" rel="stylesheet" />
+
+<section class="tffty_tri responsivebannersection ewfged_tri">
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Profile</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="wdyfgu_tri">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="uyfuyh_tri">
+                    <div class="lrghjk_tri">
+                        <div class="containerwf">
+                            <!-- NOTE: no hard-coded src here; we set it from JS to prevent rewrites -->
+                            <iframe id="myIframeschoolmobileapp"
+                                    src="about:blank"
+                                    width="100%"
+                                    scrolling="no"
+                                    style="height:88vh;border:0;"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        // ✅ Use the exact host you confirmed works
+        var FRAME_URL = "https://www.grapevine.work/workplace/User_Profile?Contact_ID=APL-5&FeedChannelID=25";
+
+        function ensureIframeLoadsExternal() {
+            var iframe = document.getElementById("myIframeschoolmobileapp");
+            if (!iframe) return;
+
+            // 1) Set explicit absolute URL (prevents route collision)
+            iframe.setAttribute("src", FRAME_URL);
+
+            // 2) Log the resolved URL for verification
+            try { console.log("[profile] set iframe src ->", FRAME_URL); } catch (e) { }
+
+            // 3) After a tick, assert that the src still points to the external host
+            setTimeout(function () {
+                var resolved = iframe.getAttribute("src") || iframe.src || "";
+                var ok = resolved.indexOf("https://www.grapevine.work/") === 0;
+                if (!ok) {
+                    console.warn("[profile] iframe src resolved unexpectedly:", resolved);
+
+                    // Show a visible fallback (so the user can still get in immediately)
+                    var fallback = document.createElement("div");
+                    fallback.style.cssText = "padding:12px;border:1px solid #e33;background:#fff4f4;color:#b00020;margin:10px 0;border-radius:6px;font:14px/1.4 system-ui,Segoe UI,Roboto,Arial";
+                    fallback.innerHTML =
+                        "We couldn’t embed the external profile due to a local route collision. " +
+                        "<a href=\"" + FRAME_URL + "\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:600;\">Open Profile in a new tab</a>";
+                    iframe.parentNode.insertBefore(fallback, iframe);
+
+                    // Also force-open in a new tab as a safety net for the user
+                    try { window.open(FRAME_URL, "_blank", "noopener"); } catch (e) { }
+                }
+            }, 50);
+
+            // 4) Theme message on load (strict targetOrigin)
+            iframe.addEventListener("load", function () {
+                try {
+                    iframe.contentWindow.postMessage("add_schoolmobileapp_themebody2_class", "https://www.grapevine.work");
+                } catch (e) { }
+            });
+
+            // 5) Optional: height auto-resize when grapevine posts back
+            window.addEventListener("message", function (evt) {
+                if (evt.origin !== "https://www.grapevine.work") return;
+                var h = 0;
+                if (typeof evt.data === "number") h = evt.data;
+                else if (evt.data && typeof evt.data === "object" && evt.data.type === "iframeHeight") h = evt.data.value;
+                if (h && !isNaN(h)) {
+                    iframe.style.height = Math.max(400, Number(h)) + "px";
+                }
+            });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", ensureIframeLoadsExternal);
+        } else {
+            ensureIframeLoadsExternal();
+        }
+    })();
+</script>
+

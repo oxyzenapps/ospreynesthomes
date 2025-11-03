@@ -1,0 +1,227 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<style>
+    #app-toast-container {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        z-index: 99999;
+        pointer-events: none
+    }
+
+    .app-toast {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 200px;
+        max-width: 90vw;
+        padding: 10px 14px;
+        margin-top: 8px;
+        border-radius: 6px;
+        background: #323232;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(0,0,0,.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity .25s,transform .25s;
+        pointer-events: all;
+        font: 14px/1.35 system-ui,Segoe UI,Roboto,Arial
+    }
+
+        .app-toast.show {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .app-toast.success {
+            background: #1b5e20
+        }
+
+        .app-toast.error {
+            background: #b71c1c
+        }
+
+        .app-toast.info {
+            background: #1565c0
+        }
+
+        .app-toast.warn {
+            background: #e65100
+        }
+
+    .app-toast__close {
+        margin-left: 6px;
+        cursor: pointer;
+        opacity: .8
+    }
+
+        .app-toast__close:hover {
+            opacity: 1
+        }
+
+    .photo-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px
+    }
+
+    .photo-item {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        background: #f3f5f7;
+        border: 1px solid #e1e5ea;
+        display: flex;
+        align-items: center;
+        justify-content: center
+    }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .photo-item.add {
+            cursor: pointer;
+            border: 1px dashed #9aa5b1;
+            background: #f8fafc
+        }
+
+            .photo-item.add span {
+                font: 600 28px/1 system-ui,Segoe UI,Roboto;
+                color: #334155
+            }
+</style>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="https://testing.inventive.in/OspreyNestHomes/images/favicon.png">
+    <title>Home Buyers</title>
+    <link href="~/css/HomeBuyers_login.css" rel="stylesheet" />
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="~/js/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#myIframeschoolmobileapp').on('load', function () {
+                const iframe = document.getElementById('myIframeschoolmobileapp');
+                // Send message to iframe to add class to its <body>
+                iframe.contentWindow.postMessage('add_schoolmobileapp_themebody_class', '*'); // You can replace * with exact origin
+            });
+        });
+
+    </script>
+</head>
+<body>
+    <div class="a-one animate"></div>
+    <div class="a-two animate"></div>
+    <div class="a-three animate"></div>
+    <div class="a-four animate"></div>
+    <div class="a-five animate"></div>
+    <div class="a-six animate"></div>
+    <div class="a-seven animate"></div>
+    <div class="a-eight animate"></div>
+    <div class="a-nine animate"></div>
+    <div class="a-ten animate"></div>
+    <div class="iuftguy_tri" style="background-image: url(/images/Banner_new12.jpg);background-size: cover;background-blend-mode: overlay;">
+        <div class="iugh_tri" ng-app="Login" ng-controller="LoginPage" id="LoginCtrl">
+            <div class="iugguy_tri">
+                <div class="giuh_tri">
+                    <div class="yhfu_tri">
+                        <img src="https://ospreynesthomes.com/images/logo_white.png" class="yuffy_tri">
+                    </div>
+                </div>
+                <div class="igyyig_tri">
+                    @*<iframe id="myIframeschoolmobileapp" src="https://localhost:58980/workplace/GrapevineLogin?type=backtologin" width="100%" scrolling="no" style="height: 70vh; border: 0; "></iframe>*@
+                    @*<iframe id="myIframeschoolmobileapp" src="https://www.grapevine.work/workplace/GrapevineLogin?LoginFrom=Osprey&Logo=https://www.ospreynesthomes.com/images/logo.png&RedirectURL=www.ospreynesthomes.com&type=backtologin" width="100%" scrolling="no" style="height: 70vh; border: 0; "></iframe>*@
+                    <iframe id="myIframeschoolmobileapp" src="http://localhost:58980/workplace/GrapevineLogin?LoginFrom=Osprey&Logo=https://www.ospreynesthomes.com/images/logo.png&RedirectURL=www.ospreynesthomes.com&type=backtologin" width="100%" scrolling="no" style="height: 70vh; border: 0; "></iframe>
+
+
+                </div>
+                @*@Html.Partial("_loginbox")*@
+            </div>
+        </div>
+    </div>
+   
+</body>
+</html>
+<script src="~/js/angular.js"></script>
+<script src="~/js/angular.min.js"></script>
+<script src="~/js/angular-filter.js"></script>
+<script src="~/js/angular-route.min.js"></script>
+<script src="~/js/LoginPage.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".get_otp_btn").click(function () {
+            $(".uyfg_tri").html("Verify your phone number");
+            $(".otp_section_section").show();
+            $(".get_otp_btn_section").hide();
+            $(".phonenumber_section").hide();
+            $(".email_section").hide();
+            $(".tabbing_section").hide();
+        });
+    })
+    $(document).ready(function () {
+        $(".LoginwithEmails_btn").click(function () {
+            $(".phonenumber_section").hide();
+            $(".email_section").show();
+            $(".LoginwithEmails_btn").addClass("active_tab");
+            $(".LoginwithPhoneNo_btn").removeClass("active_tab");
+        });
+    })
+    $(document).ready(function () {
+        $(".LoginwithPhoneNo_btn").click(function () {
+            $(".phonenumber_section").show();
+            $(".email_section").hide();
+            $(".LoginwithEmails_btn").removeClass("active_tab");
+            $(".LoginwithPhoneNo_btn").addClass("active_tab");
+        });
+    })
+    $(document).ready(function () {
+        $(".gotit_btn").click(function () {
+            $(".login_details_section").show();
+            $(".Welcome_page").hide();
+        });
+    })
+</script>
+<script>
+    window.toast = (function () {
+        var box;
+        function ensure() {
+            if (!box) {
+                box = document.createElement('div');
+                box.id = 'app-toast-container';
+                document.body.appendChild(box);
+            }
+        }
+        return function (html, type, timeout) {
+            ensure();
+            var el = document.createElement('div');
+            el.className = 'app-toast ' + (type || 'info');
+            el.setAttribute('role', 'status');
+            el.innerHTML = '<span class="app-toast__text">' + html + '</span>' +
+                '<span class="app-toast__close" aria-label="Close">&times;</span>';
+            box.appendChild(el);
+            setTimeout(function () { el.classList.add('show'); }, 10);
+            function hide() {
+                el.classList.remove('show');
+                setTimeout(function () { el.remove(); }, 250);
+            }
+            el.querySelector('.app-toast__close').onclick = hide;
+            setTimeout(hide, timeout || 4000);
+        };
+    })();
+</script>
+

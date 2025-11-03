@@ -1,0 +1,96 @@
+﻿@{
+    ViewBag.Title = "Submit_Resume";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/Current_Opening.css" rel="stylesheet" />
+
+<!-- Use the existing Angular app from the layout (Index). No ng-app here. -->
+<div ng-controller="SubmitResumeCtrl">
+    <section class="tffty_tri">
+        <img src="~/images/innerpage_banner.png" class="gffdf_tri" />
+        <div class="fdfd_tri">
+            <div class="container">
+                <div class="dtcfg_tri">
+                    <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                    <i class="fa fa-angle-double-right"></i>
+                    <div class="igbhb_tri">View Jobs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mbt contact_white_bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="uhjk_tri">
+                        <div class="tdctf_tri gfvdgde_tri">
+                            Careers at <span class="yrdtr_tri"> Osprey Nest Real Estate Advisors</span>
+                            <div class="iugk_tri">
+                                At Osprey Nest Real Estate Advisors, we value our employees and consider them our greatest assets. As an organization, we are a meritocracy and uphold a policy of openness and transparency. Most of our employees are individuals who have grown with us over the years. Please fill out the form below and kick-start a great career.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form_setion_tri">
+                        <form name="resumeForm" ng-submit="submitResume()" novalidate>
+                            <div class="row">
+                                <div class="form-group col-md-4">
+                                    <label>Name<span>*</span></label>
+                                    <input type="text" name="fullname" class="form-control mand"
+                                           ng-model="user.name" id="fullname" placeholder="Enter Your Name" required />
+                                    <span ng-show="resumeForm.fullname.$touched && resumeForm.fullname.$invalid">Name is required.</span>
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label>Email<span>*</span></label>
+                                    <input type="email" name="email" class="form-control mand"
+                                           ng-model="user.email" id="email" placeholder="Enter Your Email" required />
+                                    <span ng-show="resumeForm.email.$touched && resumeForm.email.$invalid">Valid email is required.</span>
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label>Mobile No<span>*</span></label>
+                                    <input type="tel" name="mobile" class="form-control mand"
+                                           ng-model="user.mobile" id="mobile" placeholder="Enter Your Mobile No." maxlength="100" required />
+                                    <span ng-show="resumeForm.mobile.$touched && resumeForm.mobile.$invalid">Mobile number is required.</span>
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label>Upload Resume<span>*</span></label>
+                                    <input type="file" id="fupload" class="form-control Upload-Resume_btn" />
+                                    <span>Upload only pdf, word, png and jpg.</span>
+                                </div>
+                               
+                                <div class="form-group col-md-12">
+                                    <div class="col-md-2" style="padding: 0; margin-top: 15px;">
+                                        <button type="submit" id="SendJobButton" class="btn btn-new" ng-disabled="resumeForm.$invalid">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section scripts {
+    <script>
+        window.__urls = {
+            // workplace controller + action names only
+            saveUserResponse: 'https://www.grapevine.work/workplace/SaveUserResponse',
+            sendFileToFtp: 'https://www.grapevine.work/workplace/SendFileToFTP',
+            sendMessageNotification: 'https://www.grapevine.work/workplace/SendMessageNotification',
+            sendEmailListingJob: 'https://www.grapevine.work/workplace/SendEmailListingJob'
+        };
+    </script>
+    <script src="~/js/Submit_Resume.js"></script>
+}
+
+
+
+

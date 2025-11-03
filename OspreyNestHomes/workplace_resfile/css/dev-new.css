@@ -1,0 +1,75 @@
+﻿.hk-filter-date-checkbox-input-cus + span 
+{
+    padding-left:30px !important;
+}
+
+.hk-new-entry-sd-input {
+    width:80% !important;
+    position:relative;
+}
+
+.hk-new-entry-sd-input .cu-circle-btn {
+  position: absolute;
+    right: 10px;
+    width: 30px !important;
+    height: 30px !important;
+    bottom: 12px;
+    background-color: #fff !important;
+    box-shadow: none;
+}
+.hk-new-entry-sd-input .cu-circle-btn i {
+    bottom: 6px !important;
+    color:rgb(53,136,243) !important;
+}
+
+.hk-ac-stm-time-span {
+    display:inline-block;
+    width:75px;
+}
+
+.hk-new-entry-data-cover-extra-data {
+  border-top: 1px solid rgb(0 0 0 / 0.2);
+  border-top: 1px solid rgb(0 0 0 / 0.2);
+    margin-top: 15px;
+    margin-bottom: 15px !important;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.cus-oth-ico-cl-data{
+    margin-top: 5px;
+    margin-right: 15px;
+}
+.sm-btn-2 {height:30px;line-height:30px;}
+.c-info-img-col{position:relative;}
+.c-info-img-col div {position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    text-align: center;
+    top: 50px;}
+    .c-info-img-col div input{position: absolute;
+        width: 25px;
+        opacity: 0;}
+.c-info-img-col i {}
+
+.input-field > label:not(.label-icon).active, .input-field > label:not(.label-icon).active, .input-field > input:valid ~ label:not(.label-icon), .input-field input:valid + label{
+    transform:translateY(-5px) scale(0.8);
+}
+.input-cus-2.input-field .prefix {font-size:1.5rem;}
+.input-cus-2.input-field .prefix ~ input{
+    margin-left:2.5rem;
+}
+.c-info-img {margin-top:30px;}
+.input-field.input-cus-2 input {height:2rem;}
+   .input-field > label {top:-5px;}
+.w-100{width:100%;}
+.input-field input.search-input-2 {height:1.4rem;}
+.mt-4 {margin-top:4px;}
+.mt-2 {margin-top:2px;}
+.mb-25{margin-bottom:25px;}
+.id-imgs {width:80%;display:block;margin:10px auto;}
+.contact-slide-details {display:none;}
+.rotate-contact-slide-arrow {transform: rotate(-180deg);}
+.contact-slide-details-brdr{border-bottom:1px solid rgb(58 50 50 / 15%);
+   

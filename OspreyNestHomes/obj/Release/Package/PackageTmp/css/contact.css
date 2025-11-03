@@ -1,0 +1,83 @@
+.dtcfg_tri {display: flex;align-items: center;}
+.dtcfg_tri i {margin: 0 8px;color: #bf272e;}
+.igbhb_tri {color: #bf272e;}
+.pjfjei_tri {background-color: #5594dc3d;padding: 45px 0 35px;}
+.owjdiwj_tri {/* background-image: url(../images/white-bg-1.jpg); */padding: 50px 0px 70px;background: #f7f7f7;}
+.gwg-tri {position: relative;margin-top: -170px!important;}
+.ufehe_tri {box-shadow: 0px 3px 6px #00000029;padding: 0;margin-top: 0;background-color: #ffffff;}
+.ufehe_tri h3.widget-title {font-size: 15px;margin-bottom: 0px;color: #043174;font-weight: 600;}
+.ufehe_tri p, .ufehe_tri a {font-size: 13px;color: #000;margin-bottom: 0;}
+.ufehe_tri ul.widget_contact_wrapper li i{color: #ffffff;top: 2px;position: relative;border: 1px solid #043174;width: 30px;height: 30px;border-radius: 50%;display: flex;align-items: center;justify-content: center;margin-right: 13px;background: #024693;min-width: 30px;}
+.ufehe_tri ul.widget_contact_wrapper li{display: flex;position: relative;padding: 18px 20px;margin: 0;border-bottom: 1px solid #0246931f;}
+.ufehe_tri ul.widget_contact_wrapper li:last-child{/* padding: 0 0 3px; */border-bottom: 0px solid #0246931f;}
+.hfh_tri {display: flex;}
+.ufehe_tri {display: flex;}
+.jdisdo_tri {width: 50%;padding: 10px;background: #d6e5f7;}
+.uffgfehe_tri {width: 50%;padding: 0;}
+.kfgfglh_tri {font-weight: 600;font-size: 12px;text-align: center;}
+.fjdi_tri {margin-top: 8px;}
+.fjdi_tri a.icons.facebook.hover_social-icon {font-size: 14px;background: #1f7bf2;}
+.fjdi_tri .icons {width: 30px;height: 30px;font-size: 17px;margin: 0 6px 20px;background: #00d900;}
+.dfdfd_tri {height: auto;object-fit: cover;width: 100%;object-position: bottom;}
+.wgwgP_tri{display:block;}
+textarea.wpcf7-form-control.wpcf7-textarea {height: auto;}
+.consultation-form.ghgfhuh_tri {padding: 10px;}
+.consultation-form {box-shadow: 0px 3px 6px #00000029;padding: 9px 30px 0px 30px;border-top: 3px solid #043174;margin-top: 8px;background-color: #FFFFFF;}
+@media only screen and (max-width: 991px){
+.ufehe_tri {flex-wrap: wrap;}
+.jdisdo_tri {width: 100%;}
+.uffgfehe_tri {width: 100%;padding: 18px;}
+.gwg-tri {margin-top: 0 !important;}
+.dfdfd_tri {height: auto;}
+.sectitle {font-size: 24px;}
+.pjfjei_tri {
+    background-color: #5594dc3d;
+    padding: 100px 0 35px;
+}
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 15px;
+    font-size: 13px;
+    line-height: 22px;
+    color: #555;
+    background-color: #f5f8fa;
+    background-image: none;
+    border: 1px solid #cbd6e2;
+    border-radius: 3px;
+}
+label {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #122f4d;
+}
+label span {
+    color: red;
+}
+.form_setion_tri button.btn-new {
+    padding: 5px 32px;
+    color: #fff;
+    margin-bottom: 0;
+    background-color: #122f4d;
+    border-color: #122f4d;
+    width: 100%;
+    border-radius: 5px;
+    padding: 8px;
+}
+a.egedv_tri {
+    display: flex;
+    text-decoration: none;
+}
+li.active_li {
+    background: #d6e5f7;
+}
+ul.widget_contact_wrapper {
+    margin: 0;
+}
+

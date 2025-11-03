@@ -1,0 +1,270 @@
+﻿
+@{
+    ViewBag.Title = "Corporate_Information";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .corporate-sec-1{padding-top: 40px;}
+    .hover-img-effect {
+    min-width: 450px;
+    max-width: 650px;
+    box-shadow: 0 0 0px 4px rgba(18, 18, 18, 0.47);
+}
+.effect9 {
+    position: relative;
+}
+
+.effect9 img {
+    transition: filter .6s;
+}
+
+.effect9:hover img {
+    filter: grayscale(8);
+}
+
+.effect9 .caption {
+    background-color: rgba(0, 0, 0, 0.31);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    overflow: hidden;
+    transition: width .9s;
+}
+
+.effect9:hover .caption {
+    width: 100%;
+}
+
+.effect9 .caption .fact-inn-h, .effect9 .caption .fact-inn-p {
+    opacity: 0;
+    position: absolute;
+    /*white-space: nowrap;
+    overflow: hidden;*/
+    transition: transform .9s, opacity .9s;
+}
+
+.effect9 .caption .fact-inn-p {
+    left: 7px;
+    padding: 4px 13px;
+}
+
+.effect9 .caption .fact-inn-h {
+    background: rgb(131, 58, 180);
+    background: linear-gradient(90deg, rgba(131, 58, 180, .4) 0%, rgba(253, 29, 29, .4) 50%, rgba(252, 176, 69, .4) 100%);
+    top: 33%;
+    transform: translateX(700px);
+}
+
+.effect9 .caption .fact-inn-p {
+    background: rgb(255 255 255 / 65%);
+    color: black;
+    top: 51%;
+    font-weight: bold;
+    transform: translateX(-700px);
+}
+
+.effect9:hover .caption .fact-inn-h, .effect9:hover .caption .fact-inn-p {
+    transform: translateX(0px);
+    opacity: 1;
+}
+
+.effect9 .fact-inn-h {
+    color: white;
+    font-size: 25px;
+    padding: 4px 7px 9px 4px;
+}
+
+.effect9 .fact-inn-p {
+    /*text-shadow: 1px 1px 1px #885252;*/
+    color: black;
+    font-size: 16px;
+}
+
+
+.hover-img-effect:hover {
+    box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.47);
+}
+.text-start{text-align: start !important;}
+.cor-li-new li {
+    list-style: none; 
+    position: relative;
+    padding-left: 25px;
+}
+
+.cor-li-new li::before {
+    content: "\f0a4";
+    color: #bf272e; 
+        font: normal normal normal 15px / 1 FontAwesome;
+    position: absolute;
+    left: 0;
+    top: 6px;
+}
+ .sustainable-list {
+         display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.sustainable-list li {
+  /*background: white;*/
+  background-image: url(https://cdn.corporatefinanceinstitute.com/assets/real-estate.jpeg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0px 0px 23px -1px #8080808a;
+  width: 240px;
+  height: 240px;
+  padding: 0 9px;
+  color: #000000cf;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 14px;
+  align-items: center;
+      transform: rotate(0deg);
+  /*transform: rotate(-45deg);*/ 
+}
+
+/*.sustainable-list li {
+    width: 320px !important;
+    height: 320px !important;
+    background-size: 100%;
+    padding: 0 65px !important;
+}*/
+/*.sustainable-list li figure {
+  height: 40px;
+}*/
+.sustainable-list li figure~p{font-size: 14px;
+                                  transform: rotate(0deg);
+    /*transform: rotate(45deg);*/
+    text-align: center;
+    margin-bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;}
+.sustainable-list li::before {
+    content: "";
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #edededd4; 
+    box-shadow: 0px 0px 3px 5px gray; 
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+    z-index: 0;
+        transform: rotate(0deg);
+}
+.bg-red{    background: #bf272e;
+    color: white;
+    font-weight: bold;
+    padding: 6px 17px;}
+.dehdeh{padding: 40px 0px 55px 0px;}
+.f-new-17{font-size: 17px;}
+.iso{margin: 8px 0px;}
+.new-m-bot{margin-bottom: 64px !important;}
+@@media screen and (max-width: 991px){
+    .hover-img-effect{min-width: 100%;min-height: 100%;}
+    .sustainable-list li{    width: 216px;
+    height: 216px;}
+    .sustainable-list li:nth-child(1),
+.sustainable-list li:nth-child(2) {
+    margin-bottom: 107px;
+}
+    .effect9 .caption .fact-inn-h{top: 22%;}
+    .effect9 .fact-inn-h{font-size: 20px;}
+}
+.bg-red:hover{color: white;}
+</style>
+<section class="tffty_tri">
+    <img src="~/images/innerpage_banner.png" class="gffdf_tri" />
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Corporate Information</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="corporate-sec-1">
+    <div class="container">
+            <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri">
+                    Osprey Nest <span class="yrdtr_tri"> Policy</span>
+                    <div class="iugk_tri">At Osprey Policy, we integrate our core values, vision, and mission into our work culture, ensuring a deep commitment to delivering best-in-class Technical Advisory and Project Management services for the Real Estate industry. Our focus is on providing high-quality, sustainable solutions while prioritizing the safety of our customers, stakeholders, and the environment in which we operate.</div>
+                </div>
+            </div>
+       
+    </div>
+</section>
+<section class="guyfgfguy_tri">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="tdctf_tri gfvdgde_tri text-start">
+                    Osprey Nest of <span class="yrdtr_tri"> Excellence</span>
+                  </div> 
+                <ul class="cor-li-new">
+                    <li>Promoting a culture of innovation and striving for exceptional quality.
+Harnessing the expertise of highly skilled individuals.</li>
+                    <li>Harnessing the expertise of highly skilled individuals.</li>
+                    <li>Continuously aligning our services to exceed customer expectations.</li>
+                    <li>Reducing environmental footprint with sustainable practices.</li>
+                    <li>Prioritizing health and safety in all aspects of our operations.</li>
+                    <li>Adhering to all regulatory and statutory obligations with integrity.</li>
+                    <li>Committing to ongoing process improvements for enhanced efficiency and effectiveness.</li>
+                </ul> 
+            </div>
+            <div class="col-md-6">
+                <div class="effect9 hover-img-effect">
+                    <img src="~/images/Untitled (800 x 450 px).gif" class="img-fluid" alt="img-payment-wages.jpg">
+                    <div class="caption">
+                        <h2 class="fact-inn-h responsive-h">Innovation Meets Excellence</h2>
+                        <p class="fact-inn-p responsive-p">Delivering exceptional results with a focus on sustainability and customer satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dehdeh">
+    <div class="container">
+        <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri new-m-bot">
+                    B.S.I Certificate of <span class="yrdtr_tri"> Registration</span>                   
+                </div>
+            </div>
+        @*<div class="row">*@
+            <ul class="sustainable-list">
+                <li >
+                    <figure><img class="lazyimg" alt="" src="themes/oberoirealty/images/s-ic-2.png"></figure>
+                    <p><strong class="f-new-17">Environmental Management System</strong>                    
+                  <span class="iso">ISO 14001:2015</span>                     
+                    <a href="#" class="bg-red">View Certificate</a>
+                    </p>
+                </li>
+                <li >
+                    <figure><img class="lazyimg" alt="" src="themes/oberoirealty/images/s-ic-4.png"></figure>
+                    <p><strong class="f-new-17">Quality Management System</strong>
+                        <span class="iso">ISO 9001:2015</span>                  
+                        <a href="#" class="bg-red">View Certificate</a>
+                    </p>
+                </li>
+                <li>
+                    <figure><img class="lazyimg" alt="" src="themes/oberoirealty/images/s-ic-5.png"></figure>
+                    <p><strong class="f-new-17">Occupational Health & Safety Management System</strong>
+                        <span class="iso">OHSAS 18001:2007</span>
+                        <a href="#" class="bg-red">View Certificate</a>
+                    </p>
+                </li>
+            </ul>
+        @*</div>*@
+    </div>
+</section>

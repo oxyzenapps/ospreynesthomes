@@ -1,0 +1,61 @@
+﻿@*@{
+        ViewBag.Title = "SingleProject";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+    <iframe id="myIframe"
+            src=""
+            width="100%"
+            scrolling="no"
+            style="height:6200px;border:0;"></iframe>
+
+    <script>
+        (function () {
+            function getParam(name) {
+                var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
+                return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+            }
+            var projectId = getParam('ProjectID');
+            var iframe = document.getElementById('myIframe');
+            if (iframe && projectId) {
+                iframe.src = 'https://www.grapevine.work/Home/Projects?ProjectID=' + encodeURIComponent(projectId) + '#!';
+            }
+        })();
+    </script>*@
+
+
+@{
+    ViewBag.Title = "SingleProject (Iframe)";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="lrghjk_tri">
+    <div class="containerwf">
+        <iframe id="gvProjectFrame" src="about:blank" width="100%" scrolling="no"
+                style="height:6200px;border:0;"></iframe>
+    </div>
+</div>
+
+<script>
+    (function () {
+        function qp(name) { var u = new URL(location.href); return u.searchParams.get(name) || ''; }
+        var pid = qp('ProjectID');
+        var f = document.getElementById('gvProjectFrame');
+        if (pid) {
+            var url = 'https://www.grapevine.work/Home/Projects?ProjectID='
+                + encodeURIComponent(pid) + '#!';
+            f.src = url;
+
+            // (optional) theme hook if you use it elsewhere
+            f.addEventListener('load', function () {
+                try {
+                    f.contentWindow.postMessage('add_schoolmobileapp_themebody_class',
+                        'https://www.grapevine.work');
+                } catch (e) { }
+            });
+        }
+    })();
+</script>
+
+
+
+

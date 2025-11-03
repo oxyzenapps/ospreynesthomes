@@ -1,0 +1,111 @@
+@media screen and (max-width: 991px) {
+    /*=========== Navbar Css ===========*/
+    .navbar .navbar__left img {
+        width: 250px;
+        padding-top: 5px;
+    }
+    header .container{padding: 15px 6px;}
+    header.header.header_tri:before{display: none;}
+    .ureghy_tri {
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        top: 8px;
+    }
+
+
+    /*=========== about ===========*/
+    .h3-tri{flex-direction: column;align-items: center;}
+    .h3-tri img{width: 280px;}
+  .h3-tri span.yellow_span{margin-top: 20px;}
+  .huiu_tri{padding: 0 0;}
+  li.rgrtfb_tri{width: 30%;}
+  section.dw_tri{background-position: 19% 32%;}
+    .ureghy_tri {
+        bottom: 0;
+        width: 100%;
+        top: 8px;
+    }
+    .search-container {
+        position: relative;
+        width: 100%;
+        display: flex;
+    }
+  /*==========Ongoing  Projects Css=========*/
+  section.iugbgjh_tri button.owl-prev, section.iugbgjh_tri button.owl-next{top: 18%;}
+  .owl-carousel .owl-nav button.owl-next, .owl-carousel .owl-nav button.owl-prev{    padding: 2px 13px 16px;
+    font-size: 41px;
+    width: 40px;
+    height: 40px;
+    line-height: 7px;}
+
+
+  /*=============Insights from Osprey Nest section css===================*/
+  .oihiu_tri .ugbjhb_tri .owl-prev{position: absolute;left: 2px;top: 35%;}
+  .oihiu_tri .ugbjhb_tri .owl-next{position:absolute;right:2px;top: 35%;}
+
+  /*=========Looking for the right property css===========*/
+  .rtgrfgf_tri{flex-direction: column;}
+  .form_tri{width: 100%;}
+
+  /*=========Careers css===========*/
+  .utfut_tri{display: inline;}
+  .yuv_tri{margin-right: 0px;}
+  .mt-p-2{margin-top: 13px;}
+
+   /*==============Trusted Globally Css==========*/
+  .fyfvyt_tri .developermain_tri .developer-card img{height: auto;}
+             
+  /*=========Footer css===========*/              
+  .footer-bottom-area p{text-align: center;}
+.yfuy_tri {
+        left: 14px;
+        bottom: 48px;
+    }
+.hyfty_tri {
+        font-size: 17px !important;
+        line-height: 28px;
+    }
+.uifeftug_tri {
+    margin-top: 18px;
+}
+ .slogan-wrap{
+         font-size: 27px!important;
+ }
+ .newclassresponsivebottom{
+         margin-bottom: 40px;
+ }
+ .ufvyded_tri .owl-nav button{
+     background-color:#e3e3e37a!important;
+ }
+    .whatsapp-fixed {
+            right: 41px;
+    }
+   section.tffty_tri{
+           height: 180px;
+   }
+    section.tffty_tri img{
+        height:100%;
+    }
+   .newclassshdgdgdbanner .owl-carousel .owl-item img{
+            height: 336px;
+    }
+    .newclassshdgdgdbanner .owl-height{
+         height: 336px!important;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    span.fytegfyu_tri {
+        display: block;
+    }
+    .footer-bottom-area {
+        padding-bottom: 120px!important;
+    }
+    .whatsapp-fixed {
+        bottom: 80px;
+    }
+}
+span.fytegfyu_tri {
+    font-style: italic;
+}

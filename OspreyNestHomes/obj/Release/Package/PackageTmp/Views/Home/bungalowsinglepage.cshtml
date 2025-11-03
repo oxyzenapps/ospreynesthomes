@@ -1,0 +1,640 @@
+﻿@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en" ng-app="BungalowsApp">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Bungalow</title>
+
+    <link href="~/Banglow/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Banglow/css/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/Banglow/css/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/Banglow/css/normalize-5.0.0.min.css" rel="stylesheet">
+    <link href="~/Banglow/css/aos.css" rel="stylesheet" />
+    <link href="~/Banglow/css/jquery.fancybox.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/Banglow/css/style.css" rel="stylesheet" />
+    <link href="~/Banglow/css/responsive.css" rel="stylesheet" />
+    <script src="~/Banglow/js/jquery.min.js"></script>
+    <link href="https://fonts.cdnfonts.com/css/avenir" rel="stylesheet">
+    <style>
+        [ng-cloak] {
+            display: none !important
+        }
+
+        span.ggyg_tri.para1 {
+            font-size: 12px;
+            display: inline-block;
+            font-weight: 400;
+            font-family: sans-serif;
+            line-height: 20px
+        }
+
+        .popup-checkbox label {
+            display: inline-flex;
+            align-items: flex-start
+        }
+
+        .popup-checkbox input.tyfgyug_tri.checkboxes {
+            margin-top: 4px;
+            margin-right: 6px
+        }
+    </style>
+</head>
+<body ng-controller="BungalowSinglePageCtrl" ng-cloak>
+    <div class="rs-video whatsapp-fixed">
+        <div class="animate-border">
+            <a id="whatsappLink"
+               class="video-vemo-icon btn-whatsapp"
+               aria-label="WhatsApp"
+               ng-attr-href="{{ whatsAppHref }}"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa fa-whatsapp"></i>
+                <div class="sm-red-dot"></div>
+            </a>
+        </div>
+    </div>
+
+    <!---------------------header--------------------->
+    <header class="header bg-color-new">
+        <div class="container">
+            <div class="row-wrap">
+                <div class="logo-wrap">
+                    <a class="logo">
+                        <img ng-if="Proj._PropertyDetail1[0].Project_Logo"
+                             ng-src="{{Proj._PropertyDetail1[0].Project_Logo}}"
+                             class="img-wid-logo" />
+                        <img ng-if="!Proj._PropertyDetail1[0].Project_Logo"
+                             src="/Banglow/images/mist.png"
+                             class="img-wid-logo" />
+                    </a>
+                </div>
+                <div class="nav-wrap">
+                    <ul class="nav-list">
+                        <li class="active"><a href="javascript:void(0)" class="smooth-scroll" data-scroll="home">Home</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="about">About Us</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="amenities">Amenities</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="highlights">Highlights</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="gallery">Gallery</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="photos">Photos</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="videos">Videos</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="documents">Documents</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="faqs">FAQs</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="floor-plans">Floor Plan</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="location">Location</a></li>
+                        <li><a href="javascript:void(0)" class="smooth-scroll" data-scroll="contact-us">Contact Us</a></li>
+                        <li>
+                            <a class="smooth-scroll grui_tri"
+                               ng-attr-href="{{ brochureUrl || 'javascript:void(0)' }}"
+                               target="_blank" rel="noopener">
+                                Download brochure
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hamburger"><span class="line"></span><span class="line"></span><span class="line"></span></div>
+            </div>
+        </div>
+    </header>
+
+    <!---------------------banner--------------------->
+    <section class="banner-sec" id="home">
+        <div class="owl-carousel banner-carousel owl-theme" ng-if="bannerImages.length">
+            <div class="item" ng-repeat="b in bannerImages track by $index">
+                <div class="banner-inner-crousal">
+                    <img ng-src="{{b.Full_File_Path}}" class="img-fluid hidden-mobile" alt="Banner {{$index+1}}">
+                    <img ng-src="{{b.Mobile_File_Path || b.Full_File_Path}}" class="img-fluid hidden-desktop" alt="Banner {{$index+1}} Mobile">
+                </div>
+            </div>
+        </div>
+
+        <div class="left-side-info">
+            <div class="main-heading-new item" data-aos="fade-up">
+                <div class="font-bold-new">21,000 + SQ.FT</div>
+                OF <span class="font-weight-com">UNWINDING</span>,<br />
+                <span class="font-weight-com">NETWORKING </span>&amp; MORE
+            </div>
+            <div class="details-new-imp">
+                <div class="inne-box" data-aos="fade-up">
+                    <div class="icon-box"><img src="/Banglow/images/icon/home.png" class="img-fluid w-icon-com" /></div>
+                    <div class="icon-details">
+                        <div class="icon-head">{{Proj._PropertyDetail1[0].Bhk_Caption || '3 & 4 BHK'}}</div>
+                        <div class="icon-para"><p class="mian-para-details">LUXURY RESIDENCES</p></div>
+                    </div>
+                </div>
+                <div class="inne-box" data-aos="fade-up">
+                    <div class="icon-box"><img src="/Banglow/images/icon/rs-icon.png" class="img-fluid w-icon-com" /></div>
+                    <div class="icon-details">
+                        <div class="icon-head">{{Proj._PropertyDetail1[0].Price_Caption || '2.7 Cr.*'}}</div>
+                        <div class="icon-para"><p class="mian-para-details">ONWARDS</p></div>
+                    </div>
+                </div>
+                <div class="inne-box" data-aos="fade-up">
+                    <div class="icon-box"><img src="/Banglow/images/icon/location.png" class="img-fluid w-icon-com" /></div>
+                    <div class="icon-details">
+                        <div class="icon-head">{{Proj._PropertyDetail1[0].Locality || 'Whitefield'}}</div>
+                        <div class="icon-para"><p class="mian-para-details">{{Proj._PropertyDetail1[0].Landmark || 'Near ITPL'}}</p></div>
+                    </div>
+                </div>
+                <div class="inne-box" data-aos="fade-up">
+                    <div class="icon-box"><img src="/Banglow/images/icon/metro.png" class="img-fluid w-icon-com" /></div>
+                    <div class="icon-details">
+                        <div class="icon-head">1 Minute</div>
+                        <div class="icon-para"><p class="mian-para-details">To Nearest Metro Station</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------About Us--------------------->
+    <section class="about-us overflow-hidden" id="about">
+        <div class="birds"><img alt="birds gif" loading="lazy" src="https://paradigmrealty.co.in/_next/image?url=%2Fimages%2FHome%2Fbirds.gif&w=640&q=75"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="gregby_tri">
+                        <h2 class="common-clr font-size-comn">ABOUT US</h2>
+                        <p class="common-p-clr ab-para"
+                           ng-if="Proj._PropertyDetail1[0].description || Proj._PropertyDetail1[0].Short_Desc"
+                           ng-bind-html="(Proj._PropertyDetail1[0].Short_Desc || Proj._PropertyDetail1[0].description) | trust"></p>
+                        <p class="common-p-clr ab-para" ng-if="!(Proj._PropertyDetail1[0].description || Proj._PropertyDetail1[0].Short_Desc)">
+                            Oxygen Bungalow stands as a symbol of refined living and architectural excellence...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Amenities--------------------->
+    <section class="amenities pos-z-bg" id="amenities">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12"><h2 class="text-center common-clr mb-4 font-size-comn">Amenities</h2></div>
+
+                <!-- Dynamic amenities -->
+                <div class="columns is-multiline project-amenities-cols" ng-if="hasDynamicAmenities">
+                    <div class="column" ng-repeat="am in amenities track by $index">
+                        <div class="project-amenities-items">
+                            <div class="project-amenities-icon">
+                                <picture><img ng-src="{{am.icon_path}}" width="50" height="50"></picture>
+                            </div>
+                            <div class="project-amenities-desc"><span>{{am.name || 'Amenity'}}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static fallback -->
+                <div class="columns is-multiline project-amenities-cols" ng-if="!hasDynamicAmenities">
+                    @* keep your static amenity tiles here *@
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Highlights--------------------->
+    <section class="highlits position-relative overflow-hidden" id="highlights">
+        <div class="bg-holder"><img src="/Banglow/images/highlights-bg.jpg" alt="Highlights Background" class="bg-img" /></div>
+        <div class="container position-relative z-ind-9">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="text-center text-light mb-4 font-size-comn">Highlights</h2>
+                    <p class="text-center text-light" ng-if="Proj._PropertyDetail1[0].highlights"
+                       ng-bind-html="(Proj._PropertyDetail1[0].highlights | stripPipes) | trust"></p>
+                    <p class="text-center text-light" ng-if="!Proj._PropertyDetail1[0].highlights">
+                        Discover the art of fine living with Oxygen Bungalows — where timeless architecture meets modern comfort...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Gallery--------------------->
+    <section class="gellery-sec pos-z-bg" id="gallery">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12"><h2 class="text-center common-clr mb-4 font-size-comn">Gallery</h2></div>
+
+                <div class="owl-carousel gallery-carousel owl-theme" ng-if="ProjPhotos.length" owl-carousel>
+                    <div class="item" ng-repeat="x in ProjPhotos track by $index">
+                        <div class="single_service box-shadow rounded-bottom bg-white p-2">
+                            <a ng-href="{{x.Full_File_Path || x.FullFilePath || x.FilePath}}"
+                               data-fancybox="gallery"
+                               data-caption="{{x.Title || 'Gallery'}}">
+                                <div class="image image-opacity-on-hover image-zoom-on-hover">
+                                    <img ng-src="{{x.Full_File_Path || x.FullFilePath || x.FilePath}}"
+                                         alt="{{x.Title || ('Gallery '+($index+1))}}"
+                                         class="img-fluid">
+                                </div>
+                                <div class="zoom-icon"><i class="fa fa-search-plus"></i></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Floor-Plans--------------------->
+    <section class="floor-plans pos-z-bg" id="floor-plans">
+        <div class="container">
+            <div class="row position-relative">
+                <div class="col-md-12">
+                    <h2 class="text-center common-clr mb-4 font-size-comn">Floor Plans</h2>
+                </div>
+
+                <ul class="tabs">
+                    <li><a href="#tab1">All</a></li>
+                    <li><a href="#tab2">Master Plan</a></li>
+                    <li><a href="#tab3">2 BHK</a></li>
+                    <li><a href="#tab4">3 BHK</a></li>
+                </ul>
+
+                <div class="tab_container">
+                    <div id="tab1" class="tab_content">
+                        <h2>All</h2>
+                        <div class="owl-carousel location-carousel owl-theme" ng-if="fpAll.length" owl-carousel2>
+                            <div class="item" ng-repeat="p in fpAll track by $index">
+                                <div class="single_service box-shadow rounded-bottom bg-white p-2">
+                                    <a ng-href="{{p.Full_File_Path}}" data-fancybox="gallery1" data-caption="{{p.Title || 'Floor Plan'}}">
+                                        <div class="image image-opacity-on-hover image-zoom-on-hover">
+                                            <img ng-src="{{p.Full_File_Path}}" alt="{{p.Title || 'Floor Plan'}}" class="img-fluid">
+                                        </div>
+                                        <div class="zoom-icon"><i class="fa fa-search-plus"></i></div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab2" class="tab_content">
+                        <h2>Master Plan</h2>
+                        <div class="owl-carousel location-carousel owl-theme" ng-if="fpMaster.length" owl-carousel2>
+                            <div class="item" ng-repeat="p in fpMaster track by $index">
+                                <div class="single_service box-shadow rounded-bottom bg-white p-2">
+                                    <a ng-href="{{p.Full_File_Path}}" data-fancybox="gallery1" data-caption="{{p.Title || 'Master Plan'}}">
+                                        <div class="image image-opacity-on-hover image-zoom-on-hover">
+                                            <img ng-src="{{p.Full_File_Path}}" alt="{{p.Title || 'Master Plan'}}" class="img-fluid">
+                                        </div>
+                                        <div class="zoom-icon"><i class="fa fa-search-plus"></i></div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab3" class="tab_content">
+                        <h2>2 BHK</h2>
+                        <div class="owl-carousel location-carousel owl-theme" ng-if="fp2BHK.length" owl-carousel2>
+                            <div class="item" ng-repeat="p in fp2BHK track by $index">
+                                <div class="single_service box-shadow rounded-bottom bg-white p-2">
+                                    <a ng-href="{{p.Full_File_Path}}" data-fancybox="gallery1" data-caption="{{p.Title || '2 BHK'}}">
+                                        <div class="image image-opacity-on-hover image-zoom-on-hover">
+                                            <img ng-src="{{p.Full_File_Path}}" alt="{{p.Title || '2 BHK'}}" class="img-fluid">
+                                        </div>
+                                        <div class="zoom-icon"><i class="fa fa-search-plus"></i></div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab4" class="tab_content">
+                        <h2>3 BHK</h2>
+                        <div class="owl-carousel location-carousel owl-theme" ng-if="fp3BHK.length" owl-carousel2>
+                            <div class="item" ng-repeat="p in fp3BHK track by $index">
+                                <div class="single_service box-shadow rounded-bottom bg-white p-2">
+                                    <a ng-href="{{p.Full_File_Path}}" data-fancybox="gallery1" data-caption="{{p.Title || '3 BHK'}}">
+                                        <div class="image image-opacity-on-hover image-zoom-on-hover">
+                                            <img ng-src="{{p.Full_File_Path}}" alt="{{p.Title || '3 BHK'}}" class="img-fluid">
+                                        </div>
+                                        <div class="zoom-icon"><i class="fa fa-search-plus"></i></div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> <!-- /.tab_container -->
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Photos (DYNAMIC)--------------->
+    <section class="gellery-sec pos-z-bg photos-sec" id="photos">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="text-center common-clr mb-4 font-size-comn">Photos</h2>
+                </div>
+
+                <div class="owl-carousel photos-carousel owl-theme" ng-if="ProjPhotos.length">
+                    <div class="item" ng-repeat="p in ProjPhotos track by $index">
+                        <div class="rounded-bottom bg-white">
+                            <a ng-href="{{p.Full_File_Path || p.FullFilePath || p.File_Path}}"
+                               data-fancybox="gallery" data-caption="{{p.Title || ('Photo ' + ($index+1))}}">
+                                <div class="image image-opacity-on-hover image-zoom-on-hover border-radius-3">
+                                    <img ng-src="{{p.Full_File_Path || p.FullFilePath || p.File_Path}}"
+                                         alt="{{p.Title || ('Photo ' + ($index+1))}}"
+                                         class="img-fluid dsjhgdj-ami">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Video (DYNAMIC)--------------->
+    <section class="gellery-sec pos-z-bg video-sec" id="videos">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="text-center common-clr mb-4 font-size-comn">Videos</h2>
+                </div>
+
+                <div class="owl-carousel video-carousel owl-theme" ng-if="ProjVedios.length" owl-carousel source="ProjVedios">
+                    <div class="item" ng-repeat="v in ProjVedios track by $index">
+                        <div class="rounded-bottom bg-white">
+                            <a ng-href="{{ v.Full_File_Path || v.full_file_path || v.FullFilePath || v.File_Path || v.file_path }}"
+                               data-fancybox="gallery"
+                               data-caption="{{ v.title || v.Title || ('Video ' + ($index+1)) }}"
+                               data-type="video">
+                                <div class="image image-opacity-on-hover image-zoom-on-hover border-radius-3">
+                                    <video class="img-fluid dsjhgdj-ami" controls
+                                           ng-attr-poster="{{ v.poster || v.thumbnail || v.thumb || v.Thumbnail }}">
+                                        <source ng-attr-src="{{ v.Full_File_Path || v.full_file_path || v.FullFilePath || v.File_Path || v.file_path }}" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Documents (DYNAMIC)--------------->
+    <section class="gellery-sec pos-z-bg" id="documents">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="text-center common-clr mb-4 font-size-comn">Documents</h2>
+                </div>
+
+                <!-- Keep design, make it dynamic -->
+                <div class="owl-carousel documents-carousel owl-theme" ng-if="Proj._ProjectDoc && Proj._ProjectDoc.length">
+                    <div class="item" ng-repeat="x in Proj._ProjectDoc track by $index">
+                        <div class="ithuu_tri">
+                            <a ng-attr-href="{{x.Full_File_Path || x.FullFilePath || x.FilePath}}"
+                               class="grgrg_tri" target="_blank" rel="noopener">
+                                <img ng-src="{{x.FileTypeImage || '/images/pdf_icon.png'}}" class="etfdfe_tri" />
+                                <div class="effege_tri">
+                                    <div class="grg_tri">
+                                        <div class="frfgr_tri">{{x.Title || 'Document'}}</div>
+                                        <div class="rgfhb_tri">{{x.KnowledgeBaseArticleClassDescription || ''}}</div>
+                                        <div class="eitgui_tri">Download</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional: no-docs fallback -->
+                <div class="text-center text-muted" ng-if="!(Proj._ProjectDoc && Proj._ProjectDoc.length)">
+                    <em>No documents uploaded yet.</em>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Faq's--------------------->
+    <section class="faqs" id="faqs">
+        <div class="container">
+            <div class="row justify-content-center">
+                <h2 class="text-center common-clr mb-4 font-size-comn">Faq's</h2>
+
+                <div class="col-md-9" ng-if="QuesAndAnsList.length">
+                    <div class="accordion accordion-flush box-shadow-ami mt-3" id="accordionFlushExample">
+                        <div class="accordion-item" ng-repeat="x in QuesAndAnsList track by $index">
+                            <h2 class="accordion-header" id="heading{{$index}}">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        ng-attr-data-bs-target="#flush-collapse{{$index}}" aria-expanded="false"
+                                        ng-attr aria-controls="flush-collapse{{$index}}">
+                                    <h3 class="accordian-head-main">{{x.question}}</h3>
+                                </button>
+                            </h2>
+                            <div id="flush-collapse{{$index}}" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    <p class="accordian-p-ami" ng-bind="x.answer"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center text-muted" ng-if="!QuesAndAnsList.length">
+                    <em>No FAQs available.</em>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Location--------------------->
+    <section class="about-area pt-40 location pos-z-bg" id="location">
+        <div class="container">
+            <div class="row box-shadow-new">
+                <div class="col-lg-6 col-md-4 col-md-12 pl-0">
+                    <div class="map_new">
+                        <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.5951452822!2d72.84264891409939!3d18.993479159498676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cf884ac5689b%3A0x643f10db28bb83cb!2sInfinity%20Residences!5e0!3m2!1sen!2sin!4v1640605217402!5m2!1sen!2sin" style="width:100%; height:100%;" frameborder="0" allowfullscreen=""></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-12 p-2">
+                    <h2 class="heading_new common-clr">Location</h2>
+                    <p>Parel - The Vibrant <span>Address Of Excellent Connectivity</span></p>
+                    @* static bullets *@
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Contact Us--------------------->
+    <section class="contact-section home" id="contact-us">
+        <div class="hsgff_tri">
+            <img src="~/Banglow/images/dot-corner.png" class="jshfg_tri" />
+        </div>
+        <div class="container">
+            <div class="contact-form default-form mt-0">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="align-new esfgyg_tri">
+                            <div class="contact-info">
+                                <div class="hsvghf_tri">
+                                    <h3 class="title hfgyg_tri mb-3" id="typing"></h3>
+                                </div>
+                                <div class="info">
+                                    <div class="information">
+                                        <i class="fa fa-map-marker"></i> &nbsp;
+                                        <p>
+                                            <strong>Site Address</strong> <br />
+                                            <span class="wryhu_tri">{{Proj._PropertyDetail1[0].Site_Address || ''}}</span>
+                                        </p>
+                                    </div>
+                                    <div class="information">
+                                        <i class="fa fa-envelope"></i>
+                                        <p>
+                                            <strong>Email</strong> <br />
+                                            <span class="wryhu_tri">
+                                                <a ng-attr-href="mailto:{{ derivedEmail || 'sales@ospreynesthomes.com' }}"
+                                                   ng-bind="derivedEmail || 'sales@ospreynesthomes.com'"></a>
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <div class="information mt-2">
+                                        <i class="fa fa-volume-control-phone"></i>
+                                        <p>
+                                            <strong>Phone</strong> <br />
+                                            <span class="wryhu_tri"><a ng-href="tel:{{ displayPhone }}" class="nkf-ami" id="Call_Now">{{ displayPhone }}</a></span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="social-media">
+                                    <p>Connect with us :</p>
+
+                                    <div class="social-icons" ng-if="socialLinks.length">
+                                        <a ng-repeat="s in socialLinks track by $index"
+                                           ng-attr-href="{{s.url}}"
+                                           target="_blank" rel="noopener"
+                                           class="facebook-bg">
+                                            <img class="w-30" ng-src="{{s.icon}}">
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div ng-if="submit.success === true" class="alert alert-success py-2 mt-3" role="status">
+                                    {{ submit.message || 'Thank you! Your details have been submitted.' }}
+                                </div>
+                                <div ng-if="submit.success === false" class="alert alert-danger py-2 mt-3" role="alert">
+                                    {{ submit.message || 'Something went wrong. Please try again.' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-8 bg-white-new hgvf_tri">
+                        <div class="hgfyhg_tri">
+                            <form method="post" action="" ng-submit="sendMessage()">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label for="name">Name</label>
+                                            <input class="form-control" name="name" type="text" placeholder="Name"
+                                                   ng-model="form.name" required
+                                                   ng-class="{'is-invalid': tried && !form.name}">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label for="phone">Phone No.</label>
+                                            <input class="form-control" name="email" type="email" placeholder="Email"
+                                                   ng-model="form.email" required
+                                                   ng-class="{'is-invalid': tried && !form.email}">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label for="email">Email</label>
+                                            <input class="form-control email" name="phone" placeholder="Mobile Number"
+                                                   ng-model="form.mobile" maxlength="10"
+                                                   ng-change="form.mobile = (form.mobile || '').replace(/[^0-9]/g,'')"
+                                                   required
+                                                   ng-class="{'is-invalid': tried && (!form.mobile || form.mobile.length !== 10)}">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label>Select intrest</label>
+                                            <select class="form-control input InterestedIn_dld" name="intrest" id="intrest">
+                                                <option value="1bhk" selected>Interested In</option>
+                                                <option value="1bhk">1 BHK</option>
+                                                <option value="2bhk">2 BHK</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label>Message</label>
+                                            <textarea placeholder="Message" autocomplete="off" class="form-control required input" rows="2" id="txtmessage" name="txtmessage" ng-model="form.message"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 single">
+                                        <div class="form-group">
+                                            <div class="fhvgbhg_tri">
+                                                <div class="privacyAbt">
+                                                    <label class="etyui_tri">
+                                                        <input type="checkbox" class="tyfgyug_tri checkboxes" txtform="1" name="check1" id="checkbox1">
+                                                        <p class="para2">The information collected may be used for marketing purposes for our projects and shared with our associates and partners. I hereby authorize to send notifications via SMS, RCS, Whats app, Email, Messenger, Telegram and others as per terms of service and privacy policy.</p>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group mb-0">
+                                            <button class="default-btn submit-btn btn-solid btnsubmit" type="submit" ng-disabled="submit.sending">
+                                                {{ submit.sending ? 'Submitting...' : 'Submit' }}
+                                                <span class="spinner-border spinner-border-sm ms-2" ng-if="submit.sending" aria-hidden="true"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <span class="bold-bottom-title">Contact Us</span>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---------------------Footer--------------------->
+    <footer>
+        <div class="copyright text-center bg_blue_dark2">
+            <p>2025 All Rights Reserved by <strong>{{Proj._PropertyDetail1[0].Name || 'Oxygen'}}</strong></p>
+            <div class="credits">
+                Developed by
+                <a href="https://efoxtechnologies.com" class="ytftyfyt_tri" target="_blank" rel="noreferrer noopener">
+                    <span class="company">Efox Technologies</span> Formerly Inventive Infosoft
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vendor JS -->
+    <script src="/Banglow/js/bootstrap.bundle.min.js"></script>
+    <script src="/Banglow/js/aos.js"></script>
+    <script src="/Banglow/js/owl.carousel.min.js"></script>
+    <script src="/Banglow/js/jquery.fancybox.min.js"></script>
+    <script src="/Banglow/js/script.js"></script>
+
+    <!-- Angular + page controller -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="~/js/bungalowsinglepage.js"></script>
+</body>
+</html>

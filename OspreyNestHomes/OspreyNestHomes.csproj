@@ -1,0 +1,2098 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C11C9B67-7989-49B5-98DF-8422BBEEF014}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>OspreyNestHomes</RootNamespace>
+    <AssemblyName>OspreyNestHomes</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.0.0\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.0.0\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.0.0\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.0.0\lib\net45\Microsoft.AI.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.0.0\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.0.0\lib\net45\Microsoft.ApplicationInsights.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Antiforgery, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Antiforgery.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Antiforgery.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Core, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Core.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authorization, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authorization.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Authorization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authorization.Policy, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authorization.Policy.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Authorization.Policy.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cryptography.Internal, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Cryptography.Internal.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Cryptography.Internal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Diagnostics.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Diagnostics.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Diagnostics.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Html.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Html.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Html.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Extensions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Extensions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.JsonPatch, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.JsonPatch.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.JsonPatch.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Core, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Core.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.DataAnnotations, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.DataAnnotations.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.DataAnnotations.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Formatters.Json, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Formatters.Json.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Formatters.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.ViewFeatures, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.ViewFeatures.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.ViewFeatures.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.ResponseCaching.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.ResponseCaching.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Routing, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Routing.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Routing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Routing.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Routing.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Routing.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.WebUtilities, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.WebUtilities.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.WebUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.DotNet.PlatformAbstractions.2.1.0\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=8.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.8.0.1\lib\net462\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyModel, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyModel.2.1.0\lib\net451\Microsoft.Extensions.DependencyModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Diagnostics.Abstractions, Version=8.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Diagnostics.Abstractions.8.0.1\lib\net462\Microsoft.Extensions.Diagnostics.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions, Version=8.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Hosting.Abstractions.8.0.1\lib\net462\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Localization, Version=8.0.11.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Localization.8.0.11\lib\net462\Microsoft.Extensions.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Localization.Abstractions, Version=8.0.11.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Localization.Abstractions.8.0.11\lib\net462\Microsoft.Extensions.Localization.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.ObjectPool, Version=8.0.11.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.ObjectPool.8.0.11\lib\net462\Microsoft.Extensions.ObjectPool.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.8.0.2\lib\net462\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.8.0.0\lib\net462\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.WebEncoders, Version=8.0.11.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.WebEncoders.8.0.11\lib\net462\Microsoft.Extensions.WebEncoders.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Net.Http.Headers, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Net.Http.Headers.2.3.0\lib\netstandard2.0\Microsoft.Net.Http.Headers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Registry.4.5.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.0\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.0\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.0.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.4.5.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.0\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Banglow\css\aos.css" />
+    <Content Include="Banglow\css\bootstrap.min.css" />
+    <Content Include="Banglow\css\jquery.fancybox.min.css" />
+    <Content Include="Banglow\css\normalize-5.0.0.min.css" />
+    <Content Include="Banglow\css\owl.carousel.min.css" />
+    <Content Include="Banglow\css\owl.theme.default.min.css" />
+    <Content Include="Banglow\css\responsive.css" />
+    <Content Include="Banglow\css\style.css" />
+    <Content Include="Banglow\images\about-bg.jpg" />
+    <Content Include="Banglow\images\amenity\1b2c72f0-4d69-44ee-a431-12dbee477953.svg" />
+    <Content Include="Banglow\images\amenity\202feda4-81d8-4845-aef5-dfc4b480e236.svg" />
+    <Content Include="Banglow\images\amenity\29754f7b-a5d2-456e-b6a3-7ca6603fb72d.svg" />
+    <Content Include="Banglow\images\amenity\29dfb833-7c6c-458c-b28e-3457026b4c96.svg" />
+    <Content Include="Banglow\images\amenity\30251be8-ee7a-49a7-83d4-07a53369f235.svg" />
+    <Content Include="Banglow\images\amenity\4e919ec5-43de-4cb0-938f-0c2ab92ef0dd.svg" />
+    <Content Include="Banglow\images\amenity\5f6ed685-c1ff-4d8a-9350-2935032e0001.svg" />
+    <Content Include="Banglow\images\amenity\61d71d66-1a86-46f3-b858-b20e79c301e1.svg" />
+    <Content Include="Banglow\images\amenity\681a7f14-0c4e-497f-adeb-73c527875212.svg" />
+    <Content Include="Banglow\images\amenity\6e1c3229-213c-48b0-88bd-1d7bf2cb01d6.svg" />
+    <Content Include="Banglow\images\amenity\73d6ad5d-ee48-4713-9135-cb92eb2085d7.svg" />
+    <Content Include="Banglow\images\amenity\7a0b6502-e430-40aa-a9ad-2de98ef33457.svg" />
+    <Content Include="Banglow\images\amenity\7a940780-e654-407c-aff1-97a9ca4b47e5.svg" />
+    <Content Include="Banglow\images\amenity\85cff452-3aaa-4750-bf90-d9a93331406c.svg" />
+    <Content Include="Banglow\images\amenity\88593cc0-3231-403c-8096-932965c6c92d.svg" />
+    <Content Include="Banglow\images\amenity\8e1b3bde-a375-49f7-9e68-a60fa76abde5.svg" />
+    <Content Include="Banglow\images\amenity\930608cf-1704-41e4-918f-6b99d899ae03.svg" />
+    <Content Include="Banglow\images\amenity\9746001a-f66b-4a6d-82e7-13096d9faa6f.svg" />
+    <Content Include="Banglow\images\amenity\97e771a8-c12c-4318-95c9-7f6434c3050a.svg" />
+    <Content Include="Banglow\images\amenity\98389c42-db65-4cba-90d6-133e09bb4b2f.svg" />
+    <Content Include="Banglow\images\amenity\9e942b06-c69f-454d-9f54-cb0c04348f60.svg" />
+    <Content Include="Banglow\images\amenity\a0422f88-f949-46f3-b39c-3d012a54d346.svg" />
+    <Content Include="Banglow\images\amenity\a58911f5-b716-4ba1-a1fc-25e05721f364.svg" />
+    <Content Include="Banglow\images\amenity\a75ba4d3-058e-4942-9091-7fc34ef13634.svg" />
+    <Content Include="Banglow\images\amenity\a84369f8-4200-4d97-89b3-d055c3fe52f4.svg" />
+    <Content Include="Banglow\images\amenity\a88bffc7-d989-4994-9cd9-c286fc9eaf64.svg" />
+    <Content Include="Banglow\images\amenity\ac56b9b5-daf2-46d9-98d7-e8bd8285a379.svg" />
+    <Content Include="Banglow\images\amenity\baa78631-7ad6-4494-b2f0-19388f4ca05a.svg" />
+    <Content Include="Banglow\images\amenity\e6915c31-aa0e-447a-8dd4-8ef86f5ce6ce.svg" />
+    <Content Include="Banglow\images\amenity\ec298c14-3c72-4aae-b136-c91eb35ef059.svg" />
+    <Content Include="Banglow\images\amenity\ed747f42-2905-4060-bd43-a33caf940d67.svg" />
+    <Content Include="Banglow\images\amenity\f1a15d5d-367e-43ef-a888-5b078d75f3ba.svg" />
+    <Content Include="Banglow\images\amenity\f45d21bf-af8c-420a-a40e-ddeb6fe9f455.svg" />
+    <Content Include="Banglow\images\amenity\f95eeb87-c536-4a02-a8c1-5d664758eee7.svg" />
+    <Content Include="Banglow\images\anand_paramount_ahmedabad_20231124_1020838507.jpg" />
+    <Content Include="Banglow\images\banner1.png" />
+    <Content Include="Banglow\images\contact-bg.jpg" />
+    <Content Include="Banglow\images\floor-plan\2bhk-1.jpg" />
+    <Content Include="Banglow\images\floor-plan\2bhk.jpg" />
+    <Content Include="Banglow\images\floor-plan\3bhk-1.jpg" />
+    <Content Include="Banglow\images\floor-plan\3bhk.jpg" />
+    <Content Include="Banglow\images\floor-plan\master-plan.jpg" />
+    <Content Include="Banglow\images\highlights-bg.jpg" />
+    <Content Include="Banglow\images\icon\building-2.png" />
+    <Content Include="Banglow\images\icon\building.png" />
+    <Content Include="Banglow\images\icon\contact.png" />
+    <Content Include="Banglow\images\icon\home.png" />
+    <Content Include="Banglow\images\icon\location.png" />
+    <Content Include="Banglow\images\icon\metro.png" />
+    <Content Include="Banglow\images\icon\rs-icon.png" />
+    <Content Include="Banglow\images\mist.png" />
+    <Content Include="Banglow\images\mobile-banner-1.jpg" />
+    <Content Include="Banglow\images\Residential-building.jpg" />
+    <Content Include="Banglow\images\ten-different-types-of-residential-buildings.jpg" />
+    <Content Include="Banglow\images\what-is-Residential-Buildings.jpg" />
+    <Content Include="Banglow\js\aos.js" />
+    <Content Include="Banglow\js\bootstrap.bundle.min.js" />
+    <Content Include="Banglow\js\jquery.fancybox.min.js" />
+    <Content Include="Banglow\js\jquery.min.js" />
+    <Content Include="Banglow\js\owl.carousel.min.js" />
+    <Content Include="Banglow\js\script.js" />
+    <Content Include="bin\Microsoft.AI.Agent.Intercept.dll" />
+    <Content Include="bin\Microsoft.AI.DependencyCollector.dll" />
+    <Content Include="bin\Microsoft.AI.PerfCounterCollector.dll" />
+    <Content Include="bin\Microsoft.AI.ServerTelemetryChannel.dll" />
+    <Content Include="bin\Microsoft.AI.Web.dll" />
+    <Content Include="bin\Microsoft.AI.WindowsServer.dll" />
+    <Content Include="bin\Microsoft.ApplicationInsights.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Antiforgery.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Authentication.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Authentication.Core.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Authorization.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Authorization.Policy.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Cryptography.Internal.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.DataProtection.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.DataProtection.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Diagnostics.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Hosting.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Html.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Http.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Http.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Http.Extensions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Http.Features.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.JsonPatch.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Mvc.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Mvc.Core.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Mvc.DataAnnotations.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Mvc.Formatters.Json.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Mvc.ViewFeatures.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Routing.Abstractions.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.Routing.dll" />
+    <Content Include="bin\Microsoft.AspNetCore.WebUtilities.dll" />
+    <Content Include="bin\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <Content Include="bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll" />
+    <Content Include="bin\Microsoft.DotNet.PlatformAbstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.Configuration.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.DependencyInjection.dll" />
+    <Content Include="bin\Microsoft.Extensions.DependencyModel.dll" />
+    <Content Include="bin\Microsoft.Extensions.Diagnostics.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.FileProviders.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.Hosting.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.Localization.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.Localization.dll" />
+    <Content Include="bin\Microsoft.Extensions.Logging.Abstractions.dll" />
+    <Content Include="bin\Microsoft.Extensions.ObjectPool.dll" />
+    <Content Include="bin\Microsoft.Extensions.Options.dll" />
+    <Content Include="bin\Microsoft.Extensions.Primitives.dll" />
+    <Content Include="bin\Microsoft.Extensions.WebEncoders.dll" />
+    <Content Include="bin\Microsoft.Net.Http.Headers.dll" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\Microsoft.Win32.Registry.dll" />
+    <Content Include="bin\Newtonsoft.Json.Bson.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\OspreyNestHomes.dll" />
+    <Content Include="bin\OspreyNestHomes.pdb" />
+    <Content Include="bin\roslyn\csc.exe" />
+    <Content Include="bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll" />
+    <Content Include="bin\roslyn\System.Collections.Immutable.dll" />
+    <Content Include="bin\roslyn\System.Reflection.Metadata.dll" />
+    <Content Include="bin\roslyn\vbc.exe" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe" />
+    <Content Include="bin\System.Buffers.dll" />
+    <Content Include="bin\System.ComponentModel.Annotations.dll" />
+    <Content Include="bin\System.Diagnostics.DiagnosticSource.dll" />
+    <Content Include="bin\System.Memory.dll" />
+    <Content Include="bin\System.Numerics.Vectors.dll" />
+    <Content Include="bin\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Include="bin\System.Runtime.InteropServices.RuntimeInformation.dll" />
+    <Content Include="bin\System.Security.AccessControl.dll" />
+    <Content Include="bin\System.Security.Cryptography.Xml.dll" />
+    <Content Include="bin\System.Security.Principal.Windows.dll" />
+    <Content Include="bin\System.Text.Encodings.Web.dll" />
+    <Content Include="bin\System.Threading.Tasks.Extensions.dll" />
+    <Content Include="bin\System.ValueTuple.dll" />
+    <Content Include="bin\System.Web.Helpers.dll" />
+    <Content Include="bin\System.Web.Helpers.xml" />
+    <Content Include="bin\System.Web.Mvc.dll" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.Webpages.Deployment.dll" />
+    <Content Include="bin\System.Web.Webpages.dll" />
+    <Content Include="bin\System.Web.Webpages.Razor.dll" />
+    <Content Include="blog\css\bootstrap.min.css" />
+    <Content Include="blog\css\header.css" />
+    <Content Include="blog\css\icofont.min.css" />
+    <Content Include="blog\css\new.css" />
+    <Content Include="blog\css\new_21june2021.css" />
+    <Content Include="blog\css\owl.carousel.min.css" />
+    <Content Include="blog\css\style-13-feb-2024.css" />
+    <Content Include="blog\css\style.css" />
+    <Content Include="blog\default.aspx" />
+    <Content Include="blog\js\bootstrap.min.js" />
+    <Content Include="blog\js\jquery.min.js" />
+    <Content Include="blog\js\lottie.min.js" />
+    <Content Include="blog\js\main.js" />
+    <Content Include="blog\js\owl.carousel.min.js" />
+    <Content Include="blog\js\script1.js" />
+    <Content Include="blog\js\scroll-custom.js" />
+    <Content Include="blog\js\scroll.js" />
+    <Content Include="blog\js\spring.js" />
+    <Content Include="blog\PostDetails.aspx" />
+    <Content Include="css\Apartment.css" />
+    <Content Include="css\HomeBuyers_login.css" />
+    <Content Include="css\loginpopup.css" />
+    <Content Include="css\Services.css" />
+    <Content Include="css\contact.css" />
+    <Content Include="css\Current_Opening.css" />
+    <Content Include="css\Aboutus.css" />
+    <Content Include="css\aos.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\materialicons.css" />
+    <Content Include="css\owl.carousel.min.css" />
+    <Content Include="css\owl.theme.default.min.css" />
+    <Content Include="css\responsive.css" />
+    <Content Include="css\style - Copy.css" />
+    <Content Include="css\style.css" />
+    <Content Include="css\style_11_Oct_2024.css" />
+    <Content Include="css\style_25Sep2024.css" />
+    <Content Include="css\Testimonials.css" />
+    <Content Include="data-instructions-deletion.html" />
+    <Content Include="Flats\css\bootstrap.min.css" />
+    <Content Include="Flats\css\jquery.fancybox.min.css" />
+    <Content Include="Flats\css\owl.carousel.min.css" />
+    <Content Include="Flats\css\owl.theme.default.min.css" />
+    <Content Include="Flats\css\style.css" />
+    <Content Include="Flats\images\amenities\img-2.jpg" />
+    <Content Include="Flats\images\amenities\img-3.jpg" />
+    <Content Include="Flats\images\amenities\img-4.jpg" />
+    <Content Include="Flats\images\amenities\img-5.jpg" />
+    <Content Include="Flats\images\amenities\img-6.jpg" />
+    <Content Include="Flats\images\amenities\img-7.jpg" />
+    <Content Include="Flats\images\amenities\img-8.jpg" />
+    <Content Include="Flats\images\amenities\img-9.jpg" />
+    <Content Include="Flats\images\banner-1.jpg" />
+    <Content Include="Flats\images\banner-2.jpg" />
+    <Content Include="Flats\images\banner-3.jpg" />
+    <Content Include="Flats\images\favicon.png" />
+    <Content Include="Flats\images\floorplan-1.jpg" />
+    <Content Include="Flats\images\floorplan-2.jpg" />
+    <Content Include="Flats\images\floorplan-3-new.jpg" />
+    <Content Include="Flats\images\floorplan-4-new.jpg" />
+    <Content Include="Flats\images\gal-1.jpg" />
+    <Content Include="Flats\images\gal-2.png" />
+    <Content Include="Flats\images\gal-3.jpg" />
+    <Content Include="Flats\images\highlits-bg.jpg" />
+    <Content Include="Flats\images\karjat-riverine-logo.png" />
+    <Content Include="Flats\images\main-banner-bg.png" />
+    <Content Include="Flats\js\bootstrap.bundle.min.js" />
+    <Content Include="Flats\js\jquery-3.6.0.min.js" />
+    <Content Include="Flats\js\jquery.fancybox.min.js" />
+    <Content Include="Flats\js\owl.carousel.js" />
+    <Content Include="Flats\js\script.js" />
+    <Content Include="Global.asax" />
+    <Content Include="images\about_bg.png" />
+    <Content Include="images\adani_realty.svg" />
+    <Content Include="images\arrow_right.svg" />
+    <Content Include="images\Artihant_city_image1.jpg" />
+    <Content Include="images\Assistance_bg.png" />
+    <Content Include="images\banner\Schoolbuilding - Copy.png" />
+    <Content Include="images\banner\Schoolbuilding.png" />
+    <Content Include="images\banner\Students - Copy.png" />
+    <Content Include="images\banner\Students.png" />
+    <Content Include="images\Channel_partner_final.png" />
+    <Content Include="images\Channel_partner_final1.png" />
+    <Content Include="images\Commercial.png" />
+    <Content Include="images\countryside_image1.jpg" />
+    <Content Include="images\crisilverified.png" />
+    <Content Include="images\download.svg" />
+    <Content Include="images\f1.png" />
+    <Content Include="images\f2.png" />
+    <Content Include="images\f3.png" />
+    <Content Include="images\favicon.png" />
+    <Content Include="images\female-dummy-img.png" />
+    <Content Include="images\final_imag122.jpg" />
+    <Content Include="images\Flats_icons.png" />
+    <Content Include="images\Florance_Landmark.png" />
+    <Content Include="images\footer_logo.png" />
+    <Content Include="images\Globally\g1.png" />
+    <Content Include="images\Globally\g2.png" />
+    <Content Include="images\Globally\g3.png" />
+    <Content Include="images\Globally\g4.png" />
+    <Content Include="images\gold-coin.png" />
+    <Content Include="images\google.png" />
+    <Content Include="images\Green_city_image.jpg" />
+    <Content Include="images\green_wood_image.jpg" />
+    <Content Include="images\Guardian-Lakeshire.jpg" />
+    <Content Include="images\HomeLoanAssistance_icon.png" />
+    <Content Include="images\Hospitality.png" />
+    <Content Include="images\icon1.png" />
+    <Content Include="images\icons.png" />
+    <Content Include="images\Industrial.png" />
+    <Content Include="images\innerpage_banner.png" />
+    <Content Include="images\InventoryAssessment\InventoryAssessment_Chart1.png" />
+    <Content Include="images\InventoryAssessment\InventoryAssessment_Chart2.png" />
+    <Content Include="images\iso.png" />
+    <Content Include="images\Kartik_Enclave.png" />
+    <Content Include="images\Krishna_valley_image1.jpg" />
+    <Content Include="images\LegalAdvice_icon.png" />
+    <Content Include="images\logo-facebook.png" />
+    <Content Include="images\logo.png" />
+    <Content Include="images\MahimMatungReport\180bayview.png" />
+    <Content Include="images\MahimMatungReport\Connectivity_img.png" />
+    <Content Include="images\MahimMatungReport\divino.png" />
+    <Content Include="images\MahimMatungReport\eterna.png" />
+    <Content Include="images\MahimMatungReport\fivegardens.png" />
+    <Content Include="images\MahimMatungReport\hubtownharmony.png" />
+    <Content Include="images\MahimMatungReport\islandcove.png" />
+    <Content Include="images\MahimMatungReport\jivanprakash.png" />
+    <Content Include="images\MahimMatungReport\keyupcomingdevelopments.png" />
+    <Content Include="images\MahimMatungReport\mahavirville.png" />
+    <Content Include="images\MahimMatungReport\MahimMatungReport_banner.png" />
+    <Content Include="images\MahimMatungReport\MahimMatungReport_footer_img.png" />
+    <Content Include="images\MahimMatungReport\midtownbay.png" />
+    <Content Include="images\MahimMatungReport\pristine.png" />
+    <Content Include="images\MahimMatungReport\SocialInfrastructure_img.png" />
+    <Content Include="images\MahimMatungReport\vitalis.png" />
+    <Content Include="images\Narmada1222.png" />
+    <Content Include="images\Nest_image1.jpg" />
+    <Content Include="images\noimage.png" />
+    <Content Include="images\ongoingprojects\colorise_colocolor.png" />
+    <Content Include="images\ongoingprojects\crown_rustomjee.png" />
+    <Content Include="images\ongoingprojects\oceana_kalpataru.png" />
+    <Content Include="images\ongoingprojects\southnorthtower_wadhwa.png" />
+    <Content Include="images\ongoingprojects\thepalette_surajestate.png" />
+    <Content Include="images\pin.png" />
+    <Content Include="images\plots\Picture1.png" />
+    <Content Include="images\plots\Picture2.png" />
+    <Content Include="images\plots\Picture3.png" />
+    <Content Include="images\plots\Picture4.png" />
+    <Content Include="images\PricingTrend\PricingTrend_Chart.png" />
+    <Content Include="images\PricingTrend\PricingTrend_Chart1.png" />
+    <Content Include="images\PricingTrend\PricingTrend_Chart2.png" />
+    <Content Include="images\PricingTrend\PricingTrend_Chart3.png" />
+    <Content Include="images\project1.png" />
+    <Content Include="images\Properties_bg.png" />
+    <Content Include="images\rating1.svg" />
+    <Content Include="images\rating2.svg" />
+    <Content Include="images\Residential.png" />
+    <Content Include="images\Retail.png" />
+    <Content Include="images\rightproperty_bg.jpg" />
+    <Content Include="images\Sai_Krupa_Valley.png" />
+    <Content Include="images\SamruddhiHeights_final.png" />
+    <Content Include="images\Samruddhi_Flora.png" />
+    <Content Include="images\search-interface-symbol.png" />
+    <Content Include="images\SearchShortlisting_icon.png" />
+    <Content Include="images\Services_bg.png" />
+    <Content Include="images\Services_new_bg.png" />
+    <Content Include="images\SiteVisit_icon.png" />
+    <Content Include="images\Sunity_image.png" />
+    <Content Include="images\tarangan_image1.jpg" />
+    <Content Include="images\testimonial-img.png" />
+    <Content Include="images\The_Mist.png" />
+    <Content Include="images\threads_logo.png" />
+    <Content Include="images\topdevelopers\dlf-Delhi.png" />
+    <Content Include="images\topdevelopers\DLF-logo.png" />
+    <Content Include="images\topdevelopers\Lodha.png" />
+    <Content Include="images\topdevelopers\lodhagroup-logo.png" />
+    <Content Include="images\topdevelopers\piramal-logo.png" />
+    <Content Include="images\topdevelopers\piramal.png" />
+    <Content Include="images\topdevelopers\Rustomjee-logo.png" />
+    <Content Include="images\topdevelopers\Rustomjee.png" />
+    <Content Include="images\TopDevelopers_bg.png" />
+    <Content Include="images\Townships.png" />
+    <Content Include="images\UnitBooking_icon.png" />
+    <Content Include="images\Untitled %28800 x 450 px%29.gif" />
+    <Content Include="images\Verma_Solitaire.png" />
+    <Content Include="images\vikrant_ruby_image1.jpg" />
+    <Content Include="images\villa_montana_image.jpg" />
+    <Content Include="images\Whatwedo.png" />
+    <Content Include="images\Zen_county_image12.jpg" />
+    <Content Include="js\angular-filter.js" />
+    <Content Include="js\angular-route.min.js" />
+    <Content Include="js\angular.js" />
+    <Content Include="js\angular.min.js" />
+    <Content Include="js\aos.js" />
+    <Content Include="js\applyjob.js" />
+    <Content Include="js\bootstrap.bundle.min.js" />
+    <Content Include="js\bungalowsinglepage.js" />
+    <Content Include="js\Current_Opening.js" />
+    <Content Include="js\flatsinglepage.js" />
+    <Content Include="js\index.js" />
+    <Content Include="js\jquery.min.js" />
+    <Content Include="js\jquery1.12.4.min.js" />
+    <Content Include="js\LoginPage.js" />
+    <Content Include="js\owl.carousel.min.js" />
+    <Content Include="js\script - Copy.js" />
+    <Content Include="js\script.js" />
+    <Content Include="js\Submit_Resume.js" />
+    <Content Include="js\View_Current_Opening.js" />
+    <Content Include="scripts\ai.0.22.9-build00167.js" />
+    <Content Include="scripts\ai.0.22.9-build00167.min.js" />
+    <Content Include="Web.config" />
+    <Content Include="workplace_resfile\1-second-of-silence.mp3" />
+    <Content Include="workplace_resfile\1280.mp4" />
+    <Content Include="workplace_resfile\css\default.min.css" />
+    <Content Include="workplace_resfile\css\dev-new.css" />
+    <Content Include="workplace_resfile\css\logincss.css" />
+    <Content Include="workplace_resfile\css\materialize.css" />
+    <Content Include="workplace_resfile\css\materialize.min.css" />
+    <Content Include="workplace_resfile\css\newsheet.css" />
+    <Content Include="workplace_resfile\css\nouislider.css" />
+    <Content Include="workplace_resfile\css\reply.css" />
+    <Content Include="workplace_resfile\css\workplace_css.css" />
+    <Content Include="workplace_resfile\css\workplace_css1.css" />
+    <Content Include="workplace_resfile\css\workplace_cssdup.css" />
+    <Content Include="workplace_resfile\css\workplace_cssOld.css" />
+    <Content Include="workplace_resfile\css\workplace_css_pirkhar.css" />
+    <Content Include="workplace_resfile\css\workplace_css_seesional.css" />
+    <Content Include="workplace_resfile\css\workplace_js.css" />
+    <Content Include="workplace_resfile\ddlj.mp3" />
+    <Content Include="workplace_resfile\fonts\camera.png" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\css\font-awesome.css" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\css\font-awesome.min.css" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\font-awesome.css" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\fontawesome-webfont.svg" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\HELP-US-OUT.txt" />
+    <Content Include="workplace_resfile\fonts\fund.gif" />
+    <Content Include="workplace_resfile\fonts\GrpvAttendence.js" />
+    <Content Include="workplace_resfile\fonts\materialicons\materialicons.css" />
+    <Content Include="workplace_resfile\fonts\roboto\fonts_roboto.css" />
+    <Content Include="workplace_resfile\groups.png" />
+    <Content Include="workplace_resfile\images\5746e697-efe5-42be-bb9d-96fe8a2c5e51.__CR0,0,300,300_PT0_SX300_V1___.jpg" />
+    <Content Include="workplace_resfile\images\activitybackkground.png" />
+    <Content Include="workplace_resfile\images\activity_icon.png" />
+    <Content Include="workplace_resfile\images\activity_icon_new.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Considering-parenthood.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Conversation-starter.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Expecting-parent.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Experienced-parent.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Parent-of-older-kid.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Parent-of-young-adult.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Rising-star.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Budges\Visual-storyteller.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Other-features\Community-Chats.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Other-features\Guides.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Other-features\Mentorship.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Events.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Files.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\GIF.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Live-videos.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Poll.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Raise-money.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Reels.png" />
+    <Content Include="workplace_resfile\images\Addes-to-group\Post-formats\Rooms.png" />
+    <Content Include="workplace_resfile\images\Addtasks.png" />
+    <Content Include="workplace_resfile\images\adscover.jpg" />
+    <Content Include="workplace_resfile\images\Advertisetobuyers.png" />
+    <Content Include="workplace_resfile\images\AffordabilityCalculator_img.png" />
+    <Content Include="workplace_resfile\images\Alphabets\a.png" />
+    <Content Include="workplace_resfile\images\Alphabets\b.png" />
+    <Content Include="workplace_resfile\images\Alphabets\c.png" />
+    <Content Include="workplace_resfile\images\Alphabets\d.png" />
+    <Content Include="workplace_resfile\images\Alphabets\e.png" />
+    <Content Include="workplace_resfile\images\Alphabets\f.png" />
+    <Content Include="workplace_resfile\images\Alphabets\g.png" />
+    <Content Include="workplace_resfile\images\Alphabets\h.png" />
+    <Content Include="workplace_resfile\images\Alphabets\i.png" />
+    <Content Include="workplace_resfile\images\Alphabets\j.png" />
+    <Content Include="workplace_resfile\images\Alphabets\k.png" />
+    <Content Include="workplace_resfile\images\Alphabets\l.png" />
+    <Content Include="workplace_resfile\images\Alphabets\m.png" />
+    <Content Include="workplace_resfile\images\Alphabets\n.png" />
+    <Content Include="workplace_resfile\images\Alphabets\o.png" />
+    <Content Include="workplace_resfile\images\Alphabets\p.png" />
+    <Content Include="workplace_resfile\images\Alphabets\q.png" />
+    <Content Include="workplace_resfile\images\Alphabets\r.png" />
+    <Content Include="workplace_resfile\images\Alphabets\s.png" />
+    <Content Include="workplace_resfile\images\Alphabets\t.png" />
+    <Content Include="workplace_resfile\images\Alphabets\u.png" />
+    <Content Include="workplace_resfile\images\Alphabets\v.png" />
+    <Content Include="workplace_resfile\images\Alphabets\w.png" />
+    <Content Include="workplace_resfile\images\Alphabets\x.png" />
+    <Content Include="workplace_resfile\images\Alphabets\y.png" />
+    <Content Include="workplace_resfile\images\Alphabets\z.png" />
+    <Content Include="workplace_resfile\images\Alphabets\_0026_Layer-0.png" />
+    <Content Include="workplace_resfile\images\announceimg.png" />
+    <Content Include="workplace_resfile\images\announcement2.png" />
+    <Content Include="workplace_resfile\images\appdownloadscreen.png" />
+    <Content Include="workplace_resfile\images\Archive-Group.jpg" />
+    <Content Include="workplace_resfile\images\audio_player_img.jpg" />
+    <Content Include="workplace_resfile\images\Avatar-Group-Home-Page_v2_1x.png" />
+    <Content Include="workplace_resfile\images\Avatar_image.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\balloon.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\balloon_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\bird.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\bird_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\BIRTHDAY.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\BIRTHDAY_Blue.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\BIRTHDAY_Blue_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\BIRTHDAY_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\FLOWER_PATTERN.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\FLOWER_PATTERN_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\heart.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\heart_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\leaf.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\leaf_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\smiley.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\smiley_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\space.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\space_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\travel.png" />
+    <Content Include="workplace_resfile\images\BackgroundImages\travel_Thumbnail.png" />
+    <Content Include="workplace_resfile\images\backgroundlayers.png" />
+    <Content Include="workplace_resfile\images\Badges_icons\Considering_parenthood.png" />
+    <Content Include="workplace_resfile\images\Badges_icons\Conversation_starter.png" />
+    <Content Include="workplace_resfile\images\Badges_icons\Expecting_parent.png" />
+    <Content Include="workplace_resfile\images\Badges_icons\Experienced_parent.png" />
+    <Content Include="workplace_resfile\images\Badges_icons\Highly_rated.png" />
+    <Content Include="workplace_resfile\images\Badges_icons\New_parent.png" />
+    <Content Include="workplace_resfile\images\BHK-icons\1BHK.jpeg" />
+    <Content Include="workplace_resfile\images\BHK-icons\1RK.jpeg" />
+    <Content Include="workplace_resfile\images\BHK-icons\2BHK.jpeg" />
+    <Content Include="workplace_resfile\images\BHK-icons\3BHK.jpeg" />
+    <Content Include="workplace_resfile\images\BHK-icons\4BHK.jpeg" />
+    <Content Include="workplace_resfile\images\birthdaywish.png" />
+    <Content Include="workplace_resfile\images\blackimg.png" />
+    <Content Include="workplace_resfile\images\Blue.jpg" />
+    <Content Include="workplace_resfile\images\Boostyourlisting.png" />
+    <Content Include="workplace_resfile\images\boys.jpg" />
+    <Content Include="workplace_resfile\images\business_backcover.png" />
+    <Content Include="workplace_resfile\images\calendar.png" />
+    <Content Include="workplace_resfile\images\camera.jpg" />
+    <Content Include="workplace_resfile\images\camera.png" />
+    <Content Include="workplace_resfile\images\car.jpeg" />
+    <Content Include="workplace_resfile\images\categoryname_img.png" />
+    <Content Include="workplace_resfile\images\ChangeStatus_icon.png" />
+    <Content Include="workplace_resfile\images\choosetemplate_helper.png" />
+    <Content Include="workplace_resfile\images\choosetemplate_helperstar.png" />
+    <Content Include="workplace_resfile\images\choosetemplate_helper_cycle.png" />
+    <Content Include="workplace_resfile\images\circularArercoveredView.png" />
+    <Content Include="workplace_resfile\images\Collaboration.svg" />
+    <Content Include="workplace_resfile\images\Commercial.png" />
+    <Content Include="workplace_resfile\images\CompanyStory.png" />
+    <Content Include="workplace_resfile\images\Completeyourpurchase.png" />
+    <Content Include="workplace_resfile\images\Considering_slide\2.png" />
+    <Content Include="workplace_resfile\images\Considering_slide\3.png" />
+    <Content Include="workplace_resfile\images\Considering_slide\4.png" />
+    <Content Include="workplace_resfile\images\Considering_slide\5.png" />
+    <Content Include="workplace_resfile\images\covericon.png" />
+    <Content Include="workplace_resfile\images\coverphoto.png" />
+    <Content Include="workplace_resfile\images\coverphotoitem.png" />
+    <Content Include="workplace_resfile\images\crarftscreenimg.png" />
+    <Content Include="workplace_resfile\images\crarftscreenimg1.png" />
+    <Content Include="workplace_resfile\images\createoffer.png" />
+    <Content Include="workplace_resfile\images\createyourpage.gif" />
+    <Content Include="workplace_resfile\images\crm.png" />
+    <Content Include="workplace_resfile\images\datematchcover.jpg" />
+    <Content Include="workplace_resfile\images\DefaultVegitableImages.mp4" />
+    <Content Include="workplace_resfile\images\discolight.jpg" />
+    <Content Include="workplace_resfile\images\dislikestamp.png" />
+    <Content Include="workplace_resfile\images\dot3.png" />
+    <Content Include="workplace_resfile\images\DoubleCheck.png" />
+    <Content Include="workplace_resfile\images\DoubleCheck_blue.png" />
+    <Content Include="workplace_resfile\images\EligibilityCalculator_img.png" />
+    <Content Include="workplace_resfile\images\emenu_icon\myorder.png" />
+    <Content Include="workplace_resfile\images\EMICalculator_img.png" />
+    <Content Include="workplace_resfile\images\entity-icon-png.png" />
+    <Content Include="workplace_resfile\images\ephoto.jpg" />
+    <Content Include="workplace_resfile\images\errorpage_logo.png" />
+    <Content Include="workplace_resfile\images\excel.png" />
+    <Content Include="workplace_resfile\images\expanse.gif" />
+    <Content Include="workplace_resfile\images\facacoverlike.png" />
+    <Content Include="workplace_resfile\images\fallingballon.gif" />
+    <Content Include="workplace_resfile\images\fallinggolderplates.gif" />
+    <Content Include="workplace_resfile\images\Featured_no_date_img.png" />
+    <Content Include="workplace_resfile\images\filterdefineimg.png" />
+    <Content Include="workplace_resfile\images\flagbluebg.png" />
+    <Content Include="workplace_resfile\images\folderbigicon.jpg" />
+    <Content Include="workplace_resfile\images\foldericon.png" />
+    <Content Include="workplace_resfile\images\fromaudiostoryphoto.png" />
+    <Content Include="workplace_resfile\images\fromcameraphoto.png" />
+    <Content Include="workplace_resfile\images\fromgalleryphoto.png" />
+    <Content Include="workplace_resfile\images\frompromptphoto.png" />
+    <Content Include="workplace_resfile\images\fund.gif" />
+    <Content Include="workplace_resfile\images\gas_pipeline_black.png" />
+    <Content Include="workplace_resfile\images\gas_pipeline_blue_oxy.png" />
+    <Content Include="workplace_resfile\images\gate_black.png" />
+    <Content Include="workplace_resfile\images\gate_blue_oxy.png" />
+    <Content Include="workplace_resfile\images\giftsimage.png" />
+    <Content Include="workplace_resfile\images\givekudos\AmazingMentor.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\Bill-Collection.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\GoingAboveandBeyond.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\GreatJob.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\GreatPresentation.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\InspirationalLeader.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\MakinganImpact.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\MakingWorkFun.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\OutsidetheBoxThinker.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\Sales-Booking.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\TeamPlayer.jpg" />
+    <Content Include="workplace_resfile\images\givekudos\ThankYou.jpg" />
+    <Content Include="workplace_resfile\images\globaltrend.png" />
+    <Content Include="workplace_resfile\images\glogo.png" />
+    <Content Include="workplace_resfile\images\gmap.png" />
+    <Content Include="workplace_resfile\images\goodafternoon.png" />
+    <Content Include="workplace_resfile\images\goodevening.png" />
+    <Content Include="workplace_resfile\images\goodmorning.png" />
+    <Content Include="workplace_resfile\images\Goroup_Guides.png" />
+    <Content Include="workplace_resfile\images\grapevinelogocircular.png" />
+    <Content Include="workplace_resfile\images\GrapevinePremium_icon.png" />
+    <Content Include="workplace_resfile\images\GrapevineProtect_icon.png" />
+    <Content Include="workplace_resfile\images\grdbck.png" />
+    <Content Include="workplace_resfile\images\grid1x3.png" />
+    <Content Include="workplace_resfile\images\gropimage.jpg" />
+    <Content Include="workplace_resfile\images\group-type\buy-sell.jpg" />
+    <Content Include="workplace_resfile\images\group-type\gaming.jpg" />
+    <Content Include="workplace_resfile\images\group-type\general.jpg" />
+    <Content Include="workplace_resfile\images\group-type\jobs.jpg" />
+    <Content Include="workplace_resfile\images\group-type\s-working-day.jpg" />
+    <Content Include="workplace_resfile\images\group-type\work.jpg" />
+    <Content Include="workplace_resfile\images\groupbluebg.png" />
+    <Content Include="workplace_resfile\images\group_image.png" />
+    <Content Include="workplace_resfile\images\gym_black.png" />
+    <Content Include="workplace_resfile\images\gym_blue_oxy.png" />
+    <Content Include="workplace_resfile\images\handbluebg.png" />
+    <Content Include="workplace_resfile\images\headphone_icon.png" />
+    <Content Include="workplace_resfile\images\homeimage.jpg" />
+    <Content Include="workplace_resfile\images\HomeLoans_icon.png" />
+    <Content Include="workplace_resfile\images\Hostyourfirstevent-banner.png" />
+    <Content Include="workplace_resfile\images\hotelicon.png" />
+    <Content Include="workplace_resfile\images\house_bg_img.png" />
+    <Content Include="workplace_resfile\images\HumaaansSpace.png" />
+    <Content Include="workplace_resfile\images\human_searchpic.png" />
+    <Content Include="workplace_resfile\images\human_talk.png" />
+    <Content Include="workplace_resfile\images\human_tree.png" />
+    <Content Include="workplace_resfile\images\icons\accounts.png" />
+    <Content Include="workplace_resfile\images\icons\activitycolor.png" />
+    <Content Include="workplace_resfile\images\icons\addimage.png" />
+    <Content Include="workplace_resfile\images\icons\adduser.png" />
+    <Content Include="workplace_resfile\images\icons\AdvanceProvideCompany.jpg" />
+    <Content Include="workplace_resfile\images\icons\allocateLeave.jpg" />
+    <Content Include="workplace_resfile\images\icons\amount.png" />
+    <Content Include="workplace_resfile\images\icons\attendance.png" />
+    <Content Include="workplace_resfile\images\icons\attendenceLog.png" />
+    <Content Include="workplace_resfile\images\icons\audio.gif" />
+    <Content Include="workplace_resfile\images\icons\audio.png" />
+    <Content Include="workplace_resfile\images\icons\audiothummail.png" />
+    <Content Include="workplace_resfile\images\icons\bank-gift-7.png" />
+    <Content Include="workplace_resfile\images\icons\booking.png" />
+    <Content Include="workplace_resfile\images\icons\booking_png-11.png" />
+    <Content Include="workplace_resfile\images\icons\business_backcover.png" />
+    <Content Include="workplace_resfile\images\icons\bussinesicon.png" />
+    <Content Include="workplace_resfile\images\icons\calendar-222.png" />
+    <Content Include="workplace_resfile\images\icons\calender.png" />
+    <Content Include="workplace_resfile\images\icons\camera.gif" />
+    <Content Include="workplace_resfile\images\icons\carsicon.png" />
+    <Content Include="workplace_resfile\images\icons\chatBot.png" />
+    <Content Include="workplace_resfile\images\icons\chaticon.png" />
+    <Content Include="workplace_resfile\images\icons\checkuser.png" />
+    <Content Include="workplace_resfile\images\icons\cheklist.png" />
+    <Content Include="workplace_resfile\images\icons\clock.png" />
+    <Content Include="workplace_resfile\images\icons\comment-o.png" />
+    <Content Include="workplace_resfile\images\icons\contacts.gif" />
+    <Content Include="workplace_resfile\images\icons\copyurl.png" />
+    <Content Include="workplace_resfile\images\icons\create-page-o.png" />
+    <Content Include="workplace_resfile\images\icons\crm.png" />
+    <Content Include="workplace_resfile\images\icons\cubesign.png" />
+    <Content Include="workplace_resfile\images\icons\cubesign_fill.png" />
+    <Content Include="workplace_resfile\images\icons\dating-icons.png" />
+    <Content Include="workplace_resfile\images\icons\defaulticon.png" />
+    <Content Include="workplace_resfile\images\icons\delte.png" />
+    <Content Include="workplace_resfile\images\icons\documents.gif" />
+    <Content Include="workplace_resfile\images\icons\Documents.png" />
+    <Content Include="workplace_resfile\images\icons\docxiconx.png" />
+    <Content Include="workplace_resfile\images\icons\editAttendence.jpg" />
+    <Content Include="workplace_resfile\images\icons\electricsign.png" />
+    <Content Include="workplace_resfile\images\icons\electricsign_fill.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\angry %281%29.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\angry.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\care.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\haha.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\highfive.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\like.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\love.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\namaskar.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\sad %281%29.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\sad.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\smileemj.jpg" />
+    <Content Include="workplace_resfile\images\icons\emoji\smileemj.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\Wow %281%29.png" />
+    <Content Include="workplace_resfile\images\icons\emoji\Wow.png" />
+    <Content Include="workplace_resfile\images\icons\EmpAdvance.png" />
+    <Content Include="workplace_resfile\images\icons\empsaleTeamASsignment.png" />
+    <Content Include="workplace_resfile\images\icons\eshop.png" />
+    <Content Include="workplace_resfile\images\icons\eventicon.png" />
+    <Content Include="workplace_resfile\images\icons\ExpensesApproved_icon.png" />
+    <Content Include="workplace_resfile\images\icons\ExpensesPaid_icon.png" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\bag.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\cap.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\flag.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\flame.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\globestand.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\groups.png" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\heartnote.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\home.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\lifeeventbanner.png" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\stardot.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\star_pin.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\tree.gif" />
+    <Content Include="workplace_resfile\images\icons\facebook_icon\twoheart.gif" />
+    <Content Include="workplace_resfile\images\icons\findcar.png" />
+    <Content Include="workplace_resfile\images\icons\flagicon.png" />
+    <Content Include="workplace_resfile\images\icons\Flats_icon.png" />
+    <Content Include="workplace_resfile\images\icons\following-o.png" />
+    <Content Include="workplace_resfile\images\icons\ForBachelors_img.png" />
+    <Content Include="workplace_resfile\images\icons\gallery.gif" />
+    <Content Include="workplace_resfile\images\icons\gbp_icon.png" />
+    <Content Include="workplace_resfile\images\icons\gchatsicon.png" />
+    <Content Include="workplace_resfile\images\icons\gchatsicon_white.png" />
+    <Content Include="workplace_resfile\images\icons\GetTogether.png" />
+    <Content Include="workplace_resfile\images\icons\giffile.png" />
+    <Content Include="workplace_resfile\images\icons\gift-card-9.png" />
+    <Content Include="workplace_resfile\images\icons\glogocircular.png" />
+    <Content Include="workplace_resfile\images\icons\gmap.png" />
+    <Content Include="workplace_resfile\images\icons\gmsg.png" />
+    <Content Include="workplace_resfile\images\icons\googledriveicon.png" />
+    <Content Include="workplace_resfile\images\icons\googledropboxicon.png" />
+    <Content Include="workplace_resfile\images\icons\GreatCommute_img.png" />
+    <Content Include="workplace_resfile\images\icons\GreateNightlife_img.png" />
+    <Content Include="workplace_resfile\images\icons\grid1x1.png" />
+    <Content Include="workplace_resfile\images\icons\grid1x3.png" />
+    <Content Include="workplace_resfile\images\icons\grid2x1.png" />
+    <Content Include="workplace_resfile\images\icons\grid2x2.png" />
+    <Content Include="workplace_resfile\images\icons\grid2x3.png" />
+    <Content Include="workplace_resfile\images\icons\grid3x3.png" />
+    <Content Include="workplace_resfile\images\icons\grid3x4.png" />
+    <Content Include="workplace_resfile\images\icons\groupicon.png" />
+    <Content Include="workplace_resfile\images\icons\haha.png" />
+    <Content Include="workplace_resfile\images\icons\happy.png" />
+    <Content Include="workplace_resfile\images\icons\hisabkitab.png" />
+    <Content Include="workplace_resfile\images\icons\holidays.png" />
+    <Content Include="workplace_resfile\images\icons\hotnews.svg" />
+    <Content Include="workplace_resfile\images\icons\housinglogo.png" />
+    <Content Include="workplace_resfile\images\icons\htmlimage.png" />
+    <Content Include="workplace_resfile\images\icons\inbox-3.png" />
+    <Content Include="workplace_resfile\images\icons\inbox.png" />
+    <Content Include="workplace_resfile\images\icons\independenthouse_icon.png" />
+    <Content Include="workplace_resfile\images\icons\inricon.png" />
+    <Content Include="workplace_resfile\images\icons\intiateLeave.png" />
+    <Content Include="workplace_resfile\images\icons\invitationicon.png" />
+    <Content Include="workplace_resfile\images\icons\job-44.png" />
+    <Content Include="workplace_resfile\images\icons\job.png" />
+    <Content Include="workplace_resfile\images\icons\leads.png" />
+    <Content Include="workplace_resfile\images\icons\LeaveApplication.png" />
+    <Content Include="workplace_resfile\images\icons\leaveLImit.png" />
+    <Content Include="workplace_resfile\images\icons\ledger-55555.png" />
+    <Content Include="workplace_resfile\images\icons\life-event-6.png" />
+    <Content Include="workplace_resfile\images\icons\lifeevent.png" />
+    <Content Include="workplace_resfile\images\icons\like.png" />
+    <Content Include="workplace_resfile\images\icons\linecameraicon.png" />
+    <Content Include="workplace_resfile\images\icons\lineeyeicon.png" />
+    <Content Include="workplace_resfile\images\icons\linkedin_icon.png" />
+    <Content Include="workplace_resfile\images\icons\linkfile.png" />
+    <Content Include="workplace_resfile\images\icons\linkicon.png" />
+    <Content Include="workplace_resfile\images\icons\list-77.png" />
+    <Content Include="workplace_resfile\images\icons\listing.png" />
+    <Content Include="workplace_resfile\images\icons\listsearch.png" />
+    <Content Include="workplace_resfile\images\icons\live-eve-8.png" />
+    <Content Include="workplace_resfile\images\icons\LiveMeeting.png" />
+    <Content Include="workplace_resfile\images\icons\livestreamicon.svg" />
+    <Content Include="workplace_resfile\images\icons\live_events.png" />
+    <Content Include="workplace_resfile\images\icons\location.gif" />
+    <Content Include="workplace_resfile\images\icons\location.png" />
+    <Content Include="workplace_resfile\images\icons\locationicon.png" />
+    <Content Include="workplace_resfile\images\icons\love.png" />
+    <Content Include="workplace_resfile\images\icons\lyrics.png" />
+    <Content Include="workplace_resfile\images\icons\m-account-5.png" />
+    <Content Include="workplace_resfile\images\icons\m-bil-3.png" />
+    <Content Include="workplace_resfile\images\icons\m-cart-1.png" />
+    <Content Include="workplace_resfile\images\icons\m-order-2.png" />
+    <Content Include="workplace_resfile\images\icons\m-paymet-4.png" />
+    <Content Include="workplace_resfile\images\icons\m-reword-6.png" />
+    <Content Include="workplace_resfile\images\icons\machting-999.png" />
+    <Content Include="workplace_resfile\images\icons\mail.png" />
+    <Content Include="workplace_resfile\images\icons\matchingdates.png" />
+    <Content Include="workplace_resfile\images\icons\mediapicture.png" />
+    <Content Include="workplace_resfile\images\icons\messagesicon.png" />
+    <Content Include="workplace_resfile\images\icons\messagessend.png" />
+    <Content Include="workplace_resfile\images\icons\movieslike.png" />
+    <Content Include="workplace_resfile\images\icons\msg50px.png" />
+    <Content Include="workplace_resfile\images\icons\music-10.png" />
+    <Content Include="workplace_resfile\images\icons\music.png" />
+    <Content Include="workplace_resfile\images\icons\musicblink.gif" />
+    <Content Include="workplace_resfile\images\icons\musicdiskicon.png" />
+    <Content Include="workplace_resfile\images\icons\musiclike.png" />
+    <Content Include="workplace_resfile\images\icons\musicplayer.svg" />
+    <Content Include="workplace_resfile\images\icons\musicstick.png" />
+    <Content Include="workplace_resfile\images\icons\NewFans_icon.png" />
+    <Content Include="workplace_resfile\images\icons\offer.png" />
+    <Content Include="workplace_resfile\images\icons\offers.png" />
+    <Content Include="workplace_resfile\images\icons\olamoney.png" />
+    <Content Include="workplace_resfile\images\icons\oncall.gif" />
+    <Content Include="workplace_resfile\images\icons\order-11.png" />
+    <Content Include="workplace_resfile\images\icons\order.png" />
+    <Content Include="workplace_resfile\images\icons\otherfile.jpg" />
+    <Content Include="workplace_resfile\images\icons\OwnerFlats_img.png" />
+    <Content Include="workplace_resfile\images\icons\PageReach_icon.png" />
+    <Content Include="workplace_resfile\images\icons\party.png" />
+    <Content Include="workplace_resfile\images\icons\payroll.png" />
+    <Content Include="workplace_resfile\images\icons\payrollPOsting.png" />
+    <Content Include="workplace_resfile\images\icons\payscale.png" />
+    <Content Include="workplace_resfile\images\icons\paytm.jpg" />
+    <Content Include="workplace_resfile\images\icons\pdficon.png" />
+    <Content Include="workplace_resfile\images\icons\pdficonx.png" />
+    <Content Include="workplace_resfile\images\icons\pf.png" />
+    <Content Include="workplace_resfile\images\icons\phone-call.png" />
+    <Content Include="workplace_resfile\images\icons\phone.png" />
+    <Content Include="workplace_resfile\images\icons\phonecall.png" />
+    <Content Include="workplace_resfile\images\icons\phonecontact.png" />
+    <Content Include="workplace_resfile\images\icons\phonepayicon.png" />
+    <Content Include="workplace_resfile\images\icons\photo-1200.png" />
+    <Content Include="workplace_resfile\images\icons\photos.png" />
+    <Content Include="workplace_resfile\images\icons\photoslike.png" />
+    <Content Include="workplace_resfile\images\icons\picture.png" />
+    <Content Include="workplace_resfile\images\icons\pinterest_icon.png" />
+    <Content Include="workplace_resfile\images\icons\pipelinefunnel.png" />
+    <Content Include="workplace_resfile\images\icons\placeholder.png" />
+    <Content Include="workplace_resfile\images\icons\placeholderimg.png" />
+    <Content Include="workplace_resfile\images\icons\playlist_music.png" />
+    <Content Include="workplace_resfile\images\icons\playlist_video.png" />
+    <Content Include="workplace_resfile\images\icons\pointer.gif" />
+    <Content Include="workplace_resfile\images\icons\pointer.png" />
+    <Content Include="workplace_resfile\images\icons\pointer_dark.png" />
+    <Content Include="workplace_resfile\images\icons\pointme.png" />
+    <Content Include="workplace_resfile\images\icons\policy.png" />
+    <Content Include="workplace_resfile\images\icons\polling.png" />
+    <Content Include="workplace_resfile\images\icons\PostEngagement_icon.png" />
+    <Content Include="workplace_resfile\images\icons\PostReach_icon.png" />
+    <Content Include="workplace_resfile\images\icons\PostShares_icon.png" />
+    <Content Include="workplace_resfile\images\icons\PostsPublished_icon.png" />
+    <Content Include="workplace_resfile\images\icons\PostsReactions_icon.png" />
+    <Content Include="workplace_resfile\images\icons\posttimeline.svg" />
+    <Content Include="workplace_resfile\images\icons\PostVideoViews_icon.png" />
+    <Content Include="workplace_resfile\images\icons\pptxiconx.png" />
+    <Content Include="workplace_resfile\images\icons\promo-code-8.png" />
+    <Content Include="workplace_resfile\images\icons\push-pin.png" />
+    <Content Include="workplace_resfile\images\icons\pushpin.png" />
+    <Content Include="workplace_resfile\images\icons\pxsearch.png" />
+    <Content Include="workplace_resfile\images\icons\quotation.png" />
+    <Content Include="workplace_resfile\images\icons\ReadyToMove-In_icon.png" />
+    <Content Include="workplace_resfile\images\icons\realstate.png" />
+    <Content Include="workplace_resfile\images\icons\realstateicon.png" />
+    <Content Include="workplace_resfile\images\icons\reassign-icons.png" />
+    <Content Include="workplace_resfile\images\icons\responses-14.png" />
+    <Content Include="workplace_resfile\images\icons\responses.png" />
+    <Content Include="workplace_resfile\images\icons\rupee-13.png" />
+    <Content Include="workplace_resfile\images\icons\rupee.png" />
+    <Content Include="workplace_resfile\images\icons\ruppeconversion.png" />
+    <Content Include="workplace_resfile\images\icons\sad %281%29.png" />
+    <Content Include="workplace_resfile\images\icons\SalesTeamExp.png" />
+    <Content Include="workplace_resfile\images\icons\satatuoryPayroll.png" />
+    <Content Include="workplace_resfile\images\icons\save-o.png" />
+    <Content Include="workplace_resfile\images\icons\saved-posts-155.png" />
+    <Content Include="workplace_resfile\images\icons\savedraft.png" />
+    <Content Include="workplace_resfile\images\icons\saveitem.png" />
+    <Content Include="workplace_resfile\images\icons\sendemail-o.png" />
+    <Content Include="workplace_resfile\images\icons\settingssign.png" />
+    <Content Include="workplace_resfile\images\icons\settingssign_fill.png" />
+    <Content Include="workplace_resfile\images\icons\shareicon.png" />
+    <Content Include="workplace_resfile\images\icons\sharelocation.png" />
+    <Content Include="workplace_resfile\images\icons\sharelocation_w.png" />
+    <Content Include="workplace_resfile\images\icons\skydriveicon.gif" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\bumble.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\facebook.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\gbp.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\google profile.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\google.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\grapevine.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\instagram.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\linkedin.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\messenger.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\outlook.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\pinterest.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\skype.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\telegram.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\threads.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\twitter.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\web whats app.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\whats app.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\x %28twitter%29.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\yahoo.png" />
+    <Content Include="workplace_resfile\images\icons\Social Icons\youtube.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\facebook.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\gbp.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\grapevine.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\instagram.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\linkedin.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\linke_icon.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\pinterest.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\threads.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\twitter.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\web whats app.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\whats app.png" />
+    <Content Include="workplace_resfile\images\icons\SocialIcons\youtube.png" />
+    <Content Include="workplace_resfile\images\icons\social_icon.png" />
+    <Content Include="workplace_resfile\images\icons\solidcolor.png" />
+    <Content Include="workplace_resfile\images\icons\spin.png" />
+    <Content Include="workplace_resfile\images\icons\spinlike.png" />
+    <Content Include="workplace_resfile\images\icons\spinmusic_icon.jpeg" />
+    <Content Include="workplace_resfile\images\icons\sportsicon.gif" />
+    <Content Include="workplace_resfile\images\icons\Studio_icon.png" />
+    <Content Include="workplace_resfile\images\icons\suggested-o.png" />
+    <Content Include="workplace_resfile\images\icons\support-o.png" />
+    <Content Include="workplace_resfile\images\icons\support.png" />
+    <Content Include="workplace_resfile\images\icons\tack.png" />
+    <Content Include="workplace_resfile\images\icons\tag.png" />
+    <Content Include="workplace_resfile\images\icons\tag_new.png" />
+    <Content Include="workplace_resfile\images\icons\taskboard.png" />
+    <Content Include="workplace_resfile\images\icons\tax.png" />
+    <Content Include="workplace_resfile\images\icons\teamworkicon.png" />
+    <Content Include="workplace_resfile\images\icons\threads_icon.png" />
+    <Content Include="workplace_resfile\images\icons\timeline.png" />
+    <Content Include="workplace_resfile\images\icons\TotalPageLikes_icon.png" />
+    <Content Include="workplace_resfile\images\icons\trendinghot.svg" />
+    <Content Include="workplace_resfile\images\icons\twitter_icon.png" />
+    <Content Include="workplace_resfile\images\icons\txt.png" />
+    <Content Include="workplace_resfile\images\icons\upiicon.png" />
+    <Content Include="workplace_resfile\images\icons\usericon.png" />
+    <Content Include="workplace_resfile\images\icons\usersign.png" />
+    <Content Include="workplace_resfile\images\icons\usersign_fill.png" />
+    <Content Include="workplace_resfile\images\icons\user_education_icon.png" />
+    <Content Include="workplace_resfile\images\icons\user_work_icon.png" />
+    <Content Include="workplace_resfile\images\icons\video-16.png" />
+    <Content Include="workplace_resfile\images\icons\video.png" />
+    <Content Include="workplace_resfile\images\icons\videolike.png" />
+    <Content Include="workplace_resfile\images\icons\videoplayer.svg" />
+    <Content Include="workplace_resfile\images\icons\view_more_details_icon.png" />
+    <Content Include="workplace_resfile\images\icons\visitpoint.png" />
+    <Content Include="workplace_resfile\images\icons\WatchParty.png" />
+    <Content Include="workplace_resfile\images\icons\wavesign.png" />
+    <Content Include="workplace_resfile\images\icons\wavesign_fill.png" />
+    <Content Include="workplace_resfile\images\icons\whatsapp.png" />
+    <Content Include="workplace_resfile\images\icons\whatsappicon.png" />
+    <Content Include="workplace_resfile\images\icons\whiteskyfood.png" />
+    <Content Include="workplace_resfile\images\icons\xlsxiconx.png" />
+    <Content Include="workplace_resfile\images\icons\youtube_icon.png" />
+    <Content Include="workplace_resfile\images\icons\zip.png" />
+    <Content Include="workplace_resfile\images\ideaicon.png" />
+    <Content Include="workplace_resfile\images\images\Avatar\Avatar1.png" />
+    <Content Include="workplace_resfile\images\images\Avatar\Avatar2.png" />
+    <Content Include="workplace_resfile\images\images\Avatar\Avatar3.png" />
+    <Content Include="workplace_resfile\images\images\Avatar\Avatar4.png" />
+    <Content Include="workplace_resfile\images\images\Avatar\Avatar5.png" />
+    <Content Include="workplace_resfile\images\indiaflag.png" />
+    <Content Include="workplace_resfile\images\indiatrend.png" />
+    <Content Include="workplace_resfile\images\introduce-yourself_welcome.png" />
+    <Content Include="workplace_resfile\images\jobbanner.jpg" />
+    <Content Include="workplace_resfile\images\leadindex_watch_icon.png" />
+    <Content Include="workplace_resfile\images\life_events_video\job_left.mp4" />
+    <Content Include="workplace_resfile\images\life_events_video\job_new.mp4" />
+    <Content Include="workplace_resfile\images\life_events_video\job_promotion.mp4" />
+    <Content Include="workplace_resfile\images\life_events_video\job_retirment.mp4" />
+    <Content Include="workplace_resfile\images\lift_black.png" />
+    <Content Include="workplace_resfile\images\lift_blue_oxy.png" />
+    <Content Include="workplace_resfile\images\likestamp.png" />
+    <Content Include="workplace_resfile\images\linkicon.png" />
+    <Content Include="workplace_resfile\images\listingsplash.png" />
+    <Content Include="workplace_resfile\images\ListingTitle.png" />
+    <Content Include="workplace_resfile\images\loadergif.gif" />
+    <Content Include="workplace_resfile\images\location_map_icon.png" />
+    <Content Include="workplace_resfile\images\loctioncheckin.png" />
+    <Content Include="workplace_resfile\images\logo-hk-ae.jpg" />
+    <Content Include="workplace_resfile\images\logo.png" />
+    <Content Include="workplace_resfile\images\logo.svg" />
+    <Content Include="workplace_resfile\images\logoOxyzenCircle.png" />
+    <Content Include="workplace_resfile\images\logo_music.png" />
+    <Content Include="workplace_resfile\images\logo_org.png" />
+    <Content Include="workplace_resfile\images\maharastratrend.png" />
+    <Content Include="workplace_resfile\images\MailImages\imagecard123png.png" />
+    <Content Include="workplace_resfile\images\MailImages\invitation.png" />
+    <Content Include="workplace_resfile\images\MailImages\logo.png" />
+    <Content Include="workplace_resfile\images\MailImages\play-store.png" />
+    <Content Include="workplace_resfile\images\manage.jpg" />
+    <Content Include="workplace_resfile\images\maplocationimage.png" />
+    <Content Include="workplace_resfile\images\mappin.png" />
+    <Content Include="workplace_resfile\images\maprefresh.gif" />
+    <Content Include="workplace_resfile\images\MatchingBuyers.png" />
+    <Content Include="workplace_resfile\images\mediafileboxicon.png" />
+    <Content Include="workplace_resfile\images\mediapicture.png" />
+    <Content Include="workplace_resfile\images\messagebluebg.png" />
+    <Content Include="workplace_resfile\images\mode_of_travel_img.png" />
+    <Content Include="workplace_resfile\images\MoneyGroup.png" />
+    <Content Include="workplace_resfile\images\mp3waves.gif" />
+    <Content Include="workplace_resfile\images\mp3_play_img.gif" />
+    <Content Include="workplace_resfile\images\msgbg.png" />
+    <Content Include="workplace_resfile\images\music.png" />
+    <Content Include="workplace_resfile\images\nearbyfriends_img.png" />
+    <Content Include="workplace_resfile\images\Needrenew_icon.png" />
+    <Content Include="workplace_resfile\images\noentityicon.png" />
+    <Content Include="workplace_resfile\images\notepad.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Birthdays.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Comments.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Email.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Events.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\FriendRequests.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\FundraisersandCrises.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\GrapevineAppMessaging.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Groups.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Marketplace.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\MoreActivityAboutYou.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\OtherNotifications.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\PagesYouFollow.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\PagesYouManage.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\PeopleYouMayKnow.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Push.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Reminders.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\SMS.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Stages.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Tags.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\UpdatesfromFriends.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\Video.png" />
+    <Content Include="workplace_resfile\images\Notificationsettings\VotingReminders.png" />
+    <Content Include="workplace_resfile\images\occlebg.png" />
+    <Content Include="workplace_resfile\images\offer.png" />
+    <Content Include="workplace_resfile\images\onnndroidapp.png" />
+    <Content Include="workplace_resfile\images\OwnerPlans_icon.png" />
+    <Content Include="workplace_resfile\images\oxyzenlogo.png" />
+    <Content Include="workplace_resfile\images\Packageisbest.png" />
+    <Content Include="workplace_resfile\images\packages\Consider_itdone.png" />
+    <Content Include="workplace_resfile\images\packages\OnlineAssistance.png" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\benefit1.jpg" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\benefit2.jpg" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\benefit3.jpg" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\benefit4.jpg" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\benefit5.jpg" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\Chooseapackage.png" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\DedicatedRMfilters.png" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\Propertygetspromoted.png" />
+    <Content Include="workplace_resfile\images\packages\package_benefit\Uploadyourproperty.png" />
+    <Content Include="workplace_resfile\images\packages\VisibilityBooster.png" />
+    <Content Include="workplace_resfile\images\parking_black.png" />
+    <Content Include="workplace_resfile\images\parking_blue_oxy.png" />
+    <Content Include="workplace_resfile\images\PayonCredit_icon.png" />
+    <Content Include="workplace_resfile\images\PayRentwithCreditCard.png" />
+    <Content Include="workplace_resfile\images\PayRentwithCreditCard\HouseRent.png" />
+    <Content Include="workplace_resfile\images\PayRentwithCreditCard\Maintenance.png" />
+    <Content Include="workplace_resfile\images\PayRentwithCreditCard\OfficeRent.png" />
+    <Content Include="workplace_resfile\images\PayRentwithCreditCard\SecurityDeposit.png" />
+    <Content Include="workplace_resfile\images\pay_rent_img.png" />
+    <Content Include="workplace_resfile\images\pdf.png" />
+    <Content Include="workplace_resfile\images\pendingwatch.png" />
+    <Content Include="workplace_resfile\images\phonecontact.png" />
+    <Content Include="workplace_resfile\images\Pink.jpg" />
+    <Content Include="workplace_resfile\images\pointer.gif" />
+    <Content Include="workplace_resfile\images\pointer_dark.png" />
+    <Content Include="workplace_resfile\images\Popularon\Deals.png" />
+    <Content Include="workplace_resfile\images\Popularon\ElectricityBill.png" />
+    <Content Include="workplace_resfile\images\Popularon\EMICalculator.png" />
+    <Content Include="workplace_resfile\images\Popularon\FASTagRecharge.png" />
+    <Content Include="workplace_resfile\images\Popularon\MobilePostpaid.png" />
+    <Content Include="workplace_resfile\images\Popularon\news.png" />
+    <Content Include="workplace_resfile\images\Popularon\RegistryRecords.png" />
+    <Content Include="workplace_resfile\images\Popularon\Suggestions.png" />
+    <Content Include="workplace_resfile\images\Popularon\viewmore.png" />
+    <Content Include="workplace_resfile\images\PostpropertyLeads_LearnMore\PostpropertyLeads_LearnMore1.png" />
+    <Content Include="workplace_resfile\images\PostpropertyLeads_LearnMore\PostpropertyLeads_LearnMore2.png" />
+    <Content Include="workplace_resfile\images\PostpropertyLeads_LearnMore\PostpropertyLeads_LearnMore3.png" />
+    <Content Include="workplace_resfile\images\Postproperty\leads.png" />
+    <Content Include="workplace_resfile\images\Postproperty\listings.png" />
+    <Content Include="workplace_resfile\images\Postproperty\packages.png" />
+    <Content Include="workplace_resfile\images\Postproperty\search_home.png" />
+    <Content Include="workplace_resfile\images\ppt.png" />
+    <Content Include="workplace_resfile\images\PrePayment_img.png" />
+    <Content Include="workplace_resfile\images\privacy.png" />
+    <Content Include="workplace_resfile\images\PrivacyCheckup.png" />
+    <Content Include="workplace_resfile\images\PrivacyShortcuts_banner.png" />
+    <Content Include="workplace_resfile\images\PrivacyShortcuts_banner2.png" />
+    <Content Include="workplace_resfile\images\PrivacyShortcuts_banner3.png" />
+    <Content Include="workplace_resfile\images\PrivacyShortcuts_banner4.png" />
+    <Content Include="workplace_resfile\images\PrivacyShortcuts_banner5.png" />
+    <Content Include="workplace_resfile\images\PrivacyShortcuts_banner6.png" />
+    <Content Include="workplace_resfile\images\profile_strength.png" />
+    <Content Include="workplace_resfile\images\ProjectName_img.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\AllInclusivePrices_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Amenities_ProjectandBuilding.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\AveragePrices_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\BookingAmountandOffers.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\BookingAmount_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\BuildingEntryFrom_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\BuildingSpecifications_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\BuiltUpArea_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\CapacityAndFacilities.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\city_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ConstructionDetails.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\DeveloperName_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\DimensionsAndAreas.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Electricity_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ExistingHomeLoan_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ExpectedSaleAmount.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\FlatDetails.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Flats_ApartmentsProperty.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\FloorNumber_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Furnishing_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\GatedCommunity_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\helpvisitor.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\homeloantobuyer_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\InternalSpecifications_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\lift_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ListingDescription.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Locality_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\LocationDetails.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\MaintenancePeriod_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Maintenance_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\more-details.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Overlooking_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Ownership_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Picturesspeakthousandwords.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ProjectAmenities_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ProjectDetails.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ProjectSize_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\PropertyAddress.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\PropertyEntryFrom_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\PropertyStatus.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Property_Listng.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\PurchaseDetails.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Region_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\RERADetails.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\RoomSizes.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\TitleVerified_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\UpdateUtilitiesSuppliesandstatus.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\ValuationReport_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount\Water_icon.png" />
+    <Content Include="workplace_resfile\images\propertyaccount_index_img - Copy.png" />
+    <Content Include="workplace_resfile\images\propertyaccount_index_img.png" />
+    <Content Include="workplace_resfile\images\Propertyphotoshoot.png" />
+    <Content Include="workplace_resfile\images\Protip.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\fof_cicon.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\pri_customlist.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\pri_friends.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\pri_friends_except.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\pri_onlyme.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\pri_public.png" />
+    <Content Include="workplace_resfile\images\p_icon\picon\pri_specific_user.png" />
+    <Content Include="workplace_resfile\images\qr-code-img.png" />
+    <Content Include="workplace_resfile\images\RateChange_img.png" />
+    <Content Include="workplace_resfile\images\readinglist.png" />
+    <Content Include="workplace_resfile\images\realstateicon.png" />
+    <Content Include="workplace_resfile\images\Recommendation_Given_img.png" />
+    <Content Include="workplace_resfile\images\Recommendation_Received_img.png" />
+    <Content Include="workplace_resfile\images\reebolt_img.png" />
+    <Content Include="workplace_resfile\images\reelbolt_img.png" />
+    <Content Include="workplace_resfile\images\reelcamera_img.png" />
+    <Content Include="workplace_resfile\images\reelemoji_img.png" />
+    <Content Include="workplace_resfile\images\reelmusic_img.png" />
+    <Content Include="workplace_resfile\images\reelpic_img.png" />
+    <Content Include="workplace_resfile\images\reelscanner_img.png" />
+    <Content Include="workplace_resfile\images\reeltimer_img.png" />
+    <Content Include="workplace_resfile\images\reeltime_img.png" />
+    <Content Include="workplace_resfile\images\reelwatchtimer_img.png" />
+    <Content Include="workplace_resfile\images\Referfriends_earn.png" />
+    <Content Include="workplace_resfile\images\Residential.png" />
+    <Content Include="workplace_resfile\images\roundEmptyImg.png" />
+    <Content Include="workplace_resfile\images\safeandsecure.png" />
+    <Content Include="workplace_resfile\images\SavebrokeragewithPremium.png" />
+    <Content Include="workplace_resfile\images\savedraft.png" />
+    <Content Include="workplace_resfile\images\save_brokerage_img.png" />
+    <Content Include="workplace_resfile\images\Search_img_us.png" />
+    <Content Include="workplace_resfile\images\SelectListingCategory_img.png" />
+    <Content Include="workplace_resfile\images\Sellingpackage_icon.png" />
+    <Content Include="workplace_resfile\images\SellYouhouse.png" />
+    <Content Include="workplace_resfile\images\sett-ing_icon.jpg" />
+    <Content Include="workplace_resfile\images\settingtool_cover.png" />
+    <Content Include="workplace_resfile\images\share and earn.png" />
+    <Content Include="workplace_resfile\images\share-and-earn.png" />
+    <Content Include="workplace_resfile\images\sift_icon.png" />
+    <Content Include="workplace_resfile\images\singlecheck.png" />
+    <Content Include="workplace_resfile\images\socializemp.png" />
+    <Content Include="workplace_resfile\images\spin transperent.png" />
+    <Content Include="workplace_resfile\images\spin.png" />
+    <Content Include="workplace_resfile\images\spinflashscreeen.jpeg" />
+    <Content Include="workplace_resfile\images\spintransperent.png" />
+    <Content Include="workplace_resfile\images\spnatrend.png" />
+    <Content Include="workplace_resfile\images\spotify.png" />
+    <Content Include="workplace_resfile\images\spotlight_bg.png" />
+    <Content Include="workplace_resfile\images\StockUnitVariantName.png" />
+    <Content Include="workplace_resfile\images\superlikestamp.png" />
+    <Content Include="workplace_resfile\images\svg\banknote-animate.svg" />
+    <Content Include="workplace_resfile\images\svg\boolmarks-o.svg" />
+    <Content Include="workplace_resfile\images\svg\camera_alt_line.svg" />
+    <Content Include="workplace_resfile\images\svg\card_giftcard_black.svg" />
+    <Content Include="workplace_resfile\images\svg\colorline.svg" />
+    <Content Include="workplace_resfile\images\svg\company-animate.svg" />
+    <Content Include="workplace_resfile\images\svg\directions_car_black.svg" />
+    <Content Include="workplace_resfile\images\svg\g-activity-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-bid.svg" />
+    <Content Include="workplace_resfile\images\svg\g-chat.svg" />
+    <Content Include="workplace_resfile\images\svg\g-coffee.svg" />
+    <Content Include="workplace_resfile\images\svg\g-friends-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-groups-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-like-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-like.svg" />
+    <Content Include="workplace_resfile\images\svg\g-listing-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-live.svg" />
+    <Content Include="workplace_resfile\images\svg\g-mylife-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-notification-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-pages-o - Copy %282%29.svg" />
+    <Content Include="workplace_resfile\images\svg\g-pages-o.svg" />
+    <Content Include="workplace_resfile\images\svg\g-shareicon.svg" />
+    <Content Include="workplace_resfile\images\svg\g-triangle.svg" />
+    <Content Include="workplace_resfile\images\svg\g-videowatch.svg" />
+    <Content Include="workplace_resfile\images\svg\g-workteam.svg" />
+    <Content Include="workplace_resfile\images\svg\help_outline_black.svg" />
+    <Content Include="workplace_resfile\images\svg\home-o.svg" />
+    <Content Include="workplace_resfile\images\svg\logo.svg" />
+    <Content Include="workplace_resfile\images\svg\megaphone.svg" />
+    <Content Include="workplace_resfile\images\svg\mp3waves.gif" />
+    <Content Include="workplace_resfile\images\svg\person-o.svg" />
+    <Content Include="workplace_resfile\images\svg\remove_red_eye_lineicon.svg" />
+    <Content Include="workplace_resfile\images\svg\settings-o.svg" />
+    <Content Include="workplace_resfile\images\svg\workteamicon.svg" />
+    <Content Include="workplace_resfile\images\swimming_pool_black.png" />
+    <Content Include="workplace_resfile\images\swimming_pool_blue_oxy.png" />
+    <Content Include="workplace_resfile\images\taskboard.png" />
+    <Content Include="workplace_resfile\images\teamexec.png" />
+    <Content Include="workplace_resfile\images\TeamType\Announcement.png" />
+    <Content Include="workplace_resfile\images\TeamType\Discussion.jpg" />
+    <Content Include="workplace_resfile\images\TeamType\multicompany.png" />
+    <Content Include="workplace_resfile\images\TeamType\social.png" />
+    <Content Include="workplace_resfile\images\TeamType\TeamAndProjects.jpg" />
+    <Content Include="workplace_resfile\images\TenantPlans_icon.png" />
+    <Content Include="workplace_resfile\images\termandcondition.png" />
+    <Content Include="workplace_resfile\images\testinggif.gif" />
+    <Content Include="workplace_resfile\images\textback1.jpg" />
+    <Content Include="workplace_resfile\images\textback2.jpg" />
+    <Content Include="workplace_resfile\images\textibg.png" />
+    <Content Include="workplace_resfile\images\thanetrend.png" />
+    <Content Include="workplace_resfile\images\thumpreess.png" />
+    <Content Include="workplace_resfile\images\timelineicon.png" />
+    <Content Include="workplace_resfile\images\todolinebackground.jpg" />
+    <Content Include="workplace_resfile\images\TopLocalities_Affordable_icon.png" />
+    <Content Include="workplace_resfile\images\TopLocalities_GreatLifestyle_icon.png" />
+    <Content Include="workplace_resfile\images\TopLocalities_InvestmentHotspots_icon.png" />
+    <Content Include="workplace_resfile\images\TopLocalities_Popular_icon.png" />
+    <Content Include="workplace_resfile\images\transparent_img.png" />
+    <Content Include="workplace_resfile\images\upcoming_event.png" />
+    <Content Include="workplace_resfile\images\UpdateDatasets_icon.png" />
+    <Content Include="workplace_resfile\images\Upgradedlisting_icon.png" />
+    <Content Include="workplace_resfile\images\upgrade_now.png" />
+    <Content Include="workplace_resfile\images\upgrade_now_none_bg.png" />
+    <Content Include="workplace_resfile\images\upi_ids_icon.png" />
+    <Content Include="workplace_resfile\images\user-dummy.jpg" />
+    <Content Include="workplace_resfile\images\userphotoicon.jpg" />
+    <Content Include="workplace_resfile\images\userphotoicon.png" />
+    <Content Include="workplace_resfile\images\vedio_img.png" />
+    <Content Include="workplace_resfile\images\videodefaultposter.png" />
+    <Content Include="workplace_resfile\images\videoPlaceholder.jpg" />
+    <Content Include="workplace_resfile\images\Villas.png" />
+    <Content Include="workplace_resfile\images\whiteskyfood.png" />
+    <Content Include="workplace_resfile\images\word.png" />
+    <Content Include="workplace_resfile\images\Worktime.png" />
+    <Content Include="workplace_resfile\images\yellow_logo.png" />
+    <Content Include="workplace_resfile\images\YourPagesReel_img.jpg" />
+    <Content Include="workplace_resfile\images\zodia\aquarius.png" />
+    <Content Include="workplace_resfile\images\zodia\aries.png" />
+    <Content Include="workplace_resfile\images\zodia\cancer.png" />
+    <Content Include="workplace_resfile\images\zodia\capricorn.png" />
+    <Content Include="workplace_resfile\images\zodia\gemini.png" />
+    <Content Include="workplace_resfile\images\zodia\leo.png" />
+    <Content Include="workplace_resfile\images\zodia\libra.png" />
+    <Content Include="workplace_resfile\images\zodia\pisces.png" />
+    <Content Include="workplace_resfile\images\zodia\sagittarius.png" />
+    <Content Include="workplace_resfile\images\zodia\scorpio.png" />
+    <Content Include="workplace_resfile\images\zodia\taurus.png" />
+    <Content Include="workplace_resfile\images\zodia\Virgo.png" />
+    <Content Include="workplace_resfile\js\ActivityCheckList.js" />
+    <Content Include="workplace_resfile\js\ActivityPage.js" />
+    <Content Include="workplace_resfile\js\AddContactCompany.js" />
+    <Content Include="workplace_resfile\js\AddGovernmentIssuedID.js" />
+    <Content Include="workplace_resfile\js\AddProfileFeaturedImages.js" />
+    <Content Include="workplace_resfile\js\Address.js" />
+    <Content Include="workplace_resfile\js\AddUserHealthDetail.js" />
+    <Content Include="workplace_resfile\js\AllFeeds.js" />
+    <Content Include="workplace_resfile\js\angular-filter.js" />
+    <Content Include="workplace_resfile\js\angular.min.js" />
+    <Content Include="workplace_resfile\js\anime.min.js" />
+    <Content Include="workplace_resfile\js\APIKeysJs.js" />
+    <Content Include="workplace_resfile\js\app.js" />
+    <Content Include="workplace_resfile\js\appold.js" />
+    <Content Include="workplace_resfile\js\BankDetails.js" />
+    <Content Include="workplace_resfile\js\Channels.js" />
+    <Content Include="workplace_resfile\js\Chart.min.js" />
+    <Content Include="workplace_resfile\js\ChatMessage.js" />
+    <Content Include="workplace_resfile\js\chatmsg.js" />
+    <Content Include="workplace_resfile\js\ckeditor.js" />
+    <Content Include="workplace_resfile\js\Collection - Copy.js" />
+    <Content Include="workplace_resfile\js\Collection.js" />
+    <Content Include="workplace_resfile\js\common-service.js" />
+    <Content Include="workplace_resfile\js\CompanyAdd.js" />
+    <Content Include="workplace_resfile\js\ConcatenateBlobs.js" />
+    <Content Include="workplace_resfile\js\CreateGrapevinePage.js" />
+    <Content Include="workplace_resfile\js\CreateGroup.js" />
+    <Content Include="workplace_resfile\js\CreateProperty.js" />
+    <Content Include="workplace_resfile\js\CreateStory.js" />
+    <Content Include="workplace_resfile\js\CreateTemplate.js" />
+    <Content Include="workplace_resfile\js\CustomList.js" />
+    <Content Include="workplace_resfile\js\dash.all.min.js" />
+    <Content Include="workplace_resfile\js\Dashboards.js" />
+    <Content Include="workplace_resfile\js\DatingPage.js" />
+    <Content Include="workplace_resfile\js\dFileUpload.js" />
+    <Content Include="workplace_resfile\js\EcommerceJs.js" />
+    <Content Include="workplace_resfile\js\Ecom_Listing_Common.js" />
+    <Content Include="workplace_resfile\js\EditListings.js" />
+    <Content Include="workplace_resfile\js\EditProfileBankDetails.js" />
+    <Content Include="workplace_resfile\js\EditRent.js" />
+    <Content Include="workplace_resfile\js\EditRentListing - Copy.js" />
+    <Content Include="workplace_resfile\js\EditRentListing.js" />
+    <Content Include="workplace_resfile\js\EditUserDetailsPopUp.js" />
+    <Content Include="workplace_resfile\js\Edit_User_Profile.js" />
+    <Content Include="workplace_resfile\js\EventSinglePage.js" />
+    <Content Include="workplace_resfile\js\ExtraJsCode.js" />
+    <Content Include="workplace_resfile\js\FacebookLogin.js" />
+    <Content Include="workplace_resfile\js\FacebookSDK.js" />
+    <Content Include="workplace_resfile\js\FAQDetails.js" />
+    <Content Include="workplace_resfile\js\Feeds_group.js" />
+    <Content Include="workplace_resfile\js\Feeds_Page.js" />
+    <Content Include="workplace_resfile\js\FilePercentage.js" />
+    <Content Include="workplace_resfile\js\FileSaver.js" />
+    <Content Include="workplace_resfile\js\googlemapApi.js" />
+    <Content Include="workplace_resfile\js\grapevine.io.js" />
+    <Content Include="workplace_resfile\js\grapevineanalytics.js" />
+    <Content Include="workplace_resfile\js\GrapevineAngularApp.js" />
+    <Content Include="workplace_resfile\js\GrapevineAppImportService.js" />
+    <Content Include="workplace_resfile\js\GrapevineFriends.js" />
+    <Content Include="workplace_resfile\js\GrapevineLive.js" />
+    <Content Include="workplace_resfile\js\GrapevineLogin - 1-7.js" />
+    <Content Include="workplace_resfile\js\GrapevineLogin - old.js" />
+    <Content Include="workplace_resfile\js\GrapevineLogin.js" />
+    <Content Include="workplace_resfile\js\GrapevineLogin1.js" />
+    <Content Include="workplace_resfile\js\GrapevineLoginOld.js" />
+    <Content Include="workplace_resfile\js\GrapevineMessage.js" />
+    <Content Include="workplace_resfile\js\GrpvAttendence.js" />
+    <Content Include="workplace_resfile\js\GrpvPayment.js" />
+    <Content Include="workplace_resfile\js\hammer.min.js" />
+    <Content Include="workplace_resfile\js\hammercall.js" />
+    <Content Include="workplace_resfile\js\HisabKitab.js" />
+    <Content Include="workplace_resfile\js\hls.js" />
+    <Content Include="workplace_resfile\js\html2pdf.bundle.min.js" />
+    <Content Include="workplace_resfile\js\IndexPage.js" />
+    <Content Include="workplace_resfile\js\IndexPageListing.js" />
+    <Content Include="workplace_resfile\js\IndexPageNew.js" />
+    <Content Include="workplace_resfile\js\JobsPage.js" />
+    <Content Include="workplace_resfile\js\jquery-ui.js" />
+    <Content Include="workplace_resfile\js\Jquery.Form.js" />
+    <Content Include="workplace_resfile\js\jquery.min.js" />
+    <Content Include="workplace_resfile\js\jquery.mobile-1.4.5.js" />
+    <Content Include="workplace_resfile\js\jquery.mobile-1.5.0-alpha.1.min.js" />
+    <Content Include="workplace_resfile\js\jquery.wordexport.js" />
+    <Content Include="workplace_resfile\js\jspdf.js" />
+    <Content Include="workplace_resfile\js\LaunchPage.js" />
+    <Content Include="workplace_resfile\js\LeadIndex - Copy.js" />
+    <Content Include="workplace_resfile\js\LeadIndex.js" />
+    <Content Include="workplace_resfile\js\LeadIndexAppModule.js" />
+    <Content Include="workplace_resfile\js\LifeEvent.js" />
+    <Content Include="workplace_resfile\js\LinkedInLogin.js" />
+    <Content Include="workplace_resfile\js\MapPlace.js" />
+    <Content Include="workplace_resfile\js\materialize.js" />
+    <Content Include="workplace_resfile\js\materialize.min.js" />
+    <Content Include="workplace_resfile\js\MediaStreamRecorder.js" />
+    <Content Include="workplace_resfile\js\MediaStreamRecorder.min.js" />
+    <Content Include="workplace_resfile\js\MusicPage.js" />
+    <Content Include="workplace_resfile\js\MusicPartial.js" />
+    <Content Include="workplace_resfile\js\MyLifeProfile.js" />
+    <Content Include="workplace_resfile\js\NewLogin.js" />
+    <Content Include="workplace_resfile\js\NewsPage.js" />
+    <Content Include="workplace_resfile\js\NotificationPagesJs.js" />
+    <Content Include="workplace_resfile\js\Notifications.js" />
+    <Content Include="workplace_resfile\js\nouislider.js" />
+    <Content Include="workplace_resfile\js\OffersPage.js" />
+    <Content Include="workplace_resfile\js\overview.js" />
+    <Content Include="workplace_resfile\js\oxyvisitcardcanvas.js" />
+    <Content Include="workplace_resfile\js\PageSinglePage.js" />
+    <Content Include="workplace_resfile\js\PaymentLedger.js" />
+    <Content Include="workplace_resfile\js\PaymentSection.js" />
+    <Content Include="workplace_resfile\js\PdfConvert.js" />
+    <Content Include="workplace_resfile\js\Post_Feed.js" />
+    <Content Include="workplace_resfile\js\PriceTrends_graph_script.js" />
+    <Content Include="workplace_resfile\js\ProfileCompany.js" />
+    <Content Include="workplace_resfile\js\ProfileCompanyMain.js" />
+    <Content Include="workplace_resfile\js\ProfileDetailedAddress.js" />
+    <Content Include="workplace_resfile\js\ProjectsPageJs.js" />
+    <Content Include="workplace_resfile\js\PropertyPageJs.js" />
+    <Content Include="workplace_resfile\js\pubnub-js-webrtc.js" />
+    <Content Include="workplace_resfile\js\pubnub-js-webrtc03June2021.js" />
+    <Content Include="workplace_resfile\js\pubnub-js-webrtc29May2020.js" />
+    <Content Include="workplace_resfile\js\pubnub-js-webrtcMediaServer.js" />
+    <Content Include="workplace_resfile\js\pubnub-js-webrtcMediaServer03June2021.js" />
+    <Content Include="workplace_resfile\js\pubnub-js-webrtcold.js" />
+    <Content Include="workplace_resfile\js\pubnub.4.29.11.min.js" />
+    <Content Include="workplace_resfile\js\pulldownrefresh.js" />
+    <Content Include="workplace_resfile\js\QRCode.js" />
+    <Content Include="workplace_resfile\js\Quantum.js" />
+    <Content Include="workplace_resfile\js\QuantumAppModule.js" />
+    <Content Include="workplace_resfile\js\RealStatePage - Copy %282%29.js" />
+    <Content Include="workplace_resfile\js\RealStatePage - Copy.js" />
+    <Content Include="workplace_resfile\js\RealStatePage.js" />
+    <Content Include="workplace_resfile\js\RealStatePage_16Jun2022.js" />
+    <Content Include="workplace_resfile\js\RentPropertyPageJs.js" />
+    <Content Include="workplace_resfile\js\RentProperyPageJs.js" />
+    <Content Include="workplace_resfile\js\replyjs.js" />
+    <Content Include="workplace_resfile\js\Reviewpage.js" />
+    <Content Include="workplace_resfile\js\SharePost.js" />
+    <Content Include="workplace_resfile\js\SingleUserStories.js" />
+    <Content Include="workplace_resfile\js\SpinVideos.js" />
+    <Content Include="workplace_resfile\js\taskboard.js" />
+    <Content Include="workplace_resfile\js\Testing.js" />
+    <Content Include="workplace_resfile\js\TwitterLogin.js" />
+    <Content Include="workplace_resfile\js\uicomponents.js" />
+    <Content Include="workplace_resfile\js\UserProfileJs.js" />
+    <Content Include="workplace_resfile\js\User_Profile.js" />
+    <Content Include="workplace_resfile\js\VehiclesPage.js" />
+    <Content Include="workplace_resfile\js\video-js.css" />
+    <Content Include="workplace_resfile\js\video.js" />
+    <Content Include="workplace_resfile\js\VideoCallCommon.js" />
+    <Content Include="workplace_resfile\js\VideoCalling.js" />
+    <Content Include="workplace_resfile\js\VideoCallingld.js" />
+    <Content Include="workplace_resfile\js\VideoCallingMediaServer.js" />
+    <Content Include="workplace_resfile\js\VideoCallingMediaServer03June2021.js" />
+    <Content Include="workplace_resfile\js\videojs-ie8.min.js" />
+    <Content Include="workplace_resfile\js\WebWhatsappLogin.js" />
+    <Content Include="workplace_resfile\js\workplace_backendjs.js" />
+    <Content Include="workplace_resfile\js\workplace_js _pirkhar.js" />
+    <Content Include="workplace_resfile\js\workplace_js.js" />
+    <Content Include="workplace_resfile\js\XAuth.js" />
+    <Content Include="workplace_resfile\js\xirsys-pfunc-endpoint.js" />
+    <Content Include="workplace_resfile\js\YouTubeLogin.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\AcceptCallFunction.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\callUserFunction.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\LiveStream.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\LiveStream1.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\main2.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\main2MediaServer.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\modernizr.custom.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\myrtc-controller.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\mywebrtc.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\pubnub.min.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\RecordRTC.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\rtc-controller.js" />
+    <Content Include="workplace_resfile\LiveVideoStreamJs\webrtc.js" />
+    <Content Include="workplace_resfile\out.mp4" />
+    <Content Include="workplace_resfile\propic_tem_css_js\jqm-datebox-1.4.4.core.min.js" />
+    <Content Include="workplace_resfile\propic_tem_css_js\jqm-datebox-1.4.4.min.css" />
+    <Content Include="workplace_resfile\propic_tem_css_js\jqm-datebox-1.4.4.mode.flipbox.min.js" />
+    <Content Include="workplace_resfile\propic_tem_css_js\jquery-2.1.1.js" />
+    <Content Include="workplace_resfile\propic_tem_css_js\jquery.mobile-1.4.4.min.css" />
+    <Content Include="workplace_resfile\propic_tem_css_js\jquery.mobile-1.4.4.min.js" />
+    <Content Include="workplace_resfile\SampleVideo_720x480_1mb.mp4" />
+    <Content Include="workplace_resfile\stylesheets\github-dark.css" />
+    <Content Include="workplace_resfile\stylesheets\normalize.css" />
+    <Content Include="workplace_resfile\stylesheets\print.css" />
+    <Content Include="workplace_resfile\stylesheets\style.css" />
+    <Content Include="workplace_resfile\stylesheets\stylesheet.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\icons\default\icons.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\models\dom\model.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\accordion\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\advlist\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\anchor\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\autolink\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\autoresize\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\autosave\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\charmap\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\codesample\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\code\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\directionality\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\emoticons\js\emojiimages.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\emoticons\js\emojiimages.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\emoticons\js\emojis.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\emoticons\js\emojis.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\emoticons\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\fullscreen\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ar.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\bg_BG.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ca.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\cs.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\da.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\de.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\el.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\en.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\es.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\eu.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fa.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fi.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fr_FR.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\he_IL.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hi.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hr.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hu_HU.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\id.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\it.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ja.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\kk.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ko_KR.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ms.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\nb_NO.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\nl.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pl.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pt_BR.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pt_PT.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ro.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ru.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sk.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sl_SI.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sv_SE.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\th_TH.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\tr.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\uk.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\vi.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\zh_CN.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\js\i18n\keynav\zh_TW.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\help\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\image\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\importcss\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\insertdatetime\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\link\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\lists\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\media\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\nonbreaking\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\pagebreak\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\preview\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\quickbars\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\save\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\searchreplace\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\table\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\visualblocks\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\visualchars\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\plugins\wordcount\plugin.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\dark\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\dark\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\default\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\default\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\document\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\document\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\tinymce-5-dark\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\tinymce-5-dark\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\tinymce-5\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\tinymce-5\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\writer\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\content\writer\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\content.inline.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\content.inline.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\skin.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\skin.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\skin.shadowdom.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide-dark\skin.shadowdom.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\content.inline.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\content.inline.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\skin.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\skin.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\skin.shadowdom.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\oxide\skin.shadowdom.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.inline.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.inline.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\content.inline.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\content.inline.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\content.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\content.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\skin.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\skin.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\skin.shadowdom.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\skins\ui\tinymce-5\skin.shadowdom.min.css" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\themes\silver\theme.min.js" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\tinymce.min.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\MSSQL.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="blog\default.aspx.cs">
+      <DependentUpon>default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="blog\default.aspx.designer.cs">
+      <DependentUpon>default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="blog\PostDetails.aspx.cs">
+      <DependentUpon>PostDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="blog\PostDetails.aspx.designer.cs">
+      <DependentUpon>PostDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="blog\postmaster.Master.cs">
+      <DependentUpon>postmaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="blog\postmaster.Master.designer.cs">
+      <DependentUpon>postmaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\UrlRewrite.cs" />
+    <Compile Include="FileUploadHandler.ashx.cs">
+      <DependentUpon>FileUploadHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Framework\cookies.cs" />
+    <Compile Include="Framework\CustomerEntity.cs" />
+    <Compile Include="Framework\JsonHelper.cs" />
+    <Compile Include="Framework\Leads.cs" />
+    <Compile Include="Framework\login_master.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ConnectionMaster.cs" />
+    <Compile Include="Models\pashupatimodel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="packages.config" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index_11_Oct_2024.cshtml" />
+    <Content Include="Views\Shared\_Layout - Copy.cshtml" />
+    <Content Include="Views\Shared\_Layout_25Sep2024.cshtml" />
+    <Content Include="blog\postmaster.Master" />
+    <Content Include="bin\ApplicationInsights.config" />
+    <Content Include="bin\OspreyNestHomes.dll.config" />
+    <Content Include="bin\roslyn\Microsoft.CSharp.Core.targets" />
+    <Content Include="bin\roslyn\Microsoft.VisualBasic.Core.targets" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
+    <Content Include="FileUploadHandler.ashx" />
+    <Content Include="images\pdf\Dadar_PrabhadevifinalReport.pdf" />
+    <Content Include="images\pdf\Mahim-MatungReport.pdf" />
+    <Content Include="images\pdf\Worli-LowerParelReport.pdf" />
+    <None Include="Properties\PublishProfiles\OspreyNestHomes.pubxml" />
+    <Content Include="Views\Home\Contactus.cshtml" />
+    <Content Include="Views\Home\Aboutus.cshtml" />
+    <Content Include="Views\Home\Current_Opening.cshtml" />
+    <Content Include="Views\Home\View_Current_Opening.cshtml" />
+    <Content Include="Views\Home\Submit_Resume.cshtml" />
+    <Content Include="Views\Shared\_Layout_11_%29ct_2024.cshtml" />
+    <Content Include="Views\Home\Testimonials.cshtml" />
+    <Content Include="Views\Home\Corporate_Information.cshtml" />
+    <Content Include="Views\Home\Apartment_11_Oct_2024.cshtml" />
+    <Content Include="Views\Home\Plots_11_Oct_2024.cshtml" />
+    <Content Include="Views\Home\Flats_11_Oct_2024.cshtml" />
+    <Content Include="Views\Home\Termsandconditions.cshtml" />
+    <Content Include="Views\Home\Privacy_Policy.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\Plots.cshtml" />
+    <Content Include="Views\Home\Flats.cshtml" />
+    <Content Include="Views\Home\Bungalow.cshtml" />
+    <Content Include="Views\Home\Apartment.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Testimonials - Copy.cshtml" />
+    <Content Include="Views\Home\Services.cshtml" />
+    <Content Include="Views\Home\login.cshtml" />
+    <Content Include="Views\Home\Contactus - Copy.cshtml" />
+    <Content Include="Views\Home\AllProject.cshtml" />
+    <Content Include="Views\Home\login - Copy.cshtml" />
+    <Content Include="Views\Home\login - Copy %282%29.cshtml" />
+    <Content Include="Views\Home\topdevelopers.cshtml" />
+    <Content Include="Views\Home\acceptable_use_policy.cshtml" />
+    <Content Include="Views\Home\cookie_policy.cshtml" />
+    <Content Include="Views\Home\InsightsReport.cshtml" />
+    <Content Include="Views\Home\Mahim_MatungReport.cshtml" />
+    <Content Include="Views\Home\MyTransactions.cshtml" />
+    <Content Include="Views\Home\ourstory.cshtml" />
+    <Content Include="Views\Home\profile.cshtml" />
+    <Content Include="Views\Home\terms_of_service.cshtml" />
+    <Content Include="Views\Home\Worli_LowerParelReport.cshtml" />
+    <Content Include="Views\Home\SingleProjectFrame.cshtml" />
+    <Content Include="Views\Home\flatsinglepage.cshtml" />
+    <Content Include="Views\Home\bungalowsinglepage.cshtml" />
+    <Content Include="Views\Home\Projects.cshtml" />
+    <Content Include="Views\Home\_Layout.cshtml" />
+    <Content Include="Views\Home\AllProjectList.cshtml" />
+    <Content Include="Views\Shared\_login.cshtml" />
+    <Content Include="Views\Shared\_profileleftside.cshtml" />
+    <Content Include="Views\Shared\_blogpost.cshtml" />
+    <Content Include="Views\Shared\_loginbox.cshtml" />
+    <Content Include="Views\Home\AllProjectFrame.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\fontawesome-webfont.eot" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\fontawesome-webfont.ttf" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\fontawesome-webfont.woff" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\fontawesome-webfont.woff2" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\fonts\FontAwesome.otf" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\animated.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\bordered-pulled.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\core.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\fixed-width.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\font-awesome.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\icons.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\larger.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\list.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\mixins.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\path.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\rotated-flipped.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\screen-reader.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\stacked.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\less\variables.less" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\font-awesome.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_animated.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_bordered-pulled.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_core.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_fixed-width.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_icons.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_larger.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_list.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_mixins.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_path.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_rotated-flipped.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_screen-reader.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_stacked.scss" />
+    <Content Include="workplace_resfile\fonts\font-awesome-4.7.0\font-awesome-4.7.0\scss\_variables.scss" />
+    <Content Include="workplace_resfile\fonts\materialicons\flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2" />
+    <Content Include="workplace_resfile\fonts\materialicons\flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2" />
+    <Content Include="workplace_resfile\fonts\materialicons\matupdate.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOlCnqEu92Fr1MmEU9fCBc4AMP6lbBP.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOlCnqEu92Fr1MmEU9fChc4AMP6lbBP.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOlCnqEu92Fr1MmEU9fCRc4AMP6lbBP.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOlCnqEu92Fr1MmEU9fCxc4AMP6lbBP.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu4WxKKTU1Kvnz.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu5mxKKTU1Kvnz.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu72xKKTU1Kvnz.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu7GxKKTU1Kvnz.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu7mxKKTU1Kvnz.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\KFOmCnqEu92Fr1Mu7WxKKTU1Kvnz.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300.eot" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300.ttf" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300.woff" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300italic.eot" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300italic.ttf" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300italic.woff" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-300italic.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-italic.eot" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-italic.ttf" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-italic.woff" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-italic.woff2" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-regular.eot" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-regular.ttf" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-regular.woff" />
+    <Content Include="workplace_resfile\fonts\roboto\roboto-condensed-v18-latin-regular.woff2" />
+    <Content Include="workplace_resfile\images\oxygenlogoCircle.webp" />
+    <Content Include="workplace_resfile\images\p_icon.zip" />
+    <Content Include="workplace_resfile\images\STK-20200906-WA0009.webp" />
+    <Content Include="workplace_resfile\models\face_landmark_68_model-shard1" />
+    <Content Include="workplace_resfile\models\face_landmark_68_model-weights_manifest.json" />
+    <Content Include="workplace_resfile\models\face_recognition_model-shard1" />
+    <Content Include="workplace_resfile\models\face_recognition_model-shard2" />
+    <Content Include="workplace_resfile\models\face_recognition_model-weights_manifest.json" />
+    <Content Include="workplace_resfile\models\tiny_face_detector_model-shard1" />
+    <Content Include="workplace_resfile\models\tiny_face_detector_model-weights_manifest.json" />
+    <Content Include="workplace_resfile\tinymce_7.3.0.zip" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\CHANGELOG.md" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\langs\README.md" />
+    <Content Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\license.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="images\cv\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="workplace_resfile\tinymce_7.3.0\tinymce\js\tinymce\tinymce.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50475</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:50475/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets'))" />
+  </Target>
+  <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

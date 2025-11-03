@@ -1,0 +1,76 @@
+﻿<!--@{
+    ViewBag.Title = "AllProject";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="lrghjk_tri">
+    <div class="containerwf">-->
+@*<iframe id="myIframeschoolmobileapp" src="http://localhost:58980/workplace/RealState?Redirected_from=Osprey&Type=Projects&SearchID=1" width="100%" scrolling="no" style="height: 200vh; border: 0; "></iframe>*@
+<!--<iframe id="myIframeschoolmobileapp" src="https://www.grapevine.work/workplace/RealState?Redirected_from=Osprey&Type=Projects&SearchID=17375&AccessToken=edadaa5d-0b76-48c7-a3f1-4f0454d55d52" width="100%" scrolling="no" style="height: 200vh; border: 0; "></iframe>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#myIframeschoolmobileapp').on('load', function () {
+            const iframe = document.getElementById('myIframeschoolmobileapp');
+            // Send message to iframe to add class to its <body>
+            iframe.contentWindow.postMessage('add_schoolmobileapp_themebody_class', '*'); // You can replace * with exact origin
+        });
+    });
+
+</script>-->
+
+
+@{
+    ViewBag.Title = "AllProject";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="lrghjk_tri">
+    <div class="containerwf">
+        <!-- Keep src blank; we set it dynamically -->
+        <iframe id="gvFrame" src="about:blank" width="100%" scrolling="no" style="height:200vh;border:0;"></iframe>
+    </div>
+</div>
+
+<script>
+    // Read query params from /Home/AllProject?type=...&search_id=...&tok=...
+    (function () {
+        function qp(name) {
+            var u = new URL(window.location.href);
+            return u.searchParams.get(name) || '';
+        }
+
+        var type = qp('type') || 'Projects';
+        var searchId = qp('search_id') || '';
+        var tok = qp('tok') || ''; // optional AccessToken passed by caller
+
+        // Build the EXACT Grapevine URL you want:
+        function build(urlType, search_id, token) {
+            var base = "https://www.grapevine.work/workplace/RealState?Redirected_from=Osprey";
+            base += "&Type=" + encodeURIComponent(urlType || "Projects");
+            base += "&SearchID=" + encodeURIComponent(search_id || "");
+            if (token) base += "&AccessToken=" + encodeURIComponent(token);
+            return base;
+        }
+
+        var frame = document.getElementById('gvFrame');
+
+        // Prefer tok from query; if missing, try your cookie/localStorage helper
+        var token = tok;
+        try {
+            if (!token && window.AccessToken && AccessToken.get) token = AccessToken.get();
+        } catch (e) { /* ignore */ }
+
+        // Set iframe src to Grapevine (EXACT target you provided)
+        frame.src = build(type, searchId, token);
+
+        // Optional: theme message
+        frame.addEventListener('load', function () {
+            try {
+                frame.contentWindow.postMessage('add_schoolmobileapp_themebody_class', 'https://www.grapevine.work');
+            } catch (e) { /* ignore */ }
+        });
+    })();
+</script>
+

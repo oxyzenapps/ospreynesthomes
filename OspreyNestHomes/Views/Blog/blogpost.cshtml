@@ -1,0 +1,105 @@
+﻿
+@{
+    ViewBag.Title = "blogpost";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+dewxc
+<link href="~/css_blog/style.css" rel="stylesheet" />
+<link href="~/css_blog/postmaster.css" rel="stylesheet" />
+<link href="~/css_blog/new.css" rel="stylesheet" />
+<section class="tffty_tri">
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Blog</div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="bannersection banner-slider blog-sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                   <div class="igfhui_tri">
+                       <div class="owl-carousel campus-life">
+
+                           @foreach (var item in Model._sliderlist)
+                   {
+                        <div id="ContentPlaceHolder1_RepeaterSlider_divslider_0" class="item">
+                            <div class="col-md-12 col12banner">
+                                <div class="row rowbanner">
+                                    <img src="@item.Image" class="hideonmobile" alt="">
+                                    <img src="@item.Image" class="hideondesktop formainpage" alt="">
+                                    <div class="maindivforbannertext petalsbanner-text">
+                                        <div class="bannertext">
+                                            <a href="#!">
+                                                <h4>@item.title</h4>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+                        </div>
+                        </div>
+                        <div id="ContentPlaceHolder1_UpdatePanel1">
+                            <div class="row" id="ContentPlaceHolder1_DataListPosts">
+                                    @Html.Partial("_blogpost")
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 pagination-row">
+                                    <ul class="pagination">
+
+                                        <li>
+                                            <a onclick="return false;" id="ContentPlaceHolder1_rptPager_lnkPage_0" class="page_disabled" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$rptPager$ctl00$lnkPage','')">1</a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="blog-side">
+                            @*<div id="main_search" class="blog-side-search blog-side-search-web">
+                                <input name="ctl00$txtsearchdesk" type="text" id="txtsearchdesk">
+
+                                <img id="imagesearch" src="https://futureuniversity.in/images/search-interface-symbol.png">
+                                <input type="submit" name="ctl00$btnsearchdesk" value="Button" id="btnsearchdesk" style="display: none;">
+                            </div>*@
+                            <h6>Recent Posts</h6>
+                            <table id="datalistRecentPost" cellspacing="0" style="border-collapse:collapse;">
+                                <tbody>
+                                    @foreach (var item in Model._sliderlist)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <p class="blog-side-recent"><a href="@(item.websiteUrl)blog/@(item.Slug)">@item.title</a></p>
+                                            </td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+                            <h6>Archives</h6>
+                            <table id="DataListArchives" cellspacing="0" style="border-collapse:collapse;">
+                                <tbody>
+                                    @foreach (var item in Model._monthwiselist)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <p class="blog-side-recent"><a href="/blog/@item.link">@item.dates</a></p>
+                                </td>
+                            </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+</section>

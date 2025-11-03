@@ -1,0 +1,1004 @@
+﻿
+@{
+    ViewBag.Title = "Flats";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/bootstrap.min.css" rel="stylesheet" />
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css'>
+<style>
+        .main .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main .card {
+            color: #252a32;
+            border-radius: 2px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.24);
+        }
+
+        .main .card-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            /*padding-top: 70%;*/
+            background: #ffffff;
+        }
+
+            .main .card-image img {
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        @@media only screen and (max-width: 600px) {
+            .main .container {
+                display: grid;
+                grid-template-columns: 1fr;
+                grid-gap: 1rem;
+            }
+        }
+        /*effect css*/
+        /*.effect {
+        position: relative;
+        overflow: hidden;
+        max-height: 240px;
+        max-width: 350px;
+        background: #3085a3;
+        text-align: center;
+        cursor: pointer
+    }
+      .effect {
+        margin: auto;
+        box-shadow: 0 0 15px 5px rgba(0, 0, 0, .07);
+        background-color: #fff;
+        border: 5px solid #f5f5f5
+    }
+      .effect.effect-nine {
+        background: linear-gradient(-180deg, #fff 10%, #000 100%)
+    }
+
+      .effect.effect-nine img {
+        transition: all .3s ease-in-out;
+        transform: translate3d(0, 0, 0) scale(1, 1);
+        -webkit-transition: all .3s ease-in-out;
+        -webkit-transform: translate3d(0, 0, 0) scale(1, 1)
+    }
+
+    .effect.effect-nine:hover img {
+        opacity: .6;
+        transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+        -webkit-transform: translate3d(-20px, 0, 0) scale(1.1, 1.1)
+    }
+    .tab-text h2 {
+        color: #fff;
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    .effect.effect-nine .tab-text h2 {
+        font-family: Oswald;
+        transform: scale3d(.9, .9, 1);
+        transition: all .5s ease-in-out;
+        -webkit-transform: scale3d(.9, .9, 1);
+        -webkit-transition: all .5s ease-in-out;
+        z-index: 2;
+        position: relative;
+        padding-top: 18%
+    }
+    .tab .effect img {
+        position: relative;
+        display: block;
+        min-height: 100%;
+        opacity: .8;
+    }
+
+    .effect.effect-nine:hover h2 {
+        transform: scale3d(1, 1, 1);
+        transition: all .5s ease-in-out;
+        -webkit-transform: scale3d(1, 1, 1);
+        -webkit-transition: all .5s ease-in-out
+    }
+
+    .effect.effect-nine p {
+        font-size: .8rem;
+        padding: 10px 5px;
+        transform: scale3d(.8, .8, 1);
+        -webkit-transform: scale3d(.8, .8, 1);
+        opacity: 0;
+        -webkit-transition: all .35s;
+        transition: all .35s;
+        font-family: Poppins;
+        z-index: 2;
+        position: relative
+    }
+
+    .effect.effect-nine:hover p {
+        transform: scale3d(1, 1, 1);
+        -webkit-transform: scale3d(1, 1, 1);
+        opacity: 1
+    }
+
+    .effect.effect-nine .tab-text:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(100% - 0px);
+        height: inherit;
+        border-top: 10px solid transparent;
+        border-left: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid transparent;
+        transition: all .4s ease-in-out;
+        -webkit-transition: all .4s ease-in-out
+    }
+
+    .effect.effect-nine:hover .tab-text:after {
+        opacity: 1;
+        top: 0;
+        left: 0;
+        border-top: 135px solid rgba(0, 0, 0, .5);
+        border-left: 135px solid rgba(0, 0, 0, .5);
+        border-bottom: 135px solid rgba(0, 0, 0, .5);
+        border-right: 135px solid rgba(0, 0, 0, .5)
+    }
+
+    .effect.effect-nine .icons-block {
+        z-index: 1000;
+        position: absolute;
+        top: 10px;
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding-left: 15px;
+        padding-top: 10px
+    }
+    .effect .tab-text {
+        padding: 2em;
+        color: #fff;
+        text-transform: uppercase;
+        font-size: 1.25rem;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%
+    }
+
+    .effect.effect-nine .icons-block .social-icon-1,
+    .effect.effect-nine .icons-block .social-icon-2,
+    .effect.effect-nine .icons-block .social-icon-3 {
+        transition: all .5s ease-in-out;
+        opacity: 0
+    }
+
+    .effect.effect-nine:hover .social-icon-1 {
+        opacity: 1;
+        transition-delay: .3s;
+        transition-duration: .5s
+    }
+
+    .effect.effect-nine:hover .social-icon-2 {
+        opacity: 1;
+        transition-delay: .4s;
+        transition-duration: .5s
+    }
+
+    .effect.effect-nine:hover .social-icon-3 {
+        opacity: 1;
+        transition-delay: .5s;
+        transition-duration: .5s
+    }
+
+    .effect.effect-nine .icons-block i {
+        color: rgba(255, 255, 255, .9);
+        padding-left: 7px;
+        font-size: 1.2rem
+    }*/
+        /* Combined CSS */
+        .effect {
+            position: relative;
+            overflow: hidden;
+            max-height: 300px;
+            height: 300px;
+            /*max-width: 364px;*/
+            background: #3085a3;
+            text-align: center;
+            cursor: pointer;
+            margin: auto;
+            box-shadow: 0 0 15px 5px rgba(0, 0, 0, .07);
+            background-color: #fff;
+            border: 5px solid #f5f5f5;
+        }
+
+            .effect.effect-nine {
+                background: linear-gradient(-180deg, #fff 10%, #000 100%);
+            }
+
+                .effect.effect-nine img {
+                    transition: all .3s ease-in-out;
+                    transform: translate3d(0, 0, 0) scale(1, 1);
+                    -webkit-transition: all .3s ease-in-out;
+                    -webkit-transform: translate3d(0, 0, 0) scale(1, 1);
+                }
+
+            /*.effect.effect-nine:hover img {
+                opacity: .6;
+                transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+
+                -webkit-transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+            }*/
+            .effect.effect-nine {
+                position: relative;
+            }
+
+                .effect.effect-nine::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0, 0, 0, 0); /* Initially transparent */
+                    z-index: 1; /* Ensures overlay appears above the image */
+                    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+                    pointer-events: none; /* Prevent overlay from blocking clicks */
+                }
+
+                .effect.effect-nine:hover::before {
+                    background-color: rgba(0, 0, 0, 0.5); /* Overlay appears on hover */
+                }
+
+                .effect.effect-nine:hover img {
+                    /*opacity: .6;*/
+                    transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+                    -webkit-transform: translate3d(-20px, 0, 0) scale(1.1, 1.1);
+                    z-index: 0; /* Keeps the image under the overlay */
+                }
+
+        .tab-text h2 {
+            color: #fff;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .effect.effect-nine .tab-text h2 {
+            /*font-family: Oswald;*/
+            transform: scale3d(.9, .9, 1);
+            transition: all .5s ease-in-out;
+            -webkit-transform: scale3d(.9, .9, 1);
+            -webkit-transition: all .5s ease-in-out;
+            z-index: 2;
+            position: relative;
+            /*padding-top: 18%;*/
+        }
+
+        .effect.effect-nine:hover h2 {
+            transform: scale3d(1, 1, 1);
+            transition: all .5s ease-in-out;
+            -webkit-transform: scale3d(1, 1, 1);
+            -webkit-transition: all .5s ease-in-out;
+        }
+
+        .effect.effect-nine p {
+            font-size: .8rem;
+            padding: 10px 5px;
+            margin-bottom: 0px;
+            color: white;
+            transform: scale3d(.8, .8, 1);
+            -webkit-transform: scale3d(.8, .8, 1);
+            opacity: 0;
+            -webkit-transition: all .35s;
+            transition: all .35s;
+            z-index: 2;
+            position: relative;
+        }
+
+        .card-image a {
+            text-decoration: none !important;
+        }
+
+        .effect.effect-nine:hover p {
+            transform: scale3d(1, 1, 1);
+            -webkit-transform: scale3d(1, 1, 1);
+            opacity: 1;
+        }
+
+        .effect.effect-nine .icons-block {
+            z-index: 1000;
+            position: absolute;
+           top: -30px;
+            width: 100%;
+            left: 0;
+            text-align: left;
+            padding-left: 15px;
+            padding-top: 10px;
+        }
+
+            .effect.effect-nine .icons-block .social-icon-1,
+            .effect.effect-nine .icons-block .social-icon-2,
+            .effect.effect-nine .icons-block .social-icon-3 {
+                transition: all .5s ease-in-out;
+                opacity: 0;
+            }
+
+        .effect.effect-nine:hover .social-icon-1 {
+            opacity: 1;
+            transition-delay: .3s;
+            transition-duration: .5s;
+        }
+
+        .effect.effect-nine:hover .social-icon-2 {
+            opacity: 1;
+            transition-delay: .4s;
+            transition-duration: .5s;
+        }
+
+        .effect.effect-nine:hover .social-icon-3 {
+            opacity: 1;
+            transition-delay: .5s;
+            transition-duration: .5s;
+        }
+
+        .effect.effect-nine .icons-block i {
+            color: rgba(255, 255, 255, .9);
+            padding-left: 7px;
+            font-size: 1.2rem;
+        }
+
+        .tab-text {
+            height: 100%;
+        }
+
+        .eff-anchor {
+            display: flex;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .effect h2 {
+            background: #00000075;
+            padding: 7px;
+        }
+        .vertical_projects{
+                
+    padding-bottom: 12px;
+        }
+          .newdivinner ul li{
+              line-height: 32px;
+                  list-style: circle;
+                  font-size:14px;
+              
+          }
+        .newdivinner ul li p{
+            font-weight:400;
+            margin:0px;
+        }
+          .newdivinner ul li p span{
+            font-weight:500;
+                color: #bf272e;
+        }
+          .newdivclassesss{
+                  overflow-y: scroll;
+    height: 500px;
+          }
+          .font-wightclas{
+              font-weight:500;
+              margin:0px;
+              padding-top:7px;
+          }
+       
+          .newdivimagepopup img{
+              width:100%;
+          }
+          .imagedivsff{
+              margin:auto;
+               width:37%;
+               padding-bottom:20px;
+          }
+          .imagedivsff img{
+              width:100%;
+          }
+          .newclassedgfdf{
+                  border-bottom: 0px;
+                box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+          }
+        @@keyframes enter {
+    0% {
+        transform: translateY(-100%); 
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+          .newanimationclasss{
+               animation: enter 0.5s ease-in-out;
+          }
+
+
+         .newdivclassesss::-webkit-scrollbar {
+  width: 8px;
+}
+
+
+.newdivclassesss::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 10px;
+}
+ 
+
+.newdivclassesss::-webkit-scrollbar-thumb {
+  background: #b9262d; 
+  border-radius: 10px;
+}
+
+
+.newdivclassesss::-webkit-scrollbar-thumb:hover {
+  background: #b9262d;
+}
+.Amenities_div ul li{
+    list-style:circle;
+}
+.Amenities_div ul{
+   padding: 10px 17px;
+       margin: 0px;
+
+}
+.newbtnpopupcls{
+    width:100%;
+    padding:0px;
+}
+.fontcolorhhd{
+    font-weight:600;
+      color: #bf272e;
+}
+.fontcolorhhd1s:hover{
+      font-weight:600;
+      color: #02183a;
+      text-decoration:none;
+}
+.fontcolorhhd1s{
+     font-weight:600;
+      color: #bf272e;
+      text-decoration:none;
+}
+.otherclassssse{
+ color: #bf272e;
+}
+.newfontclassespopup{
+        font-size: 19px;
+}
+.redcolorhhs{
+     color: #bf272e;
+}
+.newdivinner ul{
+        padding: 0px 0px 0px 20px!important;
+        margin-bottom:0px;
+}
+.font-sizeclasswedul{
+    font-size:14px;
+    margin-bottom:0px;
+    font-weight:600;
+}
+
+    .modal-open .modal {
+       backdrop-filter: blur(3px);
+    }
+    .Read_moreclassbutton{
+            width: 92px;
+    text-align: center;
+    margin: auto;
+    border-radius: 5px;    
+    background-color: #00000099;
+    font-size: 13px;
+    border: 1px solid white;
+    }
+    .Read_moreclassbutton:hover{
+    border: 1px solid #d57277;
+    }
+    .eff-anchor{
+            position: relative;
+    top: 38px;
+    }
+    .newformtitle ul li{
+        list-style:circle;
+    }
+    .newformtitle ul{
+        padding-left:20px;
+    }
+    .newformtitle strong{
+        font-weight:500;
+    }
+      .newformtitle strong span{
+        color:#bf272e;
+    }
+      .newwidthcontrolcolrs{
+          height:510px;
+            
+      }
+      .fixedbodysshshs{
+          overflow-y: scroll;
+          font-size:14px;
+      }
+      .fixedbodysshshs::-webkit-scrollbar {
+  width: 7px;
+}
+
+.fixedbodysshshs::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 10px;
+}
+ 
+
+.fixedbodysshshs::-webkit-scrollbar-thumb {
+  background: #b30000; 
+  border-radius: 10px;
+}
+.modal-head{
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+
+</style>
+<section class="tffty_tri">
+    <img src="~/images/innerpage_banner.png" class="gffdf_tri" />
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <div class="fvgjh_tri">Home</div>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="fvgjh_tri">Projects</div>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">Flats</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="main newbackgroundcolor_Image">
+    <div class="vertical_projects">
+        <div class="container">
+            <h4>Vertical Projects</h4>
+        </div>
+
+    </div>
+    <div class="container">
+      
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Verma_Solitaire.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Verma_Solitaire.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor newclasstoptobottomq">
+                            <h2>Verma Solitaire</h2>
+                            <p>poppins Design for smart design.</p>                           
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>Verma  <span>Solitaire </span> #AMBERNATH</li><li><strong>MAHARERA NO :</strong> P51700045461</li><li><strong>Address- </strong>  Plot No. 378,Sai Section ,Ambarnath (East)</li><li>Project is located in the heart of Ambernath just 500Mtrs From Ambernath railway station. </li><li>Total G+6 Storey,  Luxurious 2 Bhk,3 Bhk,with separate ground area for Car Parking.</li><li><strong>2BHK = </strong> 974 sqft 68L* </li><li><strong>3BHK = </strong> 1173 sqft 85L*  . </li></ul><strong>Possession<span> (Under construction in 1 years)</span></strong><ul><li>Branded Vitrified flooring  in all rooms</li><li>Modular Kitchen </li><li>Wooden Laminate Flush Door In Every Room.</li><li>3 track power coated sliding window with reflective glass.</li><li>sand plaster with wall putty finished  wall surface with  Asian plastic paint on internal walls.</li><li>Designer Lobby</li><li>Branded Lift</li><li> 2 Layer Elevated  Parking </li></ul><strong>USP</strong><ul><li>Developed Market </li><li>Railway Station 5 mins </li><li>Walking distance Auto rickshaw stand </li><li>Hospital 5 Mins </li><li>East-west facing </li><li>Vastu Compliant homes </li><li>Road touch project </li><li>Gated community</li><li>Int School 2 Mins</li><li>Ulhasnagar 5 Mins</li></ul><p>This project has been registered via <strong>MAHARERA NO: </strong> <span>P51700045461</span> and is available on the website <span>https://maharera.mahaonline.gov.in</span> under registered projects." formheading="Verma <span>Solitaire</span>">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+           
+           
+           
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Kartik_Enclave.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Kartik_Enclave.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Kartik Enclave</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>KARTIK ENCLAVE <span> KALHER </span> ,THANE West</li><li><strong>Project By :</strong> Shivaay Developer</li><li>1BHK & 2BHK Apartments, Stilt+23 Floors Single Tower Project with Total 322 Units.</li></ul><strong>AMENITIES :</strong><ul><li>Grand Entrance Gate with security cabin</li><li>Landscaped garden</li><li>Kids Play Area</li><li>Senior Citizen Area</li><li>Jogging Track</li><li>Gymnasium</li><li>Indoor Games</li><li>Cricket Turf </li><li>Basketball Turf </li><li>Tennis Turf </li><li>Water Body</li><li>Gazebo </li><li>Four Wheeler Parking</li><li>Two Wheeler Parking</li><li>Club House </li></ul><strong>CONNECTIVITY :</strong><ul><li> Thane Station just 25 minutes away </li><li>J.D.Memorial Hospital just 130 meter </li><li>Primary Schools just 3 minutes</li> <li>Collages just 5 minutes</li><li> Thane-Bhiwandi Road Touch</li><li> Bus Stand Auto stand just 2 minutes</li><li>Market just 5 minutes</li><li>Clinics just 5 minutes</li></ul><strong>Fastest growing city of Mumbai</strong><ul><li>Project is well connected from Kalher Metro station, just 5 minute walking away. </li><li>Just 25 minutes by road from Thane Railway Station</li><li>Thane- Bhiwandi Highway Touch</li></ul><li>Book a flat of your choice Floor with best Price, giving just only <strong>Rs. 51000/-</strong> </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li><strong>Hurry NOW </strong></li><li> To book your dream home simply reach out to </li>" formheading="KARTIK <span> ENCLAVE</span>">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Sai_Krupa_Valley.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Sai_Krupa_Valley.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Sai Krupa Valley</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>Sai Krupa <span>Valley</span> #Neral-Karjat</li><li><strong>MAHARERA NO : </strong> P52000000739</li></ul><li><strong>READY TO MOVE HOMES </strong></li> Compact, airy residences built in harmony with nature are surrounded by a secure landscaped campus. Modern amenities promoting recreation and health promise an attractive life style.<li></li></br><strong>Hurry! 5 Units Left.</strong><ul><li>On Road to Matheran, Closest to Hills</li><li>2 Mintues Walking distance from Karjat Railway Station & Adjacent to ST Bus depot.</li><li>12 mins walking distance from Neral Railway Station</li><li>In walking distance from Neral Railway Station</li><li>Stilt + 7 Building Hill View Complex of 4 Buildings</li><li>300+Apartments having 1BHK & 2 BHK</li><li>Decorative Lobby</li><li>Club House</li><li>Swimming pool</li><li>A/C Banquet hall</li><li>Royal Entrance gate with security cabin</li><li>Power Backup for Lifts and General fittings</li><li>24x7 Security system with intercom facility and provision for CCTV</li><li>Ample car parking space</li><li>Fitness centre</li><li>Two elevator per building </li><li>Children's Play Area</li><li>Earthquake Resistant</li></ul><p>This project has been registered via <strong> MAHARERA NO : </strong> <span>P52000000739</span> and is available on the website <span>https://maharera.mahaonline.gov.in </span> under registered projects.</p>" formheading="Sai Krupa <span> Valley</span> ">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Narmada1222.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Narmada1222.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Narmada Hill View</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>NARMADA HILL <span> VIEW  </span>#Karjat</li><li> <strong>MAHAREARA NO : </strong> P52000050960</li><li><strong>Total Towers -</strong> 2</li><li><strong>Phase 1 : </strong> G+ 7 storied </li></ul><strong>Location Advantage :</strong><ul><li>Approved by Karjat Municipal council </li><li>2 Mintues Walking distance from Karjat Railway Station & Adjacent to ST Bus depot.</li><li>45 Minutes from Navi Mumbai.</li><li>30 Minutes from Proposed International Airport .</li><li>Near Educational institutes and Hospitals</li><li>5 to 10 Minutes distance from D-Mart, Domino's , & Banks </li></ul><strong>Project Features :</strong><ul><li> Residential Buildings, Big Size 1 rk 1 bhk & 1.5 bhk  Apartment. </li><li> Earthquick resistant buildings </li><li>24 Hours Water</li> <li> Sanitary / Tap Fittings - Branded Fittings</li></ul><strong>Amenities: </strong><ul><li>Two lifts in each Tower </li><li> Additional borewell water provision </li><li>Garden and children's play area </li><li>Senior citizens zone </li><li>open gymnasium </li><li>CCTV security</li><li>Loan available from all bank's</li></ul></br><li>Dwarika Valley Phase 1 is a residential project developed by Dwarika Real Infra at Neral in Beyond Thane. The project aims to offer a comfortable living condition to the residents by encompassing , adding to its existing many facilities.</li><p>This project has been registered via MAHARERA <strong>MAHARERA NO : </strong> <span>P52000050960</span> and is available on the website <span>https://maharera.mahaonline.gov.in</span> under registered projects</p>" formheading="NARMADA <span>HILL</span>">Read More</span>
+                                </p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Samruddhi_Flora.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Samruddhi_Flora.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Samruddhi Flora</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls">
+                                <p class="Read_moreclassbutton">
+                                    <span data-toggle="modal" data-target="#exampleModal" class="changeformtitle" formtitle="<ul><li>SAMRUDDHI FLORA, <span> Bapgaon</span> #Kalyan West </li><li><strong>Maha RERA No -</strong> P51700053740 </li><li>Nearing Possession Project of 1 Building 6 storey with Semi-Furnished Apartments.</li></ul><strong>CONFIGURATIONS:</strong><ul><li>1 BHK : 25 Lacs All Inclusive</li><li>Wooden Laminate Flush Door In Every Room.</li><li>2 BHK : 30 Lacs All Inclusive</li> <li>Shops : 16 Lacs All Inclusive</li></ul><strong>AMENITIES:</strong><ul><li>Grand Entrance Gate with Security Cabin</li><li>Landscaped Garden</li><li>Branded Lift</li> <li>Commercial Shops</li><li>Branded Modular Kitchen</li><li>LED Lights & Fans in all Rooms</li><li>Aqua Water Purifier</li><li>Inverter Points</li><li>Stilt & Open Car Parking </li><li>Water Supply from Gram panchayat & Borewell</li></ul> <strong>CONNECTIVITY:</strong><ul><li>Samruddhi Mahamarg Just 3 kms </li><li>Upcoming New International Cricket Stadium Just 3 kms</li><li>110 Acres Welspun One Logistics Parks Just 2 minutes</li> <li>Ayurved Multi Specialist Hospital just 2 minutes </li><li>Petrol Pump Just 2 minutes </li><li>Primary Schools just 0.5 km and Collages Just 5 minutes</li><li>Bus Stand-Auto stand just 2 minutes</li><li>Market and Clinics Just 2 minutes</li><li>Just 20 minutes by road from Kalyan Railway Station</li><li>Kalyan - Nashik - Nagpur straight highway. </li><li>Hurry Up… Grab this opportunity</li></ul><li>Book a flat of your choice Floor with best Price, giving just only <strong>Rs. 51000/-</strong>  </li><br/><li>We will ensure to offer you a great discount while booking and Spot booking offer also available. </li></br><li><strong>Hurry NOW</strong></li><li>To book your dream home simply reach out to </li>" formheading="SAMRUDDHI <span>FLORA</span> ">Read More</span>
+                                </p>
+                            </a>
+
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Dwarika Valley</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+
+<main class="main  newbackgroundcolor_Image1">
+
+    <div class="vertical_projects">
+        <div class="container">
+            <h4>Horizontal Projects</h4>
+        </div>
+
+    </div>
+    <div class="container">
+     
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Sunity_image.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Sunity_image.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Suncity</h2>
+                            <p>poppins Design for smart design.</p>
+
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+              
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Florance_Landmark.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Florance_Landmark.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Florance Landmark</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/The_Mist.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/The_Mist.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>The Mist</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Krishna_valley_image1.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Krishna_valley_image1.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Krishna Valley</h2>
+                            <p>poppins Design for smart design.</p>
+                           
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/SamruddhiHeights_final.png" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/SamruddhiHeights_final.png" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Samruddhi Heights</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Planet Highlands</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Niravana Alive</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Zen_county_image12.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Zen_county_image12.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Zen Country</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="~/images/Artihant_city_image1.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="~/images/Artihant_city_image1.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Arihant Aloki</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <a href="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" data-fancybox="Riverrain Valley" data-caption="Riverrain Valley">
+                    <div class="effect effect-nine">
+                        <img src="https://cdn.pixabay.com/photo/2023/05/22/10/49/houses-8010401_1280.jpg" alt="Image Gallery">
+                        <div class="tab-text eff-anchor">
+                            <h2>Unimount Aurum</h2>
+                            <p>poppins Design for smart design.</p>
+                            <a class="btn newbtnpopupcls" data-toggle="modal" data-target="#exampleModal">
+                                <p class="Read_moreclassbutton">Read More</p>
+                            </a>
+                            <div class="icons-block">
+                                <span class="social-icon-1"><i class="fa fa-facebook-official"></i></span>
+                                <span class="social-icon-2"><i class="fa fa-twitter-square"></i></span>
+                                <span class="social-icon-3"><i class="fa fa-youtube-square"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content newwidthcontrolcolrs">
+            <div class="modal-header modal-head">
+                <h5 class="modal-title newformheading newfontclassespopup" id="exampleModalLabel"></h5>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body modal-back fixedbodysshshs">
+                <div class="newformtitle"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+$(document).ready(function(){
+    $(document).on("click", ".changeformtitle", function () {
+        var formtitle = $(this).attr("formtitle");
+        $(".newformtitle").html(formtitle);
+        var formheading = $(this).attr("formheading");
+        $(".newformheading").html(formheading);
+    })
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
+
+
+
+<script>
+    // Fancybox Configuration
+    $('[data-fancybox="gallery"]').fancybox({
+        buttons: [
+          "slideShow",
+          "thumbs",
+          "zoom",
+          "fullScreen",
+          "share",
+          "close"
+        ],
+        loop: false,
+        protect: true
+    });
+</script>

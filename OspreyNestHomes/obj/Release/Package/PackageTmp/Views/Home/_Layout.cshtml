@@ -1,0 +1,728 @@
+﻿<!DOCTYPE html>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <meta name="google-adsense-account" content="ca-pub-9835112833776806">
+    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="https://testing.inventive.in/OspreyNestHomes/images/favicon.png">
+    <title>Osprey Nest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel='stylesheet' href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'>
+    <link href="~/css/style.css?v=@DateTime.Now" rel="stylesheet" />
+    <link href="~/css/owl.carousel.min.css?v=@DateTime.Now" rel="stylesheet" />
+    <link href="~/css/owl.theme.default.min.css?v=@DateTime.Now" rel="stylesheet" />
+    <!--<script src="~/js/jquery.min.js"></script>-->
+    <script src="~/js/jquery1.12.4.min.js"></script>
+    <link href="~/css/bootstrap.min.css?v=@DateTime.Now" rel="stylesheet" />
+    <link href="~/css/materialicons.css?v=@DateTime.Now" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/css/responsive.css?v=@DateTime.Now" rel="stylesheet" />
+    <script src="~/js/owl.carousel.min.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=EB Garamond' rel='stylesheet'>
+    <link href="https://fonts.cdnfonts.com/css/avenir" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SRZ2QPBEJ"></script>
+    @*<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-5SRZ2QPBEJ');
+          </script>*@
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-N6C9HLNF');</script>
+    <!-- End Google Tag Manager -->
+    <script type="text/javascript" src="https://app.getterms.io/cookie-consent/embed/c98d175b-5597-46dc-baae-baf53acd5a99/en-au"></script>
+    <script src='https://www.noupe.com/embed/01980902934072568af1a4362af2ee81f839.js'></script>
+</head>
+<body id="wrapper">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6C9HLNF" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header class="header header_tri" id="header">
+        <nav class="navbar container">
+            <a href="#menu-toggle" class="fgurihn_tri" id="menu-toggle"><span class="material-icons-outlined">menu</span></a>
+            <div class="iyfyuh_tri" id="sidebar-wrapper">
+                <div class="bijbk_tri">
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="https://www.ospreynesthomes.com/" class="uyfv_tri iuj_tri">Home</a>
+                    </div>
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="~/Aboutus" class="uyfv_tri iuj_tri">About</a>
+                    </div>
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="~/OurStory" class="uyfv_tri iuj_tri">Our Story</a>
+                    </div>
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="~/Corporate_Information" class="uyfv_tri iuj_tri">Corporate Information</a>
+                    </div>
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="~/Services" class="uyfv_tri iuj_tri">Services</a>
+                    </div>
+                    @*<div class="yufvy_tri ughj_tri">
+                    <a href="#!" class="uyfv_tri iuj_tri mobile-item">Strategies</a>
+                    <div class="vghvh_tri hgkjb_tri">
+                        <div class="uygfuy_tri">
+                            <div class="sfvuyfvu_tri"><a href="#!" class="utdc_tri">Overview</a></div>
+                            <div class="sfvuyfvu_tri"><a href="#!" class="utdc_tri">Assignment Managment</a></div>
+                            <div class="sfvuyfvu_tri"><a href="#!" class="utdc_tri">Community Impact</a></div>
+                        </div>
+                    </div>
+                </div>*@
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="#!" class="uyfv_tri iuj_tri mobile-item">Projects</a>
+                        <div class="vghvh_tri hgkjb_tri">
+                            <div class="uygfuy_tri">
+                                <div class="sfvuyfvu_tri"><a href="~/Apartment" class="utdc_tri">Apartment</a></div>
+                                <div class="sfvuyfvu_tri"><a href="~/Plots" class="utdc_tri">Plots</a></div>
+                                <div class="sfvuyfvu_tri"><a href="~/Flats" class="utdc_tri">Flats</a></div>
+                                <div class="sfvuyfvu_tri"><a href="~/Bungalow" class="utdc_tri">Bungalow</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="yufvy_tri ughj_tri">
+                        <a href="~/Testimonials" class="uyfv_tri iuj_tri">Testimonials</a>
+                    </div>
+                </div>
+            </div>
+            <section class="navbar__left">
+                <a href="https://www.ospreynesthomes.com/" class="brand"><img src="@Url.Content("~/images/logo.png")" class="" alt="Osprey Nest Homes" title="Osprey Nest Homes" /></a>
+            </section>
+
+            @*<div class="ureghy_tri">
+            <div class="search-container">
+                <button class="search-btn eijgfeyd_tri">
+                    <span class="material-icons-outlined">search</span>
+                </button>
+                <input type="text" id="cityInput" placeholder="Select City">
+                <div id="dropdown" class="hidden riuygyg_tri">
+                    <ul id="cityList" class="etghyuh_tri">
+                        <li><a href="#!">Mumbai</a></li>
+                        <li><a href="#!">Bengaluru</a></li>
+                        <li><a href="#!">Hyderabad</a></li>
+                        <li><a href="#!">Pune</a></li>
+                        <li><a href="#!">Chennai</a></li>
+                        <li><a href="#!">Delhi</a></li>
+                        <li><a href="#!">Gurgaon</a></li>
+                        <li><a href="#!">Noida</a></li>
+                        <li><a href="#!">Kolkata</a></li>
+                        <li><a href="#!">Ahmedabad</a></li>
+                        <li><a href="#!">Thane</a></li>
+                        <li><a href="#!">Navi Mumbai</a></li>
+                    </ul>
+                    <div id="noRecord" class="hidden iufgeyugu_tri">
+                        Record not found
+                    </div>
+                </div>
+            </div>
+
+        </div>*@
+
+            <div class="ureghy_tri">
+                <div class="search-container">
+                    <button class="search-btn eijgfeyd_tri">
+                        <span class="material-icons-outlined">search</span>
+                    </button>
+                    <input type="text" id="cityInput" placeholder="Select City" ng-model="searchText" ng-focus="showDropdown = true" ng-blur="hideDropdown()" autocomplete="off">
+                    <div id="dropdown" class="riuygyg_tri" ng-show="showDropdown">
+                        <ul id="cityList" class="etghyuh_tri">
+                            <li ng-repeat="x in cityData | filter:searchText" ng-click="selectCity(city)">
+                                <a href="#!">{{x.district_name}}</a>
+                            </li>
+                        </ul>
+                        <div id="noRecord" class="iufgeyugu_tri" ng-show="!filteredCities.length">
+                            {{Test}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="navbar__center">
+                <span class="overlay"></span>
+                <div class="menu" id="menu">
+                    <div class="menu__header">
+                        <span class="menu__arrow"><i class="bx bx-chevron-left"></i></span>
+                        <span class="menu__title"></span>
+                    </div>
+
+                    <ul class="menu__inner">
+                        <li class="menu__item"><a href="~/blog" class="menu__link gtfh_tri" target="_blank">Blog</a></li>
+                        <li class="menu__item"><a href="~/Current_Opening" class="menu__link gtfh_tri">Careers</a></li>
+                        <li class="menu__item"><a href="~/Contactus" class="menu__link gtfh_tri">Contact us</a></li>
+                        <li class="menu__item menu__dropdown hthyhuyh_tri">
+                            <a href="#" class="menu__link rhtfg_tri"><span class="swe_tri">Everyone</span><span class="material-icons-outlined">arrow_back_ios_new</span></a>
+                            <div class="submenu megamenu__text dfsgyguy_tri fhfhb_tri">
+                                <div class="submenu__inner">
+                                    <ul class="submenu__list">
+                                        <li><a href="#">Institutional Investors</a></li>
+                                        <li><a href="#">Wealth Professionals</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="menu__item menu__dropdown">
+                            <a href="#" class="menu__link fhtghbg_tri" style="display:none;"><span class="swe_tri">Login</span><span class="material-icons-outlined">arrow_back_ios_new</span></a>
+                            <a href="#!" class="menu__link fhtghbg_tri ewdfg_tri">
+                                <div class="yufwds_tri">
+                                    <div class="uyfvuy_tri">
+                                        <img src="@Url.Content("~/images/profile_icon.png")" />
+                                    </div>
+                                    <span class="material-icons-outlined">arrow_back_ios_new</span>
+                                </div>
+                            </a>
+                            <div class="submenu megamenu__text dfsgyguy_tri">
+                                <div class="submenu__inner">
+                                    <ul class="submenu__list">
+                                        <li><a href="~/Home/login">Home Buyers</a></li>
+                                        <li><a href="#">Channel Partners</a></li>
+                                        <li><a href="#">Investors</a></li>
+                                        <li><a href="#">Employees</a></li>
+                                        <li><a href="#">Home Loan Companies</a></li>
+                                        <li><a href="#">Project Finance Companies</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <!-- Auth slot (login / avatar) -->
+                        <li class="menu__item">
+                            <div id="auth-root" class="auth-slot">
+                                <!-- Logged OUT -->
+                                <a id="loginBtn" class="menu__link gtfh_tri" href="~/Home/login" title="Login">Login</a>
+
+                                <!-- Logged IN -->
+                        <li class="menu__item menu__dropdown">
+                            <a href="#!" id="userPill" class="user-pill rtgyrg_tri menu__link fhtghbg_tri ewdfg_tri" style="display:none;">
+                                <img id="userAvatar" alt="Profile" />
+                                <span id="userName" class="user-name"></span>
+                                <span class="material-icons-outlined">arrow_back_ios_new</span>
+                            </a>
+                            <div id="userDropdown" class="user-dd riuhy_tri submenu megamenu__text dfsgyguy_tri visible-title">
+                                <div class="submenu__inner">
+                                    <ul class="submenu__list">
+                                        <li><a id="myAccountLink" href="~/Home/Index">My Account</a></li>
+                                        <li><a href="#!" id="logoutBtn">Logout</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                </div>
+                </li>
+                </ul>
+                </div>
+            </section>
+        </nav>
+    </header>
+    <div>
+        @RenderBody()
+    </div>
+    <footer class="footer-area">
+        <div class="container">
+            <div class="row iyohuni_tri">
+                <div class="single-footer-widget col-lg-3 col-md-3 widget_nav_menu">
+                    <!--<h3>About</h3>-->
+                    <div class="menu-footer-resources-container">
+                        <ul id="menu-footer-resources" class="menu_tri">
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-40">
+                                <a href="~/Testimonials">Our story</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41">
+                                <a href="~/blog">Blog</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42">
+                                <a href="~/Contactus">Contact Us</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+                                <a href="~/privacy_policy">Privacy Policy</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+                                <a href="~/terms_of_service">Terms of Service</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+                                <a href="~/acceptable_use_policy">Acceptable Use Policy</a>
+                            </li>
+                            <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+                                <a href="~/cookie_policy">Cookie Policy</a>
+                            </li>
+                            @*<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43">
+                                    <a href="#!">Sitemap</a>
+                                </li>*@
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="uyf_tri">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="iyfuyv_tri">
+                            <img src="@Url.Content("~/images/logo_white.png")" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="iugthuy_tri">
+                            <div class="uytdrt_tri">Keep in touch</div>
+                            <div class="iyfyt_tri">
+                                <a target="_blank" href="https://www.facebook.com/people/Osprey-Nest-LLP/61566486747521/"><i class="fa fa-facebook"></i></a>
+                                <a target="_blank" href="https://www.instagram.com/ospreynesthomes/?igsh=MW82ZWx1MDA5cWxyMA%3D%3D"><i class="fa fa-instagram"></i></a>
+                                <a target="_blank" href="https://www.linkedin.com/in/udai-goyal-58aa75327"><i class="fa fa-linkedin"></i></a>
+                                @{ var cc = "@ospreynesthomes?si=5NWv1e2MoII5kkG9";}
+                                <a target="_blank" href="https://www.youtube.com/@cc"><i class="fa fa-youtube"></i></a>
+                                <a target="_blank" href="https://x.com/ospreynestllp"><i class="fa fa-twitter"></i></a>
+                                <a target="_blank" href="https://pin.it/31q0JKPrd"><i class="fa fa-pinterest"></i></a>
+                                @{ var ccc = "@ospreynesthomes?hl=en";}
+                                <a target="_blank" href="https://www.threads.net/@ccc"><img src="@Url.Content("~/images/threads_logo.png")" /></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="uytdrt_tri rgrgf_tri">Osprey Nest LLP, Real Estate Advisors</div>
+                        <div class="ytdrggt_tri">
+                            <div class="fdf_tri">Mumbai</div>
+                            <div class="utdrt_tri">
+                                <div class="yuftg_tri">Admin Office</div>
+                                <div class="tdrt_tri">
+                                    <span class="ouitguyh_tri">
+                                        A-412a, Boomerang, Chandivali Farm Road, Andheri (E), Mumbai, Maharashtra, India, 400072
+                                    </span>
+                                    <div class="yuftg_tri">Thane Office</div>
+                                    <span class="ouitguyh_tri">
+                                        404/405, Navrang Shopping Arcade,Gokhale
+                                        Road, Near Alok Hotel Thane West - 400602
+                                    </span>
+                                    <div class="yuftg_tri">Vashi Office</div>
+                                    <span class="ouitguyh_tri">
+                                        701, Satra Plaza, Palm Beach Road, Navi Mumbai, Maharashtra.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="tydy_tri">
+            <div class="container">
+                <div class="footer-bottom-area">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 col-md-6">
+                            <p >Developed by : <a href="https://efoxtechnologies.com/" target="_blank"> Efox Technologies </a> <span class="fytegfyu_tri">Formerly <a href="https://inventive.in/" target="_blank"> Inventive Infosoft </a></span></p>
+                            @*<p>
+                                Developed by: <a href="https://inventive.in/" target="_blank" style="color:aliceblue">Inventive Infosoft</a> | Creative Consultant: Efox Technologies Pvt. Ltd.
+                            </p>*@
+                        </div>
+
+                        <div class="col-lg-6 col-md-6">
+                            <ul id="menu-footer-menu" class="menu">
+                                <li id="menu-item-26" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-26">
+                                    Copyright 2024 | All Rights Reserved
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="rs-video whatsapp-fixed">
+        <div class="animate-border">
+            <a alt="Whatsapp" class="video-vemo-icon btn-whatsapp" aria-label="WhatsApp" href="https://api.whatsapp.com/send?phone=919321634766" target="_blank" rel="noopener noreferrer">
+                <i class="fa fa-whatsapp"></i>
+                <div class="sm-red-dot"></div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("ul.tabs li").click(function () {
+                var tab_id = $(this).attr("data-id");
+                $("ul.tabs li").removeClass("current");
+                $(".tab-content").removeClass("current");
+
+                $(this).addClass("current");
+                $("#" + tab_id).addClass("current");
+            });
+            $("#menu-toggle").click(function (e) {
+                e.preventDefault();
+                $("#wrapper").toggleClass("toggled");
+                //$("#wrapper").toggleClass("overflow-hidden");
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $(window).scroll(function () {
+                if ($(window).scrollTop() >= 300) {
+                    $(".header_tri").addClass("fixed-header");
+                    $(".header_tri div").addClass("visible-title");
+                } else {
+                    $(".header_tri").removeClass("fixed-header");
+                    $(".header_tri div").removeClass("visible-title");
+                }
+            });
+        });
+        $(document).on("click", ".ughj_tri", function () {
+            //$('.totalpericos').fade(1000);
+            //$(".hgkjb_tri").slideUp();
+            //$(this).find('.hgkjb_tri').show();
+            $('.hgkjb_tri').removeClass('hgkjb_tri_active');
+            $(this).find('.hgkjb_tri').addClass('hgkjb_tri_active');
+            $('.iuj_tri').removeClass('iuj_tri_active');
+            $(this).find('.iuj_tri').addClass('iuj_tri_active');
+        });
+    </script>
+
+
+    <script>
+        jQuery(document).ready(function ($) {
+            jQuery(".Achievements_slider_tri").owlCarousel({
+                loop: true,
+                autoplay: true,
+                rewind: false,
+                margin: 0,
+                responsiveClass: true,
+                autoHeight: true,
+                autoplayTimeout: 8000,
+                smartSpeed: 800,
+                nav: false,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+
+                    600: {
+                        items: 1
+                    },
+
+                    1024: {
+                        items: 2
+                    },
+
+                    1366: {
+                        items: 2
+                    }
+                }
+            });
+        });
+    </script>
+    <script>
+        jQuery(document).ready(function ($) {
+            jQuery(".Toppers_slider_tri").owlCarousel({
+                loop: true,
+                autoplay: true,
+                rewind: false,
+                margin: 0,
+                responsiveClass: true,
+                autoHeight: true,
+                autoplayTimeout: 8000,
+                smartSpeed: 800,
+                nav: false,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+
+                    600: {
+                        items: 2
+                    },
+
+                    1024: {
+                        items: 3
+                    },
+
+                    1366: {
+                        items: 5
+                    }
+                }
+            });
+        });
+    </script>
+    @*<script>
+            $(document).ready(function () {
+          $("ul.tabs li").click(function () {
+            var tab_id = $(this).attr("data-id");
+
+            $("ul.tabs li").removeClass("current");
+            $(".tab-content").removeClass("current");
+
+            $(this).addClass("current");
+            $("#" + tab_id).addClass("current");
+          });
+
+
+        });
+
+            </script>*@
+    <script>
+
+        const elements = document.querySelectorAll('.pbmit-static-box-style-1');
+        function removeActiveClassFromAll() {
+            elements.forEach(element => {
+                element.classList.remove('pbmit-active');
+            });
+        }
+        elements.forEach(element => {
+            element.addEventListener('mouseover', () => {
+                removeActiveClassFromAll();
+                element.classList.add('pbmit-active');
+            });
+            element.addEventListener('mouseout', () => {
+                element.classList.remove('pbmit-active');
+            });
+        });
+    </script>
+    <link href="~/css/aos.css" rel="stylesheet" />
+    <script src="~/js/aos.js"></script>
+    <script src="~/js/script.js"></script>
+    <script src="~/js/index.js"></script>
+    <script>
+        (function ($) {
+            $.fn.countTo = function (options) {
+                options = options || {};
+
+                return $(this).each(function () {
+                    // set options for current element
+                    var settings = $.extend({}, $.fn.countTo.defaults, {
+                        from: $(this).data('from'),
+                        to: $(this).data('to'),
+                        speed: $(this).data('speed'),
+                        refreshInterval: $(this).data('refresh-interval'),
+                        decimals: $(this).data('decimals')
+                    }, options);
+
+                    // how many times to update the value, and how much to increment the value on each update
+                    var loops = Math.ceil(settings.speed / settings.refreshInterval),
+                        increment = (settings.to - settings.from) / loops;
+
+                    // references & variables that will change with each update
+                    var self = this,
+                        $self = $(this),
+                        loopCount = 0,
+                        value = settings.from,
+                        data = $self.data('countTo') || {};
+
+                    $self.data('countTo', data);
+
+                    // if an existing interval can be found, clear it first
+                    if (data.interval) {
+                        clearInterval(data.interval);
+                    }
+                    data.interval = setInterval(updateTimer, settings.refreshInterval);
+
+                    // initialize the element with the starting value
+                    render(value);
+
+                    function updateTimer() {
+                        value += increment;
+                        loopCount++;
+
+                        render(value);
+
+                        if (typeof (settings.onUpdate) == 'function') {
+                            settings.onUpdate.call(self, value);
+                        }
+
+                        if (loopCount >= loops) {
+                            // remove the interval
+                            $self.removeData('countTo');
+                            clearInterval(data.interval);
+                            value = settings.to;
+
+                            if (typeof (settings.onComplete) == 'function') {
+                                settings.onComplete.call(self, value);
+                            }
+                        }
+                    }
+
+                    function render(value) {
+                        var formattedValue = settings.formatter.call(self, value, settings);
+                        $self.html(formattedValue);
+                    }
+                });
+            };
+
+            $.fn.countTo.defaults = {
+                from: 0,               // the number the element should start at
+                to: 0,                 // the number the element should end at
+                speed: 1000,           // how long it should take to count between the target numbers
+                refreshInterval: 100,  // how often the element should be updated
+                decimals: 0,           // the number of decimal places to show
+                formatter: formatter,  // handler for formatting the value before rendering
+                onUpdate: null,        // callback method for every time the element is updated
+                onComplete: null       // callback method for when the element finishes updating
+            };
+
+            function formatter(value, settings) {
+                return value.toFixed(settings.decimals);
+            }
+        }(jQuery));
+
+        $(window).scroll(function () {
+
+
+
+            jQuery(function ($) {
+                // custom formatting example
+                $('.count-number').data('countToOptions', {
+                    formatter: function (value, options) {
+                        return value.toFixed(options.decimals).replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+                    }
+                });
+
+                // start all the timers
+                $('.timer').each(count);
+
+                function count(options) {
+                    console.log($('.timer').length);
+                    var $this = $(this);
+                    options = $.extend({}, options || {}, $this.data('countToOptions') || {});
+                    $this.countTo(options);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        (function () {
+            // Always bust caches when asking "who am I?"
+            function noCache(url) {
+                var sep = url.indexOf('?') === -1 ? '?' : '&';
+                return url + sep + '_=' + Date.now();
+            }
+
+            var api = {
+                me: function () {
+                    return $.ajax({ url: noCache('/Home/GetLoginUserDetail'), cache: false });
+                },
+                avatar: function (cid) {
+                    return $.ajax({ url: noCache('/Home/GetContactFeatureImages') + '&ImageNo=1&ContactID=' + encodeURIComponent(cid), cache: false });
+                },
+                logout: function () { return $.ajax({ url: noCache('/Home/Logout'), cache: false }); }
+            };
+
+            function initAuthUI() {
+                var $login = $('#loginBtn');
+                var $pill = $('#userPill');
+                var $dd = $('#userDropdown');
+                var $name = $('#userName');
+                var $avatar = $('#userAvatar');
+                var $myAcc = $('#myAccountLink');
+
+                $(document).on('click', function (e) { if (!$(e.target).closest('#auth-root').length) $dd.hide(); });
+                $pill.on('click', function () { $dd.toggle(); });
+
+                $('#logoutBtn').on('click', function (e) {
+                    e.preventDefault();
+                    api.logout().always(function () {
+                        // force a fresh page with cache-busting query
+                        window.location.replace('/?_=' + Date.now());
+                    });
+                });
+
+                api.me().done(function (res) {
+                    var list = (res && res._ListLoginInfo) || [];
+                    var cid = res && (res.ContactID || (list[0] && list[0].ContactID));
+                    var displayName = (list[0] && (list[0].name || list[0].Name)) || '';
+
+                    if (cid) {
+                        $login.hide(); $pill.show();
+                        $name.text(displayName ? displayName.split(' ')[0] : 'Account');
+                        $myAcc.attr('href', '/Home/Index?applicant_id=' + cid);
+
+                        api.avatar(cid).done(function (rows) {
+                            var url = rows && rows.length ? (rows[0].ImagePath || rows[0].FullPath || rows[0].Url) : '';
+                            if (url) { $avatar.attr('src', url); }
+                            else {
+                                var initials = (displayName || 'U N').trim().split(/\s+/).map(s => s[0]).slice(0, 2).join('').toUpperCase();
+                                $avatar.replaceWith($('<div/>', {
+                                    class: 'avatar-fallback', text: initials,
+                                    css: { width: 28, height: 28, borderRadius: '50%', background: '#e2e8f0', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 12, color: '#334155' }
+                                }));
+                            }
+                        }).fail(function () {
+                            $avatar.attr('src', ''); // ensure no stale image
+                        });
+                    } else {
+                        $pill.hide(); $login.show();
+                    }
+                }).fail(function () {
+                    $pill.hide(); $login.show();
+                });
+            }
+
+            $(initAuthUI);
+        })();
+    </script>
+    <script>
+        const input = document.getElementById("cityInput");
+        const dropdown = document.getElementById("dropdown");
+        const cityListItems = document.querySelectorAll("#cityList li");
+        const noRecord = document.getElementById("noRecord");
+
+        // Show dropdown on focus
+        input.addEventListener("focus", () => {
+            dropdown.classList.remove("hidden");
+        });
+
+        // Filter cities on typing
+        input.addEventListener("input", () => {
+            const filter = input.value.toLowerCase();
+            let visibleCount = 0;
+
+            cityListItems.forEach(li => {
+                if (li.textContent.toLowerCase().includes(filter)) {
+                    li.style.display = "";
+                    visibleCount++;
+                } else {
+                    li.style.display = "none";
+                }
+            });
+
+            // Show/hide "Record not found"
+            if (visibleCount === 0) {
+                noRecord.classList.remove("hidden");
+            } else {
+                noRecord.classList.add("hidden");
+            }
+        });
+
+        // Select city from list
+        cityListItems.forEach(item => {
+            item.addEventListener("click", () => {
+                input.value = item.textContent;
+                dropdown.classList.add("hidden");
+            });
+        });
+
+        // Close dropdown if clicked outside
+        window.addEventListener("click", (e) => {
+            if (!document.querySelector(".search-container").contains(e.target)) {
+                dropdown.classList.add("hidden");
+            }
+        });
+
+
+    </script>
+
+
+</body>
+</html>

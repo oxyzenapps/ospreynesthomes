@@ -1,0 +1,419 @@
+
+
+/*=========== Current Opening ========*/
+.jobBox-card .etgehui_tri {
+    margin-bottom: 6px;
+}
+.jobBox-card .wriuj_tri {
+    margin-bottom: 6px;
+}
+.job_details_section {
+    background-color: #ffffff;
+    background-image: url(../images/TopDevelopers_bg.png);
+    padding: 50px 0;
+}
+.jobBox-card {
+    margin: 18px 0;
+    padding: 12px;
+    background: #ffffff85;
+    border: 1px solid rgba(0,0,0,.1);
+    margin: 13px 0;
+    transition: all .3s ease-in-out;
+    max-height: 215px;
+    min-height: 215px;
+    overflow: auto;
+}
+.jobBox-card .anchorLink {
+    padding: 0px 37px 3px 12px;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 13px;
+    background: #bf272e;
+    text-align: center;
+    text-decoration: none;
+}
+.jobBox-card .anchorLink:focus {
+    border: 0 !important;
+    outline: none !important
+}
+.jobBox-card h4 {
+    margin-bottom: 6px;
+    color: #043174;
+    font-size: 16px;
+    margin-top: 3px;
+    font-weight: 600
+}
+.jobBox-card p {
+    font-size: 13px;
+    color: #000;
+    margin-bottom: 18px
+}
+a.anchorLink.apply_now_btn.view_more_job cite {
+    width: 37px;
+    height: 30px;
+    display: inline-block;
+    position: absolute;
+    right: 0;
+    transition-property: all;
+    transition-duration: .3s;
+    transition-timing-function: linear;
+    background: #00000000 url(../images/icons.png) no-repeat -63px -4818px;
+}
+.anchorLink {
+    line-height: 27.9px;
+    display: inline-block;
+    transition-property: all;
+    transition-duration: .5s;
+    transition-timing-function: linear;
+    position: relative;
+}
+.department_heading_tri {
+    font-size: 13px;
+    font-style: italic;
+    color: #ababab;
+}
+.jobBox-card:hover {background:#fff;
+    box-shadow: 0px 10px 10px #ccc;
+}
+a.anchorLink.apply_now_btn.view_more_job:hover cite {
+    top: 1px;
+    text-decoration: none;
+    background-position: 0 -4816px;
+}
+.jobsBoxes{
+    display: flex;
+    justify-content: center;
+}
+/*=========== End Current Opening ========*/
+/*=========== View Jobs ========*/
+
+section.Careers_section img.job_left_img {
+    box-shadow: 1px 0px 7px rgb(0 0 0/16%);
+    object-fit: cover;
+    height: 555px;
+    width: 100%
+}
+section.Careers_section .efox-abttext {
+    display: inline-block;
+    padding-right: 40px
+}
+section.Careers_section .efox-abttext h3 {
+    font-size: 26px;
+    color: #233979
+}
+section.Careers_section .eael-dch-separator-wrap {
+    justify-content: flex-start;
+    margin: 10px 0 20px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex
+}
+section.Careers_section .eael-dch-separator-wrap .separator-one {
+    margin-right: 5px;
+    width: 15%;
+    height: 5px;
+    border-radius: 100px;
+    background-color: #233979 !important;
+    display: inline-block;
+    width: 15%;
+    height: 5px
+}
+section.Careers_section .eael-dch-separator-wrap .separator-two {
+    margin-left: 5px;
+    width: 1%;
+    height: 5px;
+    border-radius: 999px;
+    background-color: #233979
+}
+section.Careers_section .job-contect-info-left {
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+    float: left;
+    padding: 20px;
+    border-left: 3px solid #bf272e;
+    box-shadow: 1px 0px 20px rgb(0 0 0/16%);
+    width: 100%;
+    background-color: #f7f7f7;
+    border-radius: 5px 0 0 5px
+}
+section.Careers_section h2.vc_custom_heading {
+    text-align: left;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 20px;
+    margin-bottom: 20px;
+    margin-top: 5px;
+    color: #043a5b
+}
+section.Careers_section .address_responsive_sec {
+    display: flex;
+    align-items: center
+}
+section.Careers_section .address_responsive_sec i {
+    font-size: 18px;
+    color: #797a7d;
+    position: relative;
+    top: 1px;
+}
+section.Careers_section .address_responsive_sec h3.address_responsive {
+    color: #333;
+    font-size: 16px;
+    margin-left: 10px;
+    margin-top: 9px;
+    font-weight: 400;
+}
+section.Careers_section .Jobs-icon-description {
+    font-size: 15px !important;
+    line-height: 30px !important;
+    margin-top: 10px
+}
+section.Careers_section .job-contect-info-left p {
+    margin-bottom: 15px
+}
+section.Careers_section .efox-abttext p {
+    line-height: 24px;
+    text-align: justify;
+    font-size: 14px;
+    margin-bottom: 5px
+}
+section.Careers_section .job-contect-info-left ul {
+    margin-bottom: 10px
+}
+section.Careers_section h2.resumeto_section {
+    font-size: 16px;
+    font-weight: 500
+}
+section.Careers_section h2.resumeto_section a {
+    color: #233979
+}
+section.Careers_section .contect-info-right {
+    margin-top: 0;
+    padding: 30px 30px 20px
+}
+section.Careers_section .contect-info-right {
+    background: #fff;
+    border: 1px solid #f5f5f5;
+    box-shadow: 0px 4px 10px rgb(0 0 0/8%)
+}
+section.Careers_section .job_contect_info_left_bottom {
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+    float: left;
+    padding: 20px;
+    border-left: 3px solid #bf272e;
+    box-shadow: 1px 0px 20px rgb(0 0 0/16%);
+    width: 100%;
+    background-color: #043174;
+    border-radius: 5px 0 0 5px
+}
+section.Careers_section .job_contect_info_left_bottom h2.resumeto_section {
+    color: #fff;
+    margin: 0
+}
+section.Careers_section .job_contect_info_left_bottom h2.resumeto_section a {
+    color: #ffc9cc;
+}
+.marquee-wrapper {
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    height: 490px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 1px 0px 20px rgb(0 0 0 / 16%);
+}
+.marquee-wrapper .box {
+    padding: 2em 1em;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    top: 0em;
+}
+.marquee-wrapper .scroll {
+    position: absolute;
+    width: 94%;
+    left: 10px;
+    right: 10px;
+}
+.marquee-wrapper .scroll li {
+    list-style: none;
+}
+.marquee-wrapper .events p {
+    margin-bottom: 0 !important;
+    font-size: 13px;
+    font-weight: 400;
+}
+.marquee-wrapper .events .widget-wrapper-news-inv div {
+    background: no-repeat;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: transparent;
+    padding-left: 0px;
+}
+
+.jobsBoxes .details-event-s {
+    line-height: 20px !important;
+}
+.marquee-wrapper h3 {
+    padding: 5px 0;
+    margin: 0;
+    width: 100%;
+    background: #bf272e;
+    color: #fff;
+    text-align: center;
+    font-size: 17px;
+    padding: 10px 0;
+}
+
+.marquee-wrapper .events .widget-wrapper-news-inv div h4 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+marquee.marquee-newsdiv {
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    height: 422px;
+    overflow: hidden;
+    background: white;
+}
+.events li:last-child {
+    border-bottom: 0 dotted #bfbfbf;
+}
+.events li {
+    border-bottom: 1px dotted #bfbfbf;
+    list-style: none;
+    padding: 12px 0;
+}
+.marquee-wrapper .events .widget-wrapper-news-inv div cite {
+    margin-right: 25px !important;
+    right: auto;
+}
+.anchorLink cite {
+    background: #f4f4f400 url(../images/icons.png) no-repeat -63px -108px;
+    width: 37px;
+    height: 35px;
+    display: inline-block;
+    position: absolute;
+    right: 0;
+    transition-property: all;
+    transition-duration: .3s;
+    transition-timing-function: linear;
+}
+.events li a{
+    text-decoration:none;
+}
+.d-flex_btn_sec.apply_now_btn_section {
+    position: absolute;
+    right: 4px;
+    top: -12px;
+}
+.d-flex_btn_sec.apply_now_btn_section a.apply_now_btn {
+    padding: 3px 11px;
+    padding-right: 37px;
+}
+.d-flex_btn_sec a {
+    text-decoration:none;
+    position: relative;
+    font-size: 14px;
+    color: #fff;
+    display: block;
+    letter-spacing: 1px;
+    background: #043174;
+    margin-right: 15px;
+}
+.d-flex_btn_sec {
+    display: flex;
+    align-items: center;
+    margin-top: 35px;
+}
+.d-flex_btn_sec.apply_now_btn_section a cite {
+    top: 4px;
+    background: transparent url(../images/icons.png) no-repeat -63px -4818px;
+    width: 37px;
+    height: 35px;
+    display: inline-block;
+    position: absolute;
+    right: 0;
+    transition-property: all;
+    transition-duration: .3s;
+    transition-timing-function: linear;
+}
+.d-flex_btn_sec.apply_now_btn_section a:hover cite {
+    top: 1px;
+    text-decoration: none;
+    background-position: 0 -4814px;
+}
+section.Careers_section .job-contect-info-left h4.vc_custom_heading{
+font-size: 18px;
+}
+.Jobs-icon-description h4, .iyruy_tri {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+}
+
+/*=========== End View Jobs ========*/
+/*===========  Submit_Resume ========*/
+.form-control {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 15px;
+    font-size: 13px;
+    line-height: 22px;
+    color: #555;
+    background-color: #f5f8fa;
+    background-image: none;
+    border: 1px solid #cbd6e2;
+    border-radius: 3px;
+    /* -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075); */
+    /* box-shadow: inset 0 1px 0px rgb(0 0 0 / 8%); */
+    /* -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s; */
+    -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}
+input.form-control.Upload-Resume_btn {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+.contact_white_bg .form_setion_tri .form-group input ~ span, .contact_white_bg .form_setion_tri .form-group select ~ span, .contact_white_bg .form_setion_tri .form-group textarea ~ span {
+    position: absolute;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 2%;
+    margin-top: 3px;
+}
+label {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #122f4d;
+}
+label span {
+    color: red;
+}
+section.mbt.contact_white_bg {
+    padding: 50px 0;
+}
+.gfvdgde_tri {
+    text-align: left;
+}
+.form_setion_tri button.btn-new {
+    padding: 6px 32px;
+    color: #fff;
+    margin-bottom: 0;
+    background-color: #122f4d;
+    border-color: #122f4d;
+    width: 100%;
+    border-radius: 5px;
+    padding: 8px;
+}
+/*=========== End Submit_Resume ========*/

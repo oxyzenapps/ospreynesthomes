@@ -1,0 +1,186 @@
+img.gffdf_tri {
+    width: 100%;
+}
+.fdfd_tri {
+    position: absolute;
+    bottom: 0;
+    background: #d6e5f7;
+    padding: 8px 0;
+    width: 100%;    box-shadow: 0px -2px 5px 0 rgb(126 126 126 / 21%);
+}
+section.tffty_tri {
+    position: relative;
+}
+.dtcfg_tri {
+    display: flex;
+    align-items: center;
+}
+.dtcfg_tri i {
+    margin: 0 8px;
+    color: #bf272e;
+}
+.igbhb_tri {
+    color: #bf272e;
+}
+.gg_tri{
+ display: block;
+}
+i.rgfghf_tri {
+    font-size: 7px;
+    position: relative;
+    top: 10px;
+    color: #bf272e;
+}
+.dfyt_tri .p-tri {
+    display: flex;margin-bottom:10px;
+}
+span.fgrfgr_tri{margin-left:10px;position: relative;margin-bottom: 20px;padding-bottom: 20px;}
+.p-tri span.fgrfgr_tri {
+    margin-bottom: 0px;
+    padding-bottom: 10px;
+}
+/*=========== End Banner ========*/
+
+/*==== What we do? ======*/
+
+section.iugbbj_tri {
+    padding: 0;
+    background-color: #ffffff;
+    background-image: url(../images/TopDevelopers_bg.png);
+    position: relative;
+}
+img.pioyhoui_tri {margin-left: auto;position: absolute;right: 0;bottom: 0;width: 45%;}
+.iyfuyh_tri {
+    position: relative;
+    padding: 40px 0;
+}
+.uitgiufdfg_tri {
+    display: flex;
+    /* margin-bottom: 15px; */
+    /* padding-bottom: 15px; */
+}
+section.iugbbj_tri .tdctf_tri {
+    text-align: left;
+    font-size: 40px;
+}
+.uiguig_tri {
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+}
+.uitgiufdfg_tri span:before {
+    content:"";
+    border-bottom: 3px solid #043174;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+
+
+
+/*====== Services ==========*/
+section.eiftguyguy_tri {
+    padding: 40px 0;
+}
+.oiyuig_tri {
+    display: flex;
+}
+.fgrfefre_tri {
+    margin: 0 20px 0 0;
+    width: 20%;
+}
+.uyfuyfed_tri {
+    text-align: left;
+    padding: 30px 15px 20px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    min-height: 190px;
+}
+.fgrfefre_tri:last-child {
+    margin-right: 0;
+}
+.uyfuyfed1_tri {
+     background-image: url(https://hfy-factsheet-projects.s3.ap-south-1.amazonaws.com/staticImages/about/blue-backgound.png);
+}
+.uyfuyfed2_tri {
+    background-image: url(https://hfy-factsheet-projects.s3.ap-south-1.amazonaws.com/staticImages/about/orange-backgound.png);
+}
+.dwedw_tri {
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 18px;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dwedw1_tri{
+        background: #c9fad152;
+    color: #049B5A;
+}
+.dwedw2_tri{
+        background: #fef3cb52;
+    color: #F59A00;
+}
+.uyffed_tri {
+    font-size: 14px;
+    margin-top: 8px;
+}
+@media screen and (max-width: 991px){
+   .responsivebannersection{
+        height:180px;
+    }
+    .responsivebannersection img{
+         height:100%;
+     }
+    .newresponsivebottomdesign{
+        margin-bottom:40px;
+    }
+    .responsivedesignclasssabout{
+            padding: 15px 0;
+            position:relative;
+    }
+    .font_sizeclasshdh{
+        font-size:30px!important;
+    }
+    .gfvdgde_tri{
+            margin-bottom: 13px!important;
+    }
+    img.pioyhoui_tri{
+        height: 300px;
+        width: 242px;
+        position: absolute;
+        bottom: 0px;
+        right: 0px;
+        opacity: .2;
+    }
+    .Newheightclasshs{
+          height: auto;   
+           position: relative;
+    }
+    span.fgrfgr_tri{
+            font-size: 14px;
+    }
+    .fgrfefre_tri{
+            width: 44%;
+    }
+     .fgrfefre_tri {
+          width: 100%!important;
+     }
+     .oiyuig_tri{
+         flex-direction:column;
+                 gap: 20px;
+     }
+     .newclassrowabout{
+         width:100%!important;
+     }
+}

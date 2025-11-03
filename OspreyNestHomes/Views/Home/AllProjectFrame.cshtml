@@ -1,0 +1,52 @@
+@{
+    ViewBag.Title = "AllProject (Iframe)";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Marker: IF-Iframe-Only v1 -->
+<div class="lrghjk_tri">
+    <div class="containerwf">
+        <iframe id="gvFrame" src="about:blank" width="100%" scrolling="no" style="height:200vh;border:0;"></iframe>
+    </div>
+</div>
+
+<script>
+    (function () {
+        function qp(name) {
+            var u = new URL(window.location.href);
+            return u.searchParams.get(name) || '';
+        }
+
+        // Prefer GV param names; fall back to old ones if present
+        var redirected = qp('Redirected_from') || 'Osprey';
+        var type = qp('Type') || qp('type') || 'Projects';
+        var searchId = qp('SearchID') || qp('search_id') || '';
+        var token = qp('AccessToken') || qp('tok') || '';
+
+        // Build the EXACT Grapevine URL
+        function buildGV(urlType, search_id, accessToken, redirectedFrom) {
+            var base = "https://www.grapevine.work/workplace/RealState"
+                + "?Redirected_from=" + encodeURIComponent(redirectedFrom || 'Osprey')
+                + "&Type=" + encodeURIComponent(urlType || "Projects")
+                + "&SearchID=" + encodeURIComponent(search_id || "");
+            if (accessToken) base += "&AccessToken=" + encodeURIComponent(accessToken);
+            return base;
+        }
+
+        var frame = document.getElementById('gvFrame');
+
+        // If no token in URL, optionally use your stored one
+        try { if (!token && window.AccessToken && AccessToken.get) token = AccessToken.get(); } catch (e) { }
+
+        var url = buildGV(type, searchId, token, redirected);
+        console.log("[AllProjectFrame] loading", url);
+        frame.src = url;
+
+        frame.addEventListener('load', function () {
+            try {
+                frame.contentWindow.postMessage('add_schoolmobileapp_themebody_class', 'https://www.grapevine.work');
+            } catch (e) { }
+        });
+    })();
+</script>
+

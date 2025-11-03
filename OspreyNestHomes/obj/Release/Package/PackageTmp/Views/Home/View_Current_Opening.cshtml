@@ -1,0 +1,118 @@
+﻿@{
+    ViewBag.Title = "View_Current_Opening";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/Current_Opening.css" rel="stylesheet" />
+
+<section class="tffty_tri">
+    <img src="~/images/innerpage_banner.png" class="gffdf_tri" />
+    <div class="fdfd_tri">
+        <div class="container">
+            <div class="dtcfg_tri">
+                <a href="https://ospreynesthomes.com/" class="fvgjh_tri">Home</a>
+                <i class="fa fa-angle-double-right"></i>
+                <div class="igbhb_tri">View Jobs</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="job_details_section Careers_section" ng-controller="ViewCurrentOpeningCtrl" ng-cloak>
+    <div class="container">
+        <div class="job_details_sec">
+            <div class="row">
+
+                <!-- Selected Job Details -->
+                <div class="col-md-8">
+                    <div class="efox-abttext">
+                        <div ng-if="selectedJob">
+                            <div class="job-contect-info-left">
+                                <h4 class="vc_custom_heading">{{selectedJob.ListingTitle}}</h4>
+
+                                <div class="address_responsive_sec">
+                                    <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                    <h3 class="address_responsive">{{formatLocation(selectedJob)}}</h3>
+                                </div>
+
+                                <div class="Jobs-icon-description">
+                                    <h4>Job description</h4>
+                                    <p>{{selectedJob.ListingDescription}}</p>
+                                </div>
+                                <div class="Jobs-icon-description">
+                                    <h4>Salary Range</h4>
+                                    <p>{{selectedJob.ListingCommercial}}</p>
+                                </div>
+                                <div class="Jobs-icon-description">
+                                    <h4>Job Type</h4>
+                                    <p>{{selectedJob.ListingContractType}}</p>
+                                </div>
+
+                                <div class="Jobs-icon-description">
+                                    <div class="d-flex_btn_sec apply_now_btn_section">
+                                        <a href="/Home/Submit_Resume" title="Osprey Nest Real Estate Advisors"
+                                           designation="{{selectedJob.ListingTitle}}"
+                                           class="apply_now_btn"><span>Apply Now<cite></cite></span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="job_contect_info_left_bottom">
+                            <h2 class="resumeto_section">
+                                Simply fill the form or e-mail your resume to
+                                <a href="#!">hr@ospreynesthomes.com</a>
+                            </h2>
+                        </div>
+
+                        <div ng-if="!selectedJob">
+                            <p>Select a job to view details.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: All Jobs (dynamic) -->
+                <div class="col-md-4">
+                    <div class="marquee-wrapper">
+                        <h3>All Jobs</h3>
+                        <div class="box">
+                            <marquee class="marquee-newsdiv" onmouseover="this.stop()" onmouseout="this.start()" direction="up" scrollamount="5">
+                                <ul class="events">
+                                    <li ng-repeat="x in JobsList._BindJobListingValueUnit track by (x.ListingID || $index)">
+                                        <a ng-href="/Home/View_Current_Opening?id={{x.ListingID}}"
+                                           ng-click="SingleJob(x)">
+                                            <div class="widget-wrapper-news-inv">
+                                                <div class="detail-news-inv details-event-s">
+                                                    <h4>{{x.ListingTitle}}</h4>
+                                                    <p class="date">
+                                                        {{x._VacanciesText || ('Vacancies: ' + (x.Vacancies || 1))}}
+                                                    </p>
+                                                    <div class="anchorLink type2">View more<cite></cite></div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+
+                                    <!-- Empty state in sidebar -->
+                                    <li ng-if="!JobsList || !JobsList._BindJobListingValueUnit.length">
+                                        <div class="widget-wrapper-news-inv">
+                                            <div class="detail-news-inv details-event-s">
+                                                <h4>No jobs</h4>
+                                                <p class="date">—</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </marquee>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- /row -->
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script src="~/js/View_Current_Opening.js"></script>
+}

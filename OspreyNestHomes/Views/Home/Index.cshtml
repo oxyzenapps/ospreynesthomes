@@ -1,0 +1,650 @@
+﻿@{
+    ViewBag.Title = "Osprey Nest Real Estate Advisors";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/bootstrap.min.css" rel="stylesheet" />
+
+<script>
+    jQuery(document).ready(function ($) {
+        jQuery(".banner_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: true,
+            rewind: false,
+            margin: 0,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 4000,
+            smartSpeed: 500,
+            nav: false, dots: true,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 1 },
+                1024: { items: 1 },
+                1366: { items: 1 }
+            }
+        });
+        jQuery(".OngoingProjects_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: false,
+            rewind: false,
+            margin: 0,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 8000,
+            smartSpeed: 800,
+            nav: true, dots: false,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 1 },
+                1024: { items: 1 },
+                1366: { items: 1 }
+            }
+        });
+        jQuery(".FeaturedProperties_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: false,
+            rewind: false,
+            margin: 0,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 8000,
+            smartSpeed: 800,
+            nav: true, dots: false,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 3 },
+                1024: { items: 4 },
+                1366: { items: 4 }
+            }
+        });
+        //jQuery(".TopDeveloperPartners_slider_tri").owlCarousel({
+        //    loop: true,
+        //    autoplay: false,
+        //    rewind: false,
+        //    margin: 10,
+        //    responsiveClass: true,
+        //    autoHeight: true,
+        //    autoplayTimeout: 8000,
+        //    smartSpeed: 800,
+        //    nav: true, dots: false,
+        //    responsive: {
+        //        0: { items: 1 },
+        //        600: { items: 3 },
+        //        1024: { items: 4 },
+        //        1366: { items: 4 }
+        //    }
+        //});
+        jQuery(".ChannelPartners_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: false,
+            rewind: false,
+            margin: 10,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 8000,
+            smartSpeed: 800,
+            nav: true, dots: false,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 3 },
+                1024: { items: 4 },
+                1366: { items: 4 }
+            }
+        });
+    });
+</script>
+
+<div ng-controller="IndexPage" id="IndexCtrl">
+    <section class="banner_section_tri newclassshdgdgdbanner">
+        <div class="owl-carousel owl-theme banner_slider_tri">
+            <div class="item">
+                <img src="@Url.Content("~/images/Banner_new12.jpg")" class="tyfuy_tri" />
+                <div class="yfuy_tri">
+                    <div class="uyfvb_tri">
+                        <div class="hyfty_tri">"Expert Guidance. Exceptional Results. Experience the Difference!"</div>
+                        <div class="slogan-wrap"><div class="slogan1">This </div><div class="slogan2"> In place of <span class="iyt_tri"> low price</span></div></div>
+                        <div class="uifeftug_tri">
+                            <a href="~/Home/Aboutus" class="uitug_tri">
+                                <div class="ytdyt_tri"><i class="material-icons-outlined">arrow_forward</i></div>
+                                <span class="tyfdty_tri">About Osprey Nest</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="@Url.Content("~/images/banner/Students.png")" class="tyfuy_tri" />
+                <div class="yfuy_tri">
+                    <div class="uyfvb_tri">
+                        <div class="hyfty_tri">Turning Transactions into Trust – Your Home, Our Priority!, this one in place of Discover..</div>
+                        <div class="slogan-wrap"><div class="slogan1">This </div><div class="slogan2"> In place of <span class="iyt_tri"> low price</span></div></div>
+                        <div class="uifeftug_tri">
+                            <a href="~/Home/Aboutus" class="uitug_tri">
+                                <div class="ytdyt_tri"><i class="material-icons-outlined">arrow_forward</i></div>
+                                <span class="tyfdty_tri">About Osprey Nest</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="@Url.Content("~/images/Banner_new12.jpg")" class="tyfuy_tri" />
+                <div class="yfuy_tri">
+                    <div class="uyfvb_tri">
+                        <div class="hyfty_tri">Where Every Property Tells a Story – Let Us Find Yours!</div>
+                        <div class="slogan-wrap"><div class="slogan1">This </div><div class="slogan2"> In place of low price</div></div>
+                        <div class="uifeftug_tri">
+                            <a href="~/Home/Aboutus" class="uitug_tri">
+                                <div class="ytdyt_tri"><i class="material-icons-outlined">arrow_forward</i></div>
+                                <span class="tyfdty_tri">About Osprey Nest</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dfyt_tri">
+        <div class="container">
+            <div class="row row-about-section-tri">
+                <div class="col-md-7">
+                    <div class="h3-tri">
+                        <img src="@Url.Content("~/images/logo.png")" class="rgtfgb_tri" alt="Osprey Nest Homes" title="Osprey Nest Homes" />
+                        <span class="yellow_span">Is market leader in Primary Residential Markets, across Vertical and Horizontal asset classes.</span>
+                    </div>
+                    <div class="p-tri">Osprey Nest Homes is recognized as one of India's most reputable names in the residential real estate sector. The company has built its reputation on a foundation of trust and excellence, consistently pushing the boundaries of innovation and technological advancement in the sales and marketing of real estate properties. Since its inception, Osprey Nest Homes has been instrumental in transforming India's urban landscape, introducing groundbreaking concepts and solutions that redefine the real estate experience.</div>
+                </div>
+                <div class="col-md-5">
+                    <div class="kode_social_item_list">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-6 col-xs-6 col-lg-6">
+                                <div class="counter  kode_social_des ryht_tri">
+                                    <div class="iuguy_tri">
+                                        <h4 class="timer count-title count-number" data-to="50" data-speed="1500"></h4>
+                                        <span class="tfty_tri">+</span>
+                                    </div>
+                                    <p class="count-text ">Exclusive Mandates</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-6 col-lg-6">
+                                <div class="counter  kode_social_des ryht_tri">
+                                    <div class="iuguy_tri">
+                                        <h4 class="timer count-title count-number" data-to="1200" data-speed="1500"></h4>
+                                        <span class="tfty_tri">+</span>
+                                    </div>
+                                    <p class="count-text ">Projects Under sale</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-6 col-lg-6">
+                                <div class="counter  kode_social_des newclassresponsivebottom" style="border: 0">
+                                    <div class="iuguy_tri">
+                                        <h4 class="timer count-title count-number placementscount" data-to="5" data-speed="1500"></h4>
+                                        <span class="tfty_tri">+</span>
+                                    </div>
+                                    <p class="count-text ">Mn. Sq. Ft. Delivered</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-6 col-lg-6">
+                                <div class="counter  kode_social_des">
+                                    <div class="iuguy_tri">
+                                        <h4 class="timer count-title count-number" data-to="15" data-speed="1500"></h4>
+                                        <span class="tfty_tri">+</span>
+                                    </div>
+                                    <p class="count-text">Mn. Sq. Ft. Ongoing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dw_tri">
+        <div class="container">
+            <div class="gvhv_tri">
+                <div class="tdctf_tri thghtg_tri">
+                    Project Verticals <span class="yrdtr_tri">   Operated by us </span>
+                    <div class="huiu_tri">"Osprey Nest: Your trusted partner in Emerging real estate markets. Discover luxury apartments,  and dream homes with expert guidance. Buy, sell, or rent with ease."</div>
+                </div>
+                <div class="oijkljm_tri">
+                    <ul class="hthg_tri">
+                        <li class="rgrtfb_tri one_wrap_tri">
+                            <a href="javascript:void(0)" ng-click="openVerticalProjects(4, $event)">
+                                <div class="ffedf_tri"><img src="@Url.Content("~/images/Residential.png")" /></div>
+                                <div class="rfgf_tri">Apartments</div>
+                                <div class="line_tri"></div>
+                            </a>
+                        </li>
+                        <li class="rgrtfb_tri two_wrap_tri">
+                            <a href="javascript:void(0)" ng-click="openVerticalProjects(18, $event)">
+                                <div class="ffedf_tri"><img src="@Url.Content("~/images/Townships.png")" /></div>
+                                <div class="rfgf_tri">Plots</div>
+                                <div class="line_tri"></div>
+                            </a>
+                        </li>
+                        <li class="rgrtfb_tri four_wrap_tri">
+                            <a href="javascript:void(0)" ng-click="openVerticalProjects(1, $event)">
+                                <div class="ffedf_tri"><img src="@Url.Content("~/images/Retail.png")" /></div>
+                                <div class="rfgf_tri">Villas</div>
+                                <div class="line_tri"></div>
+                            </a>
+                        </li>
+                        <li class="rgrtfb_tri four_wrap_tri">
+                            <a href="javascript:void(0)" ng-click="openVerticalProjects(0, $event)">
+                                <div class="ffedf_tri"><img src="@Url.Content("~/images/Flats_icons.png")" /></div>
+                                <div class="rfgf_tri">Condos</div>
+                                <div class="line_tri"></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="iugbgjh_tri ongoing-projects">
+        <div class="container">
+            <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri">
+                    Ongoing <span class="yrdtr_tri"> Projects</span>
+                    <div class="iugk_tri">Exquisite Residences and Bespoke Commercial Spaces</div>
+                </div>
+            </div>
+            <div class="uigbk_tri">
+                <div class="uyfuwdws_tri">
+                    <div class="owl-carousel owl-theme OngoingProjects_slider_tri" owl-carousel>
+                        <div class="item"
+                             ng-repeat="x in Trending_Proj track by (x.project_id || $index)"
+                             ng-click="SingleProjectOpen(x.project_id)">
+                            <div class="iugbdtr_tri">
+                                <div class="row mr0">
+                                    <!-- Left: big image -->
+                                    <div class="col-md-5 pd0">
+                                        <div class="feature_img_wrap">
+                                            <img class="hfeuih_tri" ng-src="{{ x.project_search_image || '/images/project1.png' }}"
+                                                 alt="{{ (x.name || 'Project') | trim }}" />
+                                            <p class="artist" ng-if="x.image_caption || true">Artist’s Impression</p>
+                                        </div>
+                                    </div>
+                                    <!-- Right: content -->
+                                    <div class="col-md-7 pd0">
+                                        <div class="project_content">
+                                            <div class="tgyugu_tri">
+                                                <figure>
+                                                    <img class="frgrfg_logo_tri"
+                                                         ng-src="{{ x.developer_logo }}"
+                                                         alt="{{ x.developer_name || 'Developer' }}">
+                                                </figure>
+                                                <div class="projct_name_tri">
+                                                    {{ (x.name || '').trim() }}
+                                                </div>
+                                                <div class="projct_dtls">
+                                                    <div class="fdgvdef_tri">
+                                                        <span><img src="@Url.Content("~/images/pin.png")" alt="location pin"></span>
+                                                        {{ x.locality_name || x.city_name || x.region_name || x.district_name }}
+                                                        <span ng-if="(x.locality_name || x.city_name) && (x.region_name || x.district_name)">,</span>
+                                                        {{ x.region_name || x.district_name }}
+                                                    </div>
+                                                    <div class="fdgvdef_tri" ng-if="x.bhk_caption || x.area_caption">
+                                                        <span><img src="@Url.Content("~/images/icon1.png")" alt="house"></span>
+                                                        {{ x.bhk_caption || x.area_caption }}
+                                                    </div>
+                                                </div>
+                                                <!-- uses function implemented in JS -->
+                                                <a href="javascript:void(0)" class="tyrterf_tri"
+                                                   ng-click="openTrendingSeeAll($event)">See all projects</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /Right -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guyfgfguy_tri" ng-init="noImg='@Url.Content("~/images/noimage.png")'">
+        <div class="container">
+            <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri">
+                    Top <span class="yrdtr_tri"> Developers</span>
+                </div>
+            </div>
+            <div class="ufvyded_tri">
+                <div class="owl-carousel owl-theme TopDeveloper_slider_tri" owl-carousel2>
+                    <div class="item" ng-repeat="x in TopDevelopers">
+                        <div class="iugbyu_tri">
+                            <div class="upc-event-box relative" ng-click="saveDeveloperFilter(x)" style="cursor:pointer;">
+                                <!-- Developer logo with fallback -->
+                                <div class="ghtfgb_tri tgregt_tri">
+                                    <img class="project-logo"
+                                         ng-src="{{ ((x.developer_logo || '').trim() && (x.developer_logo || '').trim().toLowerCase() !== 'null' && (x.developer_logo || '').trim().toLowerCase() !== 'undefined') ? (x.developer_logo || '').trim() : noImg }}"
+                                         alt="{{ x.name || x.brand_name || 'Developer' }}"
+                                         onerror="this.onerror=null;this.src='@Url.Content("~/images/noimage.png")';">
+                                </div>
+                                <!-- Big project image with fallback -->
+                                <div class="ghtfgb_tri">
+                                    <img class="nefef_tri"
+                                         ng-src="{{ ((x.developer_banner || x.project_search_image || '').trim() && (x.developer_banner || x.project_search_image || '').trim().toLowerCase() !== 'null' && (x.developer_banner || x.project_search_image || '').trim().toLowerCase() !== 'undefined') ? (x.developer_banner || x.project_search_image || '').trim() : noImg }}"
+                                         alt="{{ (x.name || 'Project') + ' image' }}"
+                                         onerror="this.onerror=null;this.src='@Url.Content("~/images/noimage.png")';">
+                                    <img class="newclassborderjsj"
+                                         ng-src="{{ ((x.developer_banner || x.project_search_image || '').trim() && (x.developer_banner || x.project_search_image || '').trim().toLowerCase() !== 'null' && (x.developer_banner || x.project_search_image || '').trim().toLowerCase() !== 'undefined') ? (x.developer_banner || x.project_search_image || '').trim() : noImg }}"
+                                         alt="{{ (x.name || 'Project') + ' image' }}"
+                                         onerror="this.onerror=null;this.src='@Url.Content("~/images/noimage.png")';">
+                                </div>
+                                <!-- Text -->
+                                <div class="yufvyv_tri">
+                                    <div class="utfyt_tri">
+                                        <div class="dfd_tri">{{ x.name || x.brand_name }}</div>
+                                    </div>
+                                    <div class="gtgrf_tri">
+                                        <div class="fdxfef_tri">
+                                            <span><img src="@Url.Content("~/images/pin.png")" alt="location pin"></span>
+                                            {{ x.faddress }}
+                                        </div>
+                                        <div class="fdxfef_tri">
+                                            <span><img src="@Url.Content("~/images/icon1.png")" alt="house"></span>
+                                            <b>Projects : </b> {{ x.projects }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- /.item -->
+                </div> <!-- /.owl-carousel -->
+            </div>
+            <div class="uetgyu_tri">
+                <a href="javascript:void(0)" class="tyrterf_tri" ng-click="seeAllDevelopers()">See all Developers</a>
+            </div>
+        </div>
+    </section>
+
+    @* DYNAMIC Channel Partners — same HTML/cards as Top Developers *@
+    <section class="guyfuy_tri">
+        <div class="container">
+            <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri">
+                    Esteemed Channel <span class="yrdtr_tri"> Partners</span>
+                </div>
+            </div>
+            <div class="ufvyded_tri">
+                <div class="owl-carousel owl-theme TopDeveloper_slider_tri" owl-carousel2>
+                    <div class="item" ng-repeat="x in ChannelPartners">
+                        <div class="iugbyu_tri">
+                            <div class="upc-event-box relative" ng-click="saveChannelPartnerFilter(x)" style="cursor:pointer;">
+                                <!-- Partner logo (same pattern as developers) -->
+                                <div class="ghtfgb_tri tgregt_tri">
+                                    <img class="project-logo"
+                                         ng-src="{{ ((x.agency_logo || '').trim() && (x.agency_logo || '').trim().toLowerCase() !== 'null' && (x.agency_logo || '').trim().toLowerCase() !== 'undefined') ? (x.agency_logo || '').trim() : noImg }}"
+                                         alt="{{ x.name || x.brand_name || x.partner_name || 'Partner' }}"
+                                         onerror="this.onerror=null;this.src='@Url.Content("~/images/noimage.png")';">
+                                </div>
+
+                                <!-- Big banner -->
+                                <div class="ghtfgb_tri">
+                                    <img class="nefef_tri"
+                                         ng-src="{{ ((x.developer_banner || x.partner_banner || x.project_search_image || '').trim() && (x.developer_banner || x.partner_banner || x.project_search_image || '').trim().toLowerCase() !== 'null' && (x.developer_banner || x.partner_banner || x.project_search_image || '').trim().toLowerCase() !== 'undefined') ? (x.developer_banner || x.partner_banner || x.project_search_image || '').trim() : noImg }}"
+                                         alt="{{ (x.name || x.brand_name || x.partner_name || 'Partner') + ' image' }}"
+                                         onerror="this.onerror=null;this.src='@Url.Content("~/images/noimage.png")';">
+                                </div>
+
+                                <!-- Text -->
+                                <div class="yufvyv_tri">
+                                    <div class="utfyt_tri">
+                                        <div class="dfd_tri">{{ x.name || x.brand_name || x.partner_name }}</div>
+                                    </div>
+                                    <div class="gtgrf_tri">
+                                        <div class="fdxfef_tri">
+                                            <span><img src="@Url.Content("~/images/pin.png")" alt="location pin"></span>
+                                            {{ x.faddress1 || x.location || x.city_name }}
+                                        </div>
+                                        <div class="fdxfef_tri">
+                                            <span><img src="@Url.Content("~/images/icon1.png")" alt="house"></span>
+                                            <b>Projects : </b> {{ x.projects || x.project_count }}
+                                        </div>
+                                        <div class="fdxfef_tri">
+                                            <span><img src="@Url.Content("~/images/icon1.png")" alt="house"></span>
+                                            <b>Established Since : </b> {{ x.established_since }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- /.item -->
+                </div> <!-- /.owl-carousel -->
+            </div>
+            <div class="uetgyu_tri">
+                <a href="javascript:void(0)" class="tyrterf_tri" ng-click="seeAllChannelPartners()">See all Channel Partners</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="oihiu_tri">
+        <div class="container">
+            <div class="ugbjhb_tri">
+                <div class="uhjk_tri">
+                    <div class="tdctf_tri gfvdgde_tri">
+                        Insights from  <span class="yrdtr_tri"> Osprey Nest</span>
+                    </div>
+                </div>
+                <div class="owl-carousel owl-theme FeaturedProperties_slider_tri">
+                    <div class="item">
+                        <div class="iugbyu_tri">
+                            <div class="upc-event-box relative">
+                                <div class="ghtfgb_tri">
+                                    <a href="~/Mahim_MatungReport"><img src="@Url.Content("~/images/mahima-matunga.png")" class="w-100"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="iugbyu_tri">
+                            <div class="upc-event-box relative">
+                                <div class="ghtfgb_tri">
+                                    <a href="~/Worli_LowerParelReport"><img src="@Url.Content("~/images/worli-lowerrarel.png")" class="w-100"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="iugbyu_tri">
+                            <div class="upc-event-box relative">
+                                <div class="ghtfgb_tri">
+                                    <a href="~/InsightsReport"><img src="@Url.Content("~/images/Dadar_PrabhadevifinalReport.png")" class="w-100"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="rgrdf_tri">
+        <div class="container">
+            <div class="rtgrfgf_tri">
+                <div class="ttg_tri">
+                    <h3 class="hswd_tri">Looking for the right property?</h3>
+                    <p class="wds_tri">Consult with the Real estate advisors -</p>
+                </div>
+                <div class="form_tri">
+                    <div class="number_tri dfedilk_tri">
+                        <input id="" placeholder="Enter Name" name="name" type="text">
+                    </div>
+                    <div class="uyfytf_tri">
+                        <div class="number_tri">
+                            <input id="" placeholder="Enter Mobile No." name="phoneno" type="tel">
+                        </div>
+                        <div class="submit_tri">
+                            <a href="#!" class="dihh_tri">Call Me Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tdyrtdct_tri">
+        <div class="container">
+            <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri">
+                    Careers
+                    <div class="iugk_tri"> Osprey Nest is market leader in Primary Residential Markets, across Vertical and Horizontal asset classes. </div>
+                </div>
+                <div class="utfut_tri">
+                    <a href="~/Home/Current_Opening" class="yuv_tri">
+                        <div class="ydtr_tri">
+                            <div class="uyvjh_tri">Life At Osprey Nest</div>
+                            <div class="tdyt_tri"><i class="fa fa-angle-double-right"></i></div>
+                        </div>
+                        <div class="xdrfc_tri">Osprey Nest is driven by its Vision statement: “To elevate the professional standards of the India</div>
+                    </a>
+                    <a href="~/Home/Current_Opening" class="yuv_tri">
+                        <div class="ydtr_tri">
+                            <div class="uyvjh_tri">Current Job Postings</div>
+                            <div class="tdyt_tri"><i class="fa fa-angle-double-right"></i></div>
+                        </div>
+                        <div class="xdrfc_tri">Osprey Nest is driven by its Vision statement: “To elevate the professional standards of the India</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fyfvyt_tri">
+        <div class="container">
+            <div class="uhjk_tri">
+                <div class="tdctf_tri gfvdgde_tri">
+                    Valued  <span class="yrdtr_tri"> Customers</span>
+                    <div class="iugk_tri"> 100+ Exclusive Mandates, 500+ Projects under Sale</div>
+                </div>
+            </div>
+            <div class="dfedf_tri">
+                <div class="developermain_tri">
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/AdaniRealy.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/godrejproperties.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/Rustomjee.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/RaymentRealty.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/ShapoorjiPallonji.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/OberoiRealty.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/Kalpataru.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/ArihantSuperstructure.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/Lodha.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/ShethDevelopers.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/VikrantEstate.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/AdaniRealy.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/godrejproperties.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/Rustomjee.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/RaymentRealty.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/ShapoorjiPallonji.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/OberoiRealty.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/Kalpataru.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/ArihantSuperstructure.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/Lodha.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/ShethDevelopers.png")" /></div>
+                    <div class="developer-card"><img src="@Url.Content("~/images/Globally/VikrantEstate.png")" /></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="AppendPartial" PageName="_Layout"></div>
+</div>
+
+@*<script src="~/js/angular.js"></script>*@
+@*<script src="~/js/angular.min.js"></script>
+    <script src="~/js/angular-filter.js"></script>
+    <script src="~/js/angular-route.min.js"></script>*@
+<script src="~/js/index.js"></script>
+<script>
+    $(document).ready(function () {
+        $(document).on("click", ".changeformtitle", function () {
+            var formtitle = $(this).attr("formtitle");
+            $(".newformtitle").html(formtitle);
+            var formheading = $(this).attr("formheading");
+            $(".newformheading").html(formheading);
+        })
+        AOS.init({ duration: 1200 })
+    });
+</script>
+<script src="~/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    jQuery(document).ready(function ($) {
+        jQuery(".banner_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: true,
+            rewind: false,
+            margin: 0,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 4000,
+            smartSpeed: 500,
+            nav: false, dots: true,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 1 },
+                1024: { items: 1 },
+                1366: { items: 1 }
+            }
+        });
+        jQuery(".OngoingProjects_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: false,
+            rewind: false,
+            margin: 0,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 8000,
+            smartSpeed: 800,
+            nav: true, dots: false,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 1 },
+                1024: { items: 1 },
+                1366: { items: 1 }
+            }
+        });
+        jQuery(".FeaturedProperties_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: false,
+            rewind: false,
+            margin: 0,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 8000,
+            smartSpeed: 800,
+            nav: true, dots: false,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 3 },
+                1024: { items: 4 },
+                1366: { items: 4 }
+            }
+        });
+        jQuery(".TopDeveloper_slider_tri").owlCarousel({
+            loop: true,
+            autoplay: false,
+            rewind: false,
+            margin: 10,
+            responsiveClass: true,
+            autoHeight: true,
+            autoplayTimeout: 8000,
+            smartSpeed: 800,
+            nav: true, dots: false,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 3 },
+                1024: { items: 4 },
+                1366: { items: 4 }
+            }
+        });
+    });
+</script>
